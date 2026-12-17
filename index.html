@@ -6,7 +6,7 @@
   <title>Aarav Verma — Interactive Pop-Out Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,400..800;1,62.5..100,400..800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8f7f3;
@@ -19,19 +19,31 @@
       --mint: #10b981;
       --amber: #f59e0b;
       --sky: #0ea5e9;
+      --font-display: "Noto Serif Display", "Noto Serif", "Times New Roman", Times, serif;
+      --font-serif: "Noto Serif", "Times New Roman", Times, Georgia, serif;
+      --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --wdth: 78;
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow-pop: 0 28px 70px -16px rgba(79, 70, 229, 0.22), 0 10px 25px -10px rgba(18, 18, 23, 0.12);
     }
+    [data-font="times"] {
+      --font-display: "Times New Roman", Times, Georgia, serif;
+      --font-serif: "Times New Roman", Times, Georgia, serif;
+      --wdth: 100;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-serif);
       background: var(--bg);
       color: var(--ink);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       padding-bottom: 120px;
+    }
+    button, input, .hdr-pill, .sec-tag, .pop-float-tag, .eyebrow, .pb-btn, .vp-tab, .spot-chip {
+      font-family: var(--font-ui);
     }
 
     /* Ambient Light Pastel Orbs */
@@ -156,20 +168,24 @@
       animation: heroPop 0.75s var(--spring) both;
     }
     .hero h1 {
-      font-size: clamp(44px, 6vw, 76px);
-      line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" var(--wdth);
+      font-size: clamp(46px, 6.4vw, 82px);
+      line-height: 0.98; letter-spacing: -0.025em; font-weight: 700;
       margin-bottom: 20px;
       animation: heroPop 0.85s 0.08s var(--spring) both;
     }
     .serif {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic; font-weight: 400; letter-spacing: -0.01em;
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" var(--wdth);
+      font-style: italic; font-weight: 500; letter-spacing: -0.01em;
       background: linear-gradient(125deg, var(--indigo), var(--coral));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      padding-right: 4px;
+      padding-right: 6px;
     }
     .hero p {
-      font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 520px;
+      font-size: 17px; color: var(--muted); line-height: 1.65; max-width: 520px;
+      font-style: italic;
       margin-bottom: 28px;
       animation: heroPop 0.9s 0.16s var(--spring) both;
     }
@@ -245,10 +261,18 @@
       padding: 6px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .sec-title {
-      font-size: clamp(32px, 4.6vw, 56px); letter-spacing: -0.04em; font-weight: 800; line-height: 1.05;
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" var(--wdth);
+      font-size: clamp(34px, 4.8vw, 58px); letter-spacing: -0.025em; font-weight: 700; line-height: 1.04;
       margin-bottom: 14px;
     }
-    .sec-desc { color: var(--muted); font-size: 16px; max-width: 560px; line-height: 1.6; margin-bottom: 38px; }
+    .sec-desc { color: var(--muted); font-size: 16px; max-width: 560px; line-height: 1.65; font-style: italic; margin-bottom: 38px; }
+    h3, .float-card strong, .slice-pill strong {
+      font-family: var(--font-display);
+      font-variation-settings: "wdth" var(--wdth);
+      letter-spacing: -0.015em;
+    }
+    .slice-pill strong { font-style: italic; font-size: 16px; }
 
     /* SECTION 2: KINETIC ASYMMETRIC 3D BENTO VAULT */
     .vault-grid {
@@ -828,6 +852,7 @@
       <span style="color:var(--muted);font-weight:600;" id="hdrChapter">01 Hero</span>
     </div>
     <div class="hdr-actions">
+      <button class="chip-btn" id="fontToggle" onclick="toggleFontStyle()">Aa Noto Condensed</button>
       <button class="chip-btn" id="soundToggle" onclick="toggleSound()">🔊 Pop FX: ON</button>
       <button class="chip-btn dark" onclick="openSpotlight()">✦ AI Twin <span class="kbd">⌘K</span></button>
     </div>
@@ -1272,6 +1297,13 @@
       soundOn = !soundOn;
       document.getElementById("soundToggle").textContent = soundOn ? "🔊 Pop FX: ON" : "🔇 Pop FX: OFF";
       if (soundOn) playPop(680);
+    };
+    window.toggleFontStyle = () => {
+      const root = document.documentElement;
+      const isTimes = root.dataset.font === "times";
+      root.dataset.font = isTimes ? "noto" : "times";
+      document.getElementById("fontToggle").textContent = isTimes ? "Aa Noto Condensed" : "Aa Times New Roman";
+      playPop(620);
     };
 
     // Holographic Glare Tracking + Real 3D Tilt on Vault Cards
