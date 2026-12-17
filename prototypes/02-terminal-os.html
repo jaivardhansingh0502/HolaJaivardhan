@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 • Terminal & Desktop OS Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #090d16 65%);
+      color: #e2e8f0;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    .topbar {
+      height: 32px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; font-size: 12px; color: #cbd5e1;
+    }
+    .desktop {
+      position: relative;
+      height: calc(100vh - 32px);
+      padding: 20px;
+    }
+    .icons {
+      display: flex; flex-direction: column; gap: 18px; width: 96px;
+    }
+    .desktop-icon {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; padding: 8px; border-radius: 12px; text-align: center;
+      font-size: 11px; color: #e2e8f0;
+      transition: background 0.15s ease;
+    }
+    .desktop-icon:hover { background: rgba(255, 255, 255, 0.1); }
+    .glyph {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 20px;
+      background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .win {
+      position: absolute;
+      width: min(640px, 90vw);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: none;
+    }
+    .win.open { display: flex; flex-direction: column; }
+    .win-bar {
+      height: 36px; padding: 0 12px;
+      background: rgba(30, 41, 59, 0.85);
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: grab; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; cursor: pointer; }
+    .red { background: #ef4444; } .yellow { background: #f59e0b; } .green { background: #10b981; }
+    .win-body {
+      padding: 16px; max-height: 60vh; overflow-y: auto;
+      user-select: text; font-size: 13px; line-height: 1.6;
+    }
+
+    /* Terminal */
+    .term-out { min-height: 220px; max-height: 320px; overflow-y: auto; margin-bottom: 10px; }
+    .line { margin-bottom: 6px; white-space: pre-wrap; word-break: break-word; }
+    .prompt { color: #34d399; }
+    .accent { color: #38bdf8; }
+    .muted { color: #94a3b8; }
+    .input-row { display: flex; align-items: center; gap: 8px; }
+    .term-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #f8fafc; font-family: inherit; font-size: 13px;
+    }
+
+    .proj-item {
+      padding: 12px; border-radius: 10px; margin-bottom: 10px;
+      background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .dock {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; padding: 8px 12px; border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 500;
+    }
+    .dock button {
+      cursor: pointer; border: none; background: rgba(56, 189, 248, 0.14);
+      color: #e2e8f0; padding: 7px 12px; border-radius: 10px; font-family: inherit; font-size: 12px;
+    }
+    .dock button:hover { background: rgba(56, 189, 248, 0.3); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span> devOS 2.6 — aarav@workspace</span>
+    <span id="topClock"></span>
+  </div>
+
+  <div class="desktop" id="desktop">
+    <div class="icons">
+      <div class="desktop-icon" onclick="openWin('termWin')"><div class="glyph">&gt;_</div><span>Terminal.sh</span></div>
+      <div class="desktop-icon" onclick="openWin('projWin')"><div class="glyph">📁</div><span>Projects/</span></div>
+      <div class="desktop-icon" onclick="openWin('aboutWin')"><div class="glyph">📄</div><span>About.md</span></div>
+    </div>
+
+    <div class="win open" id="termWin" style="top:32px; left:140px;">
+      <div class="win-bar" data-drag="termWin">
+        <div class="dots"><span class="dot red" onclick="closeWin('termWin')"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span>bash — aarav@portfolio:~</span>
+        <span>v2.6</span>
+      </div>
+      <div class="win-body" onclick="document.getElementById('cmdInput').focus()">
+        <div class="term-out" id="termOut"></div>
+        <div class="input-row">
+          <span class="prompt">aarav@dev:~$</span>
+          <input id="cmdInput" class="term-input" autocomplete="off" autofocus placeholder="Type 'help', 'projects', 'skills', 'about', or 'open projects'..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="win" id="projWin" style="top:80px; left:260px;">
+      <div class="win-bar" data-drag="projWin">
+        <div class="dots"><span class="dot red" onclick="closeWin('projWin')"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span>~/projects</span>
+        <span>3 items</span>
+      </div>
+      <div class="win-body" id="projWinBody"></div>
+    </div>
+
+    <div class="win" id="aboutWin" style="top:120px; left:340px;">
+      <div class="win-bar" data-drag="aboutWin">
+        <div class="dots"><span class="dot red" onclick="closeWin('aboutWin')"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span>About.md</span>
+        <span>UTF-8</span>
+      </div>
+      <div class="win-body" id="aboutWinBody"></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <button onclick="openWin('termWin')">&gt;_ Terminal</button>
+    <button onclick="openWin('projWin')">📁 Projects</button>
+    <button onclick="openWin('aboutWin')">📄 About.md</button>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script>
+    const D = window.PORTFOLIO_DATA;
+    let zCounter = 10;
+
+    function openWin(id) {
+      const w = document.getElementById(id);
+      w.classList.add("open");
+      w.style.zIndex = ++zCounter;
+    }
+    function closeWin(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Dragging
+    document.querySelectorAll("[data-drag]").forEach((bar) => {
+      let dragging = false, ox = 0, oy = 0;
+      const win = document.getElementById(bar.dataset.drag);
+      win.addEventListener("mousedown", () => { win.style.zIndex = ++zCounter; });
+      bar.addEventListener("mousedown", (e) => {
+        if (e.target.classList.contains("dot")) return;
+        dragging = true;
+        ox = e.clientX - win.offsetLeft;
+        oy = e.clientY - win.offsetTop;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        win.style.left = Math.max(0, e.clientX - ox) + "px";
+        win.style.top = Math.max(0, e.clientY - oy) + "px";
+      });
+      window.addEventListener("mouseup", () => (dragging = false));
+    });
+
+    document.getElementById("projWinBody").innerHTML = D.projects.map((p) => `
+      <div class="proj-item">
+        <div class="accent"><strong>${p.title}</strong> (${p.year}) — ${p.metrics}</div>
+        <div style="margin:4px 0;">${p.summary}</div>
+        <div class="muted">Stack: ${p.tags.join(" • ")}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("aboutWinBody").innerHTML = `
+      <p><strong class="accent"># ${D.name}</strong></p>
+      <p>${D.role} based in ${D.location}</p><br/>
+      <p>${D.bio}</p><br/>
+      <p class="prompt">Status: ${D.status}</p>
+      <p class="muted">Contact: ${D.email}</p>
+    `;
+
+    const out = document.getElementById("termOut");
+    const print = (html) => {
+      const div = document.createElement("div");
+      div.className = "line";
+      div.innerHTML = html;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    };
+
+    print(`<span class="accent">Welcome to ${D.name}'s Interactive Portfolio Shell!</span>`);
+    print(`<span class="muted">Try commands: help | whoami | projects | skills | open projects | clear</span>\n`);
+
+    const cmds = {
+      help: () => `<span class="accent">Available commands:</span>\n  whoami         - Profile summary\n  projects       - List featured builds\n  skills         - Show technical stack\n  contact        - Email & social handles\n  open projects  - Launch GUI Projects window\n  open about     - Launch About.md window\n  clear          - Clear terminal`,
+      whoami: () => `<span class="prompt">${D.name}</span> — ${D.role} (${D.location})\n${D.tagline}`,
+      projects: () => D.projects.map((p, i) => `${i + 1}. <span class="accent">${p.title}</span> — ${p.subtitle}\n   <span class="muted">[${p.tags.join(", ")}] | ${p.metrics}</span>`).join("\n"),
+      skills: () => Object.entries(D.skills).map(([k, v]) => `<span class="accent">${k}:</span> ${v.join(", ")}`).join("\n"),
+      contact: () => `Email: <span class="accent">${D.email}</span>\n` + D.socials.map((s) => `${s.name}: ${s.handle}`).join("\n"),
+      "open projects": () => { openWin("projWin"); return "Opened ~/projects window."; },
+      "open about": () => { openWin("aboutWin"); return "Opened About.md window."; }
+    };
+
+    const history = [];
+    let histIdx = 0;
+    const input = document.getElementById("cmdInput");
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const raw = input.value.trim();
+        input.value = "";
+        if (!raw) return;
+        history.push(raw);
+        histIdx = history.length;
+        print(`<span class="prompt">aarav@dev:~$</span> ${raw}`);
+        if (raw === "clear") { out.innerHTML = ""; return; }
+        const fn = cmds[raw.toLowerCase()];
+        print(fn ? fn() : `<span style="color:#f87171;">command not found: ${raw}</span> (type 'help')`);
+      } else if (e.key === "ArrowUp" && histIdx > 0) {
+        input.value = history[--histIdx];
+      } else if (e.key === "ArrowDown") {
+        histIdx = Math.min(history.length, histIdx + 1);
+        input.value = history[histIdx] || "";
+      }
+    });
+
+    setInterval(() => {
+      document.getElementById("topClock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }, 1000);
+
+    window.mountDemoSwitcher("02");
+  </script>
+</body>
+</html>

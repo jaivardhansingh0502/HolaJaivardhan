@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 • Bento Grid Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-hover: #172033;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px 92px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .bento {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tile:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: var(--card-hover);
+    }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+    }
+
+    .top-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    }
+    .theme-btn {
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--accent-soft); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    h1 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.03em; margin-bottom: 10px; }
+    .muted { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 13px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #082f49; border-color: transparent; }
+
+    .clock-val { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
+    .mini-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .stat-box {
+      padding: 14px; border-radius: 16px;
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border);
+    }
+    .stat-box strong { display: block; font-size: 22px; letter-spacing: -0.02em; }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+
+    .heatmap {
+      display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px;
+      margin: 14px 0 10px;
+    }
+    .cell {
+      aspect-ratio: 1; border-radius: 4px; background: rgba(148, 163, 184, 0.14);
+      cursor: pointer; transition: transform 0.12s ease;
+    }
+    .cell:hover { transform: scale(1.25); }
+    .l1 { background: rgba(52, 211, 153, 0.3); }
+    .l2 { background: rgba(52, 211, 153, 0.55); }
+    .l3 { background: rgba(52, 211, 153, 0.8); }
+    .l4 { background: #34d399; }
+
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .skill-pill {
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: rgba(148, 163, 184, 0.09); border: 1px solid var(--border);
+      cursor: default; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .skill-pill:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+
+    .proj-card { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 210px; }
+    .proj-card h3 { font-size: 20px; margin: 10px 0 6px; }
+    .proj-meta { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      max-width: 580px; width: 100%; background: var(--card);
+      border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn {
+      cursor: pointer; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 16px;
+    }
+    .modal-section { margin-top: 14px; }
+    .modal-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <main class="bento">
+    <section class="tile span-8">
+      <div class="top-row">
+        <span class="pill"><span class="dot"></span><span id="status"></span></span>
+        <button class="theme-btn" id="themeToggle">Toggle Light / Dark</button>
+      </div>
+      <h1 id="heroTitle"></h1>
+      <p class="muted" id="heroBio"></p>
+      <div class="cta-row">
+        <button class="btn primary" id="copyEmailBtn">Copy Email</button>
+        <a class="btn" href="#projects">Explore Projects ↓</a>
+      </div>
+    </section>
+
+    <section class="tile span-4">
+      <div class="mini-label">Local Time & Base</div>
+      <div class="clock-val" id="liveClock">--:--:--</div>
+      <p class="muted" id="locationText"></p>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="tile span-6">
+      <div class="top-row" style="margin-bottom:6px;">
+        <div class="mini-label">Live GitHub Activity Snapshot</div>
+        <span class="muted" id="heatmapTooltip" style="font-size:12px;">Hover any square</span>
+      </div>
+      <div class="heatmap" id="heatmap"></div>
+      <p class="muted" style="font-size:12px;">Consistent shipping streak across TypeScript, Go, and Rust repos.</p>
+    </section>
+
+    <section class="tile span-6">
+      <div class="mini-label">Core Technical Arsenal</div>
+      <div class="stack-pills" id="skillsWall"></div>
+    </section>
+
+    <div class="span-12" id="projects" style="margin-top:4px;">
+      <div class="mini-label" style="padding:0 4px;">Featured Case Studies (Click any tile to inspect)</div>
+    </div>
+    <div id="projectTiles" style="display:contents;"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <div class="proj-meta" id="modalMetrics"></div>
+      <div class="modal-section"><h4>Problem</h4><p class="muted" id="modalProblem"></p></div>
+      <div class="modal-section"><h4>Architecture</h4><p class="muted" id="modalArch"></p></div>
+      <div class="modal-section"><h4>Impact</h4><p class="muted" id="modalImpact"></p></div>
+    </div>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script>
+    const D = window.PORTFOLIO_DATA;
+    document.getElementById("status").textContent = D.status;
+    document.getElementById("heroTitle").textContent = `Hi, I'm ${D.name} — ${D.role}.`;
+    document.getElementById("heroBio").textContent = D.bio;
+    document.getElementById("locationText").textContent = `${D.location} • ${D.timezone}`;
+
+    function tickClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    document.getElementById("statsGrid").innerHTML = D.stats.slice(0, 2).map((s) => `
+      <div class="stat-box"><strong>${s.value}</strong><span>${s.label}</span></div>
+    `).join("");
+
+    const heatmap = document.getElementById("heatmap");
+    const levels = ["", "l1", "l2", "l3", "l4"];
+    for (let i = 0; i < 80; i++) {
+      const lvl = (i * 7 + (i % 5)) % 5;
+      const commits = lvl === 0 ? 0 : lvl * 3 + (i % 3);
+      const cell = document.createElement("div");
+      cell.className = `cell ${levels[lvl]}`;
+      cell.addEventListener("mouseenter", () => {
+        document.getElementById("heatmapTooltip").textContent = `${commits} commits on Day -${80 - i}`;
+      });
+      heatmap.appendChild(cell);
+    }
+
+    const allSkills = [...D.skills.Frontend, ...D.skills.Backend, ...D.skills.DevOps_AI];
+    document.getElementById("skillsWall").innerHTML = allSkills.map((s) => `<span class="skill-pill">${s}</span>`).join("");
+
+    document.getElementById("projectTiles").innerHTML = D.projects.map((p) => `
+      <article class="tile span-4 proj-card" data-id="${p.id}">
+        <div>
+          <div class="proj-meta">${p.year} • ${p.category}</div>
+          <h3>${p.title}</h3>
+          <p class="muted">${p.summary}</p>
+        </div>
+        <div>
+          <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      </article>
+    `).join("");
+
+    document.querySelectorAll(".proj-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        const p = D.projects.find((x) => x.id === el.dataset.id);
+        document.getElementById("modalTitle").textContent = `${p.title} — ${p.subtitle}`;
+        document.getElementById("modalMetrics").textContent = p.metrics;
+        document.getElementById("modalProblem").textContent = p.problem;
+        document.getElementById("modalArch").textContent = p.architecture;
+        document.getElementById("modalImpact").textContent = p.impact;
+        document.getElementById("modalBackdrop").classList.add("open");
+      });
+    });
+
+    document.getElementById("closeModal").onclick = () => document.getElementById("modalBackdrop").classList.remove("open");
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+    };
+
+    document.getElementById("themeToggle").onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    };
+
+    document.getElementById("copyEmailBtn").onclick = (e) => {
+      navigator.clipboard?.writeText(D.email);
+      e.target.textContent = `Copied: ${D.email}`;
+      setTimeout(() => (e.target.textContent = "Copy Email"), 2200);
+    };
+
+    window.mountDemoSwitcher("01");
+  </script>
+</body>
+</html>
