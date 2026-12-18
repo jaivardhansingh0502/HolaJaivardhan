@@ -1,8 +1,7 @@
 name: Deploy Vite React Portfolio to GitHub Pages
 
+# Manual trigger only while repository is private (free GitHub Pages requires public repo)
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
