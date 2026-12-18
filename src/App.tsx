@@ -12,6 +12,7 @@ import { IntroStackDeck } from "./components/IntroStackDeck";
 import { LiveSandboxes } from "./components/LiveSandboxes";
 import { PhotoShowcase } from "./components/PhotoShowcase";
 import { Pipeline3D } from "./components/Pipeline3D";
+import { PreloaderCurtain } from "./components/PreloaderCurtain";
 import { PORTFOLIO_DATA } from "./data/profile";
 import { playPop, setSoundEnabled } from "./utils/sound";
 
@@ -28,6 +29,7 @@ const CHAPTERS: Array<[string, string]> = [
 ];
 
 export function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [fontMode, setFontMode] = useState<"noto" | "times">("noto");
   const [soundOn, setSoundOn] = useState(true);
   const [chapterLabel, setChapterLabel] = useState("01 Hero");
@@ -177,6 +179,7 @@ export function App() {
 
   return (
     <>
+      {!introDone && <PreloaderCurtain onDone={() => setIntroDone(true)} />}
       <div className="scroll-progress" id="scrollProgress" style={{ width: `${scrollPct.toFixed(2)}%` }} />
       <div className="bg-orbs">
         <div className="orb o1" />
