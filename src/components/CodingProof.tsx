@@ -2,23 +2,155 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
 
-const GH_LEVELS = ["", "l1", "l2", "l3", "l4"] as const;
-const GH_PROJECTS = ["Gambit Engine", "MathBridge AI", "J.A.R.V.I.S.", "CodeBIT"];
+interface HeatmapDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface LiveRepoItem {
+  name: string;
+  url: string;
+  lang: string;
+  stars: number;
+}
+
+const DAYS_5_MONTHS = 154; // 22 weeks x 7 days
 const CIRC = 339.3;
+
+function buildHeatmapDays(
+  counts: Map<string, number>,
+  levels?: Map<string, number>
+): { cells: HeatmapDay[]; months: string[] } {
+  const now = new Date();
+  const todayUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const cells: HeatmapDay[] = [];
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthsSeen: string[] = [];
+
+  for (let offset = DAYS_5_MONTHS - 1; offset >= 0; offset--) {
+    const d = new Date(todayUtcMs - offset * 86400000);
+    const iso = d.toISOString().slice(0, 10);
+    const m = monthNames[d.getUTCMonth()];
+    if (monthsSeen[monthsSeen.length - 1] !== m) monthsSeen.push(m);
+
+    const count = counts.get(iso) ?? 0;
+    let level = levels?.get(iso);
+    if (level === undefined) {
+      level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
+    }
+    cells.push({ date: iso, count, level });
+  }
+  return { cells, months: monthsSeen.slice(-5) };
+}
+
+function calcStreakFromSortedDays(days: HeatmapDay[]): number {
+  let streak = 0;
+  for (let i = days.length - 1; i >= 0; i--) {
+    if (days[i].count > 0) {
+      streak++;
+    } else if (i < days.length - 1) {
+      break;
+    }
+  }
+  return streak;
+}
+
+const DEFAULT_REPOS: LiveRepoItem[] = [
+  { name: "portfolio", url: "https://github.com/jaivardhansingh0502/portfolio", lang: "TypeScript", stars: 0 },
+  { name: "MathBridge", url: "https://github.com/jaivardhansingh0502/MathBridge", lang: "Python", stars: 0 },
+  { name: "gambit-engine", url: "https://github.com/jaivardhansingh0502/gambit-engine", lang: "C++", stars: 0 }
+];
 
 export function CodingProof() {
   const { github } = PORTFOLIO_DATA;
+
+  // Real-time GitHub state
+  const [ghHoverInfo, setGhHoverInfo] = useState("Hover any square to inspect daily commits");
+  const [ghWaveIdx, setGhWaveIdx] = useState(-1);
+  const [ghTotal1Y, setGhTotal1Y] = useState(github.commits2026);
+  const [ghStreak, setGhStreak] = useState(github.streakDays);
+  const [ghActiveDays, setGhActiveDays] = useState(github.activeDaysYear);
+  const [repoCount, setRepoCount] = useState(github.mergedPRs);
+  const [starsCount, setStarsCount] = useState(Number(github.stars) || 6);
+  const [ghRepos, setGhRepos] = useState<LiveRepoItem[]>(DEFAULT_REPOS);
+  const [ghCountMap, setGhCountMap] = useState<Map<string, number>>(() => new Map());
+  const [ghLevelMap, setGhLevelMap] = useState<Map<string, number>>(() => new Map());
+  const [ghSyncStatus, setGhSyncStatus] = useState<"baseline" | "syncing" | "live">("baseline");
+
+  // Real-time LeetCode state
   const [leetcode, setLeetcode] = useState(PORTFOLIO_DATA.leetcode);
   const [lcSyncStatus, setLcSyncStatus] = useState<"baseline" | "syncing" | "live">("baseline");
-  const [hoverInfo, setHoverInfo] = useState("Hover any square to inspect commits");
-  const [waveTick, setWaveTick] = useState<number>(-1);
-  const [repoCount, setRepoCount] = useState<number>(github.mergedPRs);
-  const [repoLabel, setRepoLabel] = useState("Public Repos");
-  const [starsText, setStarsText] = useState(`${github.stars} ★`);
-
+  const [lcHoverInfo, setLcHoverInfo] = useState("Hover any square to inspect daily submissions");
+  const [lcCountMap, setLcCountMap] = useState<Map<string, number>>(() => new Map());
   const [leetFocus, setLeetFocus] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [ringVisible, setRingVisible] = useState(false);
   const lcCardRef = useRef<HTMLElement | null>(null);
+
+  const ghHeatmap = useMemo(() => buildHeatmapDays(ghCountMap, ghLevelMap), [ghCountMap, ghLevelMap]);
+  const lcHeatmap = useMemo(() => buildHeatmapDays(lcCountMap), [lcCountMap]);
+
+  const syncGitHub = useCallback(async (withPop = false) => {
+    const u = PORTFOLIO_DATA.github.username;
+    if (!u) return;
+    if (withPop) playPop(680);
+    setGhSyncStatus("syncing");
+    try {
+      const [userRes, reposRes, contribRes] = await Promise.allSettled([
+        fetch(`https://api.github.com/users/${u}`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`https://api.github.com/users/${u}/repos?sort=updated&per_page=12`, { signal: AbortSignal.timeout(9000) }).then((r) =>
+          r.ok ? r.json() : null
+        ),
+        fetch(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`, { signal: AbortSignal.timeout(9000) }).then((r) =>
+          r.ok ? r.json() : null
+        )
+      ]);
+
+      const user = userRes.status === "fulfilled" ? userRes.value : null;
+      const repos = reposRes.status === "fulfilled" ? reposRes.value : null;
+      const contrib = contribRes.status === "fulfilled" ? contribRes.value : null;
+
+      let updated = false;
+      if (user && typeof user.public_repos === "number") {
+        setRepoCount(user.public_repos);
+        updated = true;
+      }
+      if (Array.isArray(repos) && repos.length) {
+        setStarsCount(repos.reduce((s: number, r: { stargazers_count?: number }) => s + (r.stargazers_count || 0), 0));
+        setGhRepos(
+          repos.slice(0, 3).map((r: { name: string; html_url: string; language?: string; stargazers_count?: number }) => ({
+            name: r.name,
+            url: r.html_url,
+            lang: r.language || "Code",
+            stars: r.stargazers_count || 0
+          }))
+        );
+        updated = true;
+      }
+      if (contrib && Array.isArray(contrib.contributions)) {
+        const list = contrib.contributions as HeatmapDay[];
+        const cMap = new Map<string, number>();
+        const lMap = new Map<string, number>();
+        let active = 0;
+        for (const item of list) {
+          cMap.set(item.date, item.count || 0);
+          lMap.set(item.date, item.level || 0);
+          if ((item.count || 0) > 0) active++;
+        }
+        setGhCountMap(cMap);
+        setGhLevelMap(lMap);
+        setGhActiveDays(active);
+        setGhStreak(calcStreakFromSortedDays(list));
+        if (typeof contrib.total?.lastYear === "number") {
+          setGhTotal1Y(contrib.total.lastYear);
+        }
+        updated = true;
+      }
+      setGhSyncStatus(updated ? "live" : "baseline");
+    } catch {
+      setGhSyncStatus("baseline");
+    }
+  }, []);
 
   const syncLeetCode = useCallback(async (withPop = false) => {
     const u = PORTFOLIO_DATA.leetcode.username;
@@ -35,6 +167,20 @@ export function CodingProof() {
       const prof = profRes.status === "fulfilled" ? profRes.value : null;
       const cal = calRes.status === "fulfilled" ? calRes.value : null;
       const sub = subRes.status === "fulfilled" ? subRes.value : null;
+
+      if (cal && typeof cal.submissionCalendar === "string") {
+        try {
+          const parsed = JSON.parse(cal.submissionCalendar) as Record<string, number>;
+          const lcMap = new Map<string, number>();
+          for (const [ts, count] of Object.entries(parsed)) {
+            const iso = new Date(Number(ts) * 1000).toISOString().slice(0, 10);
+            lcMap.set(iso, (lcMap.get(iso) ?? 0) + Number(count));
+          }
+          setLcCountMap(lcMap);
+        } catch {
+          // ignore malformed calendar JSON
+        }
+      }
 
       if (prof || cal || (sub && Array.isArray(sub.submission))) {
         setLeetcode((prev) => ({
@@ -66,43 +212,9 @@ export function CodingProof() {
   }, []);
 
   useEffect(() => {
+    syncGitHub(false);
     syncLeetCode(false);
-  }, [syncLeetCode]);
-
-  const cells = useMemo(() => {
-    return Array.from({ length: 112 }, (_, i) => {
-      const lvl = (i * 5 + (i % 7)) % 5;
-      const commits = lvl === 0 ? 0 : lvl * 3 + (i % 4);
-      return {
-        idx: i,
-        cls: GH_LEVELS[lvl],
-        commits,
-        project: GH_PROJECTS[i % GH_PROJECTS.length],
-        day: 112 - i
-      };
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!github.username) return;
-    Promise.all([
-      fetch(`https://api.github.com/users/${github.username}`).then((r) => (r.ok ? r.json() : null)),
-      fetch(`https://api.github.com/users/${github.username}/repos?sort=updated&per_page=12`).then((r) =>
-        r.ok ? r.json() : null
-      )
-    ])
-      .then(([user, repos]) => {
-        if (user && typeof user.public_repos === "number") {
-          setRepoCount(user.public_repos);
-          setRepoLabel("Public Repos (Live)");
-        }
-        if (Array.isArray(repos) && repos.length) {
-          const totalStars = repos.reduce((sum: number, r: { stargazers_count?: number }) => sum + (r.stargazers_count || 0), 0);
-          setStarsText(`${totalStars} ★`);
-        }
-      })
-      .catch(() => {});
-  }, [github.username]);
+  }, [syncGitHub, syncLeetCode]);
 
   useEffect(() => {
     const el = lcCardRef.current;
@@ -113,7 +225,7 @@ export function CodingProof() {
           setRingVisible(true);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -121,10 +233,10 @@ export function CodingProof() {
 
   const replayStreakWave = () => {
     playPop(720);
-    cells.forEach((_, idx) => {
-      setTimeout(() => setWaveTick(idx), idx * 7);
+    ghHeatmap.cells.forEach((_, idx) => {
+      setTimeout(() => setGhWaveIdx(idx), idx * 5);
     });
-    setTimeout(() => setWaveTick(-1), cells.length * 7 + 220);
+    setTimeout(() => setGhWaveIdx(-1), ghHeatmap.cells.length * 5 + 200);
   };
 
   const total = leetcode.solvedTotal;
@@ -132,77 +244,138 @@ export function CodingProof() {
   const mLen = ringVisible ? (leetcode.medium.solved / total) * CIRC : 0;
   const hLen = ringVisible ? (leetcode.hard.solved / total) * CIRC : 0;
 
-  const topicInfo =
-    leetFocus === "all"
-      ? leetcode.topPercent
-      : `Topics: ${leetcode[leetFocus].topics}`;
+  const topicInfo = leetFocus === "all" ? leetcode.topPercent : `Topics: ${leetcode[leetFocus].topics}`;
   const centerVal = leetFocus === "all" ? leetcode.solvedTotal : leetcode[leetFocus].solved;
   const centerSub = leetFocus === "all" ? "Solved" : leetFocus.toUpperCase();
 
   return (
     <section className="section" id="proof">
-      <div className="sec-tag">05 / Coding Proof</div>
+      <div className="sec-tag">05 / Real-Time Coding Proof</div>
       <h2 className="sec-title">
-        LeetCode &amp; <span className="serif">daily</span> commits.
+        Live GitHub &amp; LeetCode <span className="serif">heatmaps.</span>
       </h2>
       <p className="sec-desc">
-        Live GitHub metrics for @jaivardhansingh0502—hover any commit square, replay the streak wave, or inspect
-        problem-solving stats.
+        Synced automatically in real time across the last 5 months—hover any square on GitHub or LeetCode to inspect daily
+        activity.
       </p>
 
       <div className="proof-grid">
+        {/* GITHUB LIVE CARD */}
         <article className="pop-surface proof-card pop-in tilt-3d" id="ghCard">
           <span className="pop-float-tag" style={{ background: "var(--mint)" }}>
-            🔥 <span id="ghStreakBadge">{github.streakDays}-Day Streak</span>
+            🔥 <span id="ghStreakBadge">{ghStreak}-Day Streak</span>
           </span>
           <div className="gh-head">
             <div>
-              <h3 style={{ fontSize: 21, marginBottom: 2 }}>GitHub Activity (@{github.username})</h3>
+              <h3 style={{ fontSize: 21, marginBottom: 2 }}>
+                GitHub (
+                <a
+                  href={github.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--indigo)", textDecoration: "none" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  @{github.username} ↗
+                </a>
+                )
+              </h3>
               <span style={{ fontSize: 12.5, color: "var(--muted)" }} id="ghHoverInfo">
-                {hoverInfo}
+                {ghHoverInfo}
               </span>
             </div>
-            <button
-              type="button"
-              className="pb-btn active"
-              onClick={(e) => {
-                e.stopPropagation();
-                replayStreakWave();
-              }}
-            >
-              ⚡ Replay Wave
-            </button>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                id="ghSyncBtn"
+                className={`pb-btn ${ghSyncStatus === "live" ? "mint" : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  syncGitHub(true);
+                }}
+              >
+                {ghSyncStatus === "live" ? "● Live Synced" : ghSyncStatus === "syncing" ? "↻ Syncing..." : "↻ Live Sync"}
+              </button>
+              <button
+                type="button"
+                className="pb-btn active"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  replayStreakWave();
+                }}
+              >
+                ⚡ Wave
+              </button>
+            </div>
           </div>
 
-          <div className="gh-grid" id="ghGrid">
-            {cells.map((c) => {
-              const isWave = waveTick >= 0 && Math.abs(c.idx - waveTick) <= 3;
-              return (
-                <div
-                  key={c.idx}
-                  className={`gh-cell ${c.cls} ${isWave ? "wave-pop" : ""}`}
-                  onMouseEnter={() => setHoverInfo(`${c.commits} commits • ${c.project} (Day -${c.day})`)}
-                />
-              );
-            })}
+          <div className="hm-wrap">
+            <div className="hm-head-row">
+              <span>Last 5 Months Activity</span>
+              <div className="hm-months">
+                {ghHeatmap.months.map((m) => (
+                  <span key={m}>{m}</span>
+                ))}
+              </div>
+            </div>
+            <div className="gh-grid" id="ghGrid">
+              {ghHeatmap.cells.map((c, idx) => {
+                const isWave = ghWaveIdx >= 0 && Math.abs(idx - ghWaveIdx) <= 4;
+                const lvlCls = c.level > 0 ? `l${Math.min(4, c.level)}` : "";
+                return (
+                  <div
+                    key={c.date}
+                    className={`gh-cell ${lvlCls} ${isWave ? "wave-pop" : ""}`}
+                    title={`${c.count} contributions on ${c.date}`}
+                    onMouseEnter={() =>
+                      setGhHoverInfo(`${c.count} ${c.count === 1 ? "contribution" : "contributions"} • ${c.date}`)
+                    }
+                  />
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lc-recent" id="ghRecentRepos">
+            {ghRepos.map((repo) => (
+              <a
+                key={repo.name}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="lc-row"
+                style={{ textDecoration: "none", color: "inherit" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span>
+                  <strong>{repo.name}</strong>
+                </span>
+                <span style={{ color: "var(--indigo)", fontWeight: 700 }}>
+                  {repo.lang} • {repo.stars} ★ ↗
+                </span>
+              </a>
+            ))}
           </div>
 
           <div className="gh-stats-row">
             <div className="gh-stat-box">
-              <strong id="ghCommitsVal">{github.commits2026.toLocaleString()}</strong>
-              <span>Commits (2026)</span>
+              <strong id="ghCommitsVal">{ghTotal1Y.toLocaleString()}</strong>
+              <span>Contributions (1Y)</span>
             </div>
             <div className="gh-stat-box">
-              <strong id="ghPrsVal">{repoCount}</strong>
-              <span id="ghPrsLabel">{repoLabel}</span>
+              <strong id="ghActiveVal">{ghActiveDays} Days</strong>
+              <span>Active Days (1Y)</span>
             </div>
             <div className="gh-stat-box">
-              <strong id="ghStarsVal">{starsText}</strong>
-              <span>GitHub Stars</span>
+              <strong id="ghPrsVal">
+                {repoCount} / {starsCount} ★
+              </strong>
+              <span id="ghPrsLabel">Repos • Stars</span>
             </div>
           </div>
         </article>
 
+        {/* LEETCODE LIVE CARD */}
         <article className="pop-surface proof-card pop-in tilt-3d" style={{ transitionDelay: "120ms" }} id="lcCard" ref={lcCardRef}>
           <span className="pop-float-tag" style={{ background: "var(--amber)", color: "var(--ink)" }}>
             🔥 <span id="lcBadgeText">{leetcode.currentStreak}-Day Streak</span>
@@ -336,6 +509,32 @@ export function CodingProof() {
                   </a>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="hm-wrap">
+            <div className="hm-head-row">
+              <span id="lcHoverInfo">{lcHoverInfo}</span>
+              <div className="hm-months">
+                {lcHeatmap.months.map((m) => (
+                  <span key={m}>{m}</span>
+                ))}
+              </div>
+            </div>
+            <div className="gh-grid" id="lcGrid">
+              {lcHeatmap.cells.map((c) => {
+                const lvlCls = c.level > 0 ? `lc-l${Math.min(4, c.level)}` : "";
+                return (
+                  <div
+                    key={c.date}
+                    className={`gh-cell ${lvlCls}`}
+                    title={`${c.count} submissions on ${c.date}`}
+                    onMouseEnter={() =>
+                      setLcHoverInfo(`${c.count} ${c.count === 1 ? "submission" : "submissions"} • ${c.date}`)
+                    }
+                  />
+                );
+              })}
             </div>
           </div>
 

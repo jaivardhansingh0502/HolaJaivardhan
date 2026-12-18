@@ -49,8 +49,10 @@ export interface PortfolioData {
   bio: string;
   github: {
     username: string;
+    profileUrl: string;
     commits2026: number;
     streakDays: number;
+    activeDaysYear: number;
     mergedPRs: number;
     stars: string;
   };
@@ -104,10 +106,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
   bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love combining crisp interactive UI with core C++ / Python systems and AI engineering—currently open to Software Engineering internships.",
   github: {
     username: "jaivardhansingh0502",
-    commits2026: 1284,
-    streakDays: 42,
+    profileUrl: "https://github.com/jaivardhansingh0502",
+    commits2026: 246,
+    streakDays: 2,
+    activeDaysYear: 71,
     mergedPRs: 6,
-    stars: "7+"
+    stars: "6"
   },
   projects: [
     {

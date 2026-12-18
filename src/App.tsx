@@ -3,6 +3,7 @@ import { AiTwinSpotlight, buildTwinReply, type SpotMessage } from "./components/
 import { BentoVault } from "./components/BentoVault";
 import { BitCampusHero } from "./components/BitCampusHero";
 import { CodingProof } from "./components/CodingProof";
+import { CurrentWorkingOn } from "./components/CurrentWorkingOn";
 import { DotBackground } from "./components/DotBackground";
 import { FinaleContact } from "./components/FinaleContact";
 import { FloatingDock } from "./components/FloatingDock";
@@ -16,6 +17,7 @@ import { playPop, setSoundEnabled } from "./utils/sound";
 
 const CHAPTERS: Array<[string, string]> = [
   ["hero", "01 Hero"],
+  ["current", "Current: MathBridge"],
   ["vault", "02 Projects"],
   ["explode", "03 3D Stack"],
   ["apps", "04 Sandboxes"],
@@ -210,6 +212,7 @@ export function App() {
         onAskSpotlight={askSpotlight}
         onOpenSpotlight={() => setSpotOpen(true)}
       />
+      <CurrentWorkingOn onSelectMathBridge={() => handleSelectApp(1)} />
       <BentoVault
         onSelectApp={handleSelectApp}
         onOpenSpotlight={() => setSpotOpen(true)}
