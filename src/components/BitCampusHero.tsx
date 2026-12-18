@@ -13,9 +13,9 @@ interface CampusDot {
 }
 
 const DOT_MODES = [
-  { label: "Fine Dots", gap: 6 },
-  { label: "Medium Dots", gap: 8 },
-  { label: "Bold Dots", gap: 11 }
+  { label: "Solid Dots", gap: 5 },
+  { label: "Medium Dots", gap: 7 },
+  { label: "Bold Dots", gap: 10 }
 ] as const;
 
 interface BitCampusHeroProps {
@@ -45,11 +45,13 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
     let settledFrames = 0;
     const staticCanvas = document.createElement("canvas");
     const staticCtx = staticCanvas.getContext("2d");
+    const basePhotoCanvas = document.createElement("canvas");
+    const basePhotoCtx = basePhotoCanvas.getContext("2d");
     let staticReady = false;
     let rafId = 0;
 
     const buildDotGrid = (scatter = false) => {
-      if (!img.complete || !img.naturalWidth || !staticCtx) return;
+      if (!img.complete || !img.naturalWidth || !staticCtx || !basePhotoCtx) return;
       const rect = hero.getBoundingClientRect();
       const w = Math.max(320, Math.floor(rect.width));
       const h = Math.max(480, Math.floor(rect.height));
@@ -62,6 +64,9 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
       staticCanvas.width = w * dpr;
       staticCanvas.height = h * dpr;
       staticCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      basePhotoCanvas.width = w;
+      basePhotoCanvas.height = h;
 
       const off = document.createElement("canvas");
       off.width = w;
@@ -76,31 +81,48 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
       const dy = (h - dh) * 0.35;
       octx.drawImage(img, dx, dy, dw, dh);
 
-      const data = octx.getImageData(0, 0, w, h).data;
+      const imgData = octx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      // Paint out the bottom-right mute widget on the underlying photo & darken tone for realism
+      const graded = basePhotoCtx.createImageData(w, h);
+      const gd = graded.data;
+      for (let py = 0; py < h; py++) {
+        for (let px = 0; px < w; px++) {
+          let sx = px;
+          const nx = (px - dx) / dw;
+          const ny = (py - dy) / dh;
+          if (nx > 0.87 && ny > 0.74) {
+            sx = Math.max(0, Math.floor(px - dw * 0.14));
+          }
+          const srcI = (py * w + sx) * 4;
+          const dstI = (py * w + px) * 4;
+          const sr = data[srcI];
+          const sg = data[srcI + 1];
+          const sb = data[srcI + 2];
+          const lum = (0.299 * sr + 0.587 * sg + 0.114 * sb) / 255;
+          const mult = lum > 0.84 ? 0.86 : 0.76;
+          gd[dstI] = Math.max(0, Math.min(255, Math.round(((sr - 128) * 1.24 + 128) * mult)));
+          gd[dstI + 1] = Math.max(0, Math.min(255, Math.round(((sg - 128) * 1.24 + 128) * mult)));
+          gd[dstI + 2] = Math.max(0, Math.min(255, Math.round(((sb - 128) * 1.24 + 128) * mult)));
+          gd[dstI + 3] = 255;
+        }
+      }
+      basePhotoCtx.putImageData(graded, 0, 0);
+
       const gap = DOT_MODES[modeIdxRef.current].gap;
       dots = [];
 
       for (let y = Math.floor(gap / 2); y < h; y += gap) {
         for (let x = Math.floor(gap / 2); x < w; x += gap) {
-          let sx = x;
-          const nx = (x - dx) / dw;
-          const ny = (y - dy) / dh;
-          if (nx > 0.87 && ny > 0.74) {
-            sx = Math.max(0, Math.floor(x - dw * 0.14));
-          }
-          const idx = (y * w + sx) * 4;
-          let r = data[idx];
-          let g = data[idx + 1];
-          let b = data[idx + 2];
+          const idx = (y * w + x) * 4;
+          const r = gd[idx];
+          const g = gd[idx + 1];
+          const b = gd[idx + 2];
           const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-          if (lum <= 0.85) {
-            r = Math.max(0, Math.round((r - 128) * 1.18 + 110));
-            g = Math.max(0, Math.round((g - 128) * 1.18 + 110));
-            b = Math.max(0, Math.round((b - 128) * 1.18 + 110));
-          }
-          const radius = lum > 0.85 ? gap * 0.25 : gap * (0.49 - lum * 0.14);
-          const alpha = lum > 0.88 ? 0.55 : 0.98;
+          const radius = lum > 0.82 ? gap * 0.42 : gap * (0.58 - lum * 0.08);
+          const alpha = lum > 0.84 ? 0.72 : 0.98;
           dots.push({
             bx: x,
             by: y,
@@ -115,6 +137,9 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
       }
 
       staticCtx.clearRect(0, 0, w, h);
+      staticCtx.globalAlpha = 0.78;
+      staticCtx.drawImage(basePhotoCanvas, 0, 0, w, h);
+      staticCtx.globalAlpha = 1;
       for (const d of dots) {
         staticCtx.fillStyle = d.col;
         staticCtx.beginPath();
@@ -154,6 +179,9 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
         const w = hr.width;
         const h = hr.height;
         ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = 0.78;
+        ctx.drawImage(basePhotoCanvas, 0, 0, w, h);
+        ctx.globalAlpha = 1;
         let moving = false;
         const radius = 115;
 

@@ -151,8 +151,8 @@
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        radial-gradient(ellipse 58% 62% at 22% 72%, rgba(248,247,243,0.74) 0%, rgba(248,247,243,0.28) 58%, rgba(248,247,243,0.0) 100%),
-        linear-gradient(180deg, rgba(248,247,243,0.22) 0%, rgba(248,247,243,0.0) 35%, rgba(248,247,243,0.38) 100%);
+        radial-gradient(ellipse 46% 52% at 22% 76%, rgba(248,247,243,0.78) 0%, rgba(248,247,243,0.34) 52%, rgba(248,247,243,0.0) 86%),
+        linear-gradient(180deg, rgba(18,18,23,0.08) 0%, rgba(18,18,23,0.0) 40%, rgba(248,247,243,0.16) 100%);
     }
     .hero-content {
       position: relative; z-index: 2;
