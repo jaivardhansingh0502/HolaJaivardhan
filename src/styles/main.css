@@ -890,6 +890,35 @@
     }
     .mini-avatar-stack img:first-child { margin-left: 0; }
 
+    /* SOCIALS SHOWCASE CARD (#socials) */
+    .socials-card {
+      margin-bottom: 24px; padding: 26px 30px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(240,249,255,0.75), rgba(253,242,248,0.72));
+    }
+    .socials-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .social-pill-card {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 11px 18px 11px 12px; border-radius: 20px;
+      background: #fff; border: 1px solid var(--border);
+      text-decoration: none; color: var(--ink);
+      box-shadow: 0 10px 24px -12px rgba(18,18,23,0.12);
+      transition: transform 0.35s var(--spring), box-shadow 0.28s, border-color 0.25s;
+    }
+    .social-pill-card:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: var(--shadow-pop);
+      border-color: rgba(79,70,229,0.35);
+    }
+    .social-ico {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center; flex-shrink: 0; color: #fff;
+    }
+    .social-ico.linkedin { background: #0a66c2; }
+    .social-ico.instagram {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
     /* SECTION 7: SCROLL-ZOOMING FINALE CARD */
     .finale-card {
       padding: 44px 36px; text-align: center;

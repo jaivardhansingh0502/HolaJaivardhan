@@ -30,6 +30,9 @@ export function buildTwinReply(q: string): string {
   if (l.includes("leetcode") || l.includes("commit") || l.includes("github") || l.includes("dsa") || l.includes("streak")) {
     return `<strong>${D.leetcode.solvedTotal} LeetCode problems</strong> solved (${D.leetcode.easy.solved} Easy / ${D.leetcode.medium.solved} Med / ${D.leetcode.hard.solved} Hard) with a <strong>${D.leetcode.currentStreak}-day current streak</strong> and <strong>${D.leetcode.totalActiveDays} all-time active days</strong> on <strong>${D.leetcode.username}</strong> + live GitHub profile <strong>@${D.github.username}</strong>.`;
   }
+  if (l.includes("linkedin") || l.includes("instagram") || l.includes("social") || l.includes("contact")) {
+    return `Connect with <strong>${D.name}</strong> on <strong>LinkedIn</strong> (${D.socials.linkedin.url}), <strong>Instagram</strong> (${D.socials.instagram.handle}), or email <strong>${D.email}</strong>.`;
+  }
   if (l.includes("hire") || l.includes("avail") || l.includes("intern")) {
     return `Yes! <strong>${D.status}</strong> — 4th Sem B.Tech CSE at BIT Mesra. Reach out at <strong>${D.email}</strong>.`;
   }

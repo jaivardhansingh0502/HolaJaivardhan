@@ -82,6 +82,10 @@ export interface PortfolioData {
     hard: LeetCodeTier;
     recent: Array<{ title: string; slug: string; diff: "Easy" | "Medium" | "Hard"; runtime: string }>;
   };
+  socials: {
+    linkedin: { label: string; handle: string; url: string };
+    instagram: { label: string; handle: string; url: string };
+  };
   photos: PhotoItem[];
 }
 
@@ -220,6 +224,18 @@ export const PORTFOLIO_DATA: PortfolioData = {
         runtime: "Medium • C++"
       }
     ]
+  },
+  socials: {
+    linkedin: {
+      label: "LinkedIn",
+      handle: "Jaivardhan Singh",
+      url: "https://www.linkedin.com/in/jaivardhan-singh-4a69b8380/"
+    },
+    instagram: {
+      label: "Instagram",
+      handle: "@jaivardhansingh05",
+      url: "https://www.instagram.com/jaivardhansingh05/"
+    }
   },
   photos: [
     { src: "assets/photo-desk.jpg", title: "Window Light & Coffee", exif: "35mm • f/1.8", frame: "01" },

@@ -372,6 +372,8 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       const urls: Record<string, string> = {
         github: "https://github.com/jaivardhansingh0502",
         leetcode: "https://leetcode.com/u/Jaivardhan_Singh08/",
+        linkedin: "https://www.linkedin.com/in/jaivardhan-singh-4a69b8380/",
+        instagram: "https://www.instagram.com/jaivardhansingh05/",
         gambit: "https://jaivardhansingh0502.github.io/gambit-engine/",
         mathbridge: "https://github.com/jaivardhansingh0502/MathBridge",
         jarvis: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant"
