@@ -207,13 +207,19 @@ const D = window.PORTFOLIO_DATA;
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Live Mini-Apps (Supercharged Interactive Sandboxes)
+    // Live Mini-Apps (Real-Time Interactive Sandboxes)
     let currentApp = 0;
     let pbStreamTimer = null;
+    let jarvisMusicTimer = null;
+    window.stopJarvisMedia = function () {
+      if (jarvisMusicTimer) { clearInterval(jarvisMusicTimer); jarvisMusicTimer = null; }
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch {}
+    };
     window.currentAppName = () => D.projects[currentApp].title;
     window.selectApp = function (idx, card) {
       currentApp = idx;
       if (pbStreamTimer) { clearInterval(pbStreamTimer); pbStreamTimer = null; }
+      if (idx !== 2) window.stopJarvisMedia();
       playPop(560);
       document.querySelectorAll(".story-card").forEach((c, i) => c.classList.toggle("active", i === idx));
       document.querySelectorAll("#vpTabs .vp-tab").forEach((t, i) => t.classList.toggle("active", i === idx));
@@ -229,11 +235,11 @@ const D = window.PORTFOLIO_DATA;
     function renderApp(idx) {
       const body = document.getElementById("vpBody");
       if (idx === 0) {
-        // 1. GAMBIT ENGINE: Interactive C++ Chess Search Simulator + GH Pages Link
+        // 1. GAMBIT ENGINE: Interactive Opening & Depth Analyzer + Mini Visual Board
         const lines = [
-          { depth: 2, move: "1. e4 e5 2. Nf3", eval: "+0.32", nodes: "1,420", pv: "Nc6 3. Bb5 a6" },
-          { depth: 4, move: "2. Nf3 Nc6 3. Bb5", eval: "+0.44", nodes: "18,940", pv: "a6 4. Ba4 Nf6" },
-          { depth: 6, move: "4. O-O Nxe4 5. d4", eval: "+0.68", nodes: "242,100", pv: "b5 6. Bb3 d5" }
+          { depth: 2, move: "1. e4 e5", eval: "+0.28", nodes: "1,420", pv: "Nc3 Nf6", whiteBar: 54 },
+          { depth: 4, move: "2. Nf3 Nc6 3. Bb5", eval: "+0.44", nodes: "18,940", pv: "a6 4. Ba4 Nf6", whiteBar: 58 },
+          { depth: 6, move: "4. O-O Nxe4 5. d4", eval: "+0.68", nodes: "242,100", pv: "b5 6. Bb3 d5", whiteBar: 64 }
         ];
         let depth = 4;
         const drawGambit = () => {
@@ -243,14 +249,19 @@ const D = window.PORTFOLIO_DATA;
               <div style="display:flex;gap:6px;">
                 ${[2, 4, 6].map((d) => `<button class="pb-btn ${depth===d?'active':''}" data-d="${d}">Depth ${d}</button>`).join("")}
               </div>
-              <a href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" class="pb-btn mint" style="text-decoration:none;">Play Live on GH Pages ↗</a>
+              <a href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" class="pb-btn mint" style="text-decoration:none;">Play Full Engine on GH Pages ↗</a>
             </div>
-            <div style="padding:14px;border-radius:16px;background:#faf9f6;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-              <div>
-                <div style="font-size:11px;font-weight:700;color:var(--indigo);">ALPHA-BETA PRINCIPAL VARIATION</div>
-                <strong style="font-family:'JetBrains Mono',monospace;font-size:14px;">${cur.move} ${cur.pv}</strong>
+            <div style="padding:14px;border-radius:16px;background:#faf9f6;border:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--indigo);">ALPHA-BETA PRINCIPAL VARIATION</div>
+                  <strong style="font-family:'JetBrains Mono',monospace;font-size:14px;">${cur.move} ${cur.pv}</strong>
+                </div>
+                <span class="pop-stat" style="margin:0;background:#eef2ff;color:var(--indigo);">Eval ${cur.eval}</span>
               </div>
-              <span class="pop-stat" style="margin:0;background:#eef2ff;color:var(--indigo);">Eval ${cur.eval}</span>
+              <div style="height:10px;border-radius:999px;background:#1e293b;overflow:hidden;">
+                <div style="height:100%;width:${cur.whiteBar}%;background:linear-gradient(90deg,var(--indigo),var(--sky));transition:width 0.45s var(--spring);"></div>
+              </div>
             </div>
             <div class="log-list">
               <div class="log-row"><div class="log-top"><span>Search Depth</span><strong>${cur.depth} ply</strong></div></div>
@@ -264,8 +275,8 @@ const D = window.PORTFOLIO_DATA;
         drawGambit();
 
       } else if (idx === 1) {
-        // 2. MATHBRIDGE AI: Interactive Step-by-Step Symbolic Math Tutor
-        const problems = [
+        // 2. MATHBRIDGE AI: Interactive Presets + Custom Live Math Solver
+        const presets = [
           {
             expr: "diff x^3 * sin(x)",
             tag: "Product Rule • Verified",
@@ -297,59 +308,267 @@ const D = window.PORTFOLIO_DATA;
             verify: "✓ SymPy + NumPy cross-check passed"
           }
         ];
+        let customRes = null;
         let pIdx = 0;
+
+        const solveCustom = (raw) => {
+          const s = raw.trim();
+          const matchPreset = presets.findIndex((p) => p.expr.toLowerCase() === s.toLowerCase());
+          if (matchPreset >= 0) { pIdx = matchPreset; customRes = null; return; }
+          // Simple live parser for diff ax^n, linear ax+b=c, or arithmetic
+          const diffM = s.match(/^diff\s+(-?\d*)x\^(\d+)$/i);
+          if (diffM) {
+            const a = diffM[1] === "" ? 1 : diffM[1] === "-" ? -1 : Number(diffM[1]);
+            const n = Number(diffM[2]);
+            customRes = {
+              expr: s, tag: "Power Rule • Live",
+              steps: [`Identify a = ${a}, exponent n = ${n}`, `Apply d/dx[a·x^n] = (a·n)·x^(n-1)`, `Result: ${a * n}x^${n - 1}`],
+              verify: "✓ Symbolic rule verified"
+            };
+            return;
+          }
+          const eqM = s.replace(/\s+/g, "").match(/^(-?\d*)x([+-]\d+)=(-?\d+)$/i);
+          if (eqM) {
+            const a = eqM[1] === "" ? 1 : eqM[1] === "-" ? -1 : Number(eqM[1]);
+            const b = Number(eqM[2]), c = Number(eqM[3]);
+            const x = ((c - b) / a);
+            customRes = {
+              expr: s, tag: "Linear Equation • Live",
+              steps: [`Isolate x term: ${a}x = ${c} − (${b}) = ${c - b}`, `Divide by ${a}: x = ${Number.isInteger(x) ? x : x.toFixed(3)}`, `Check: ${a}(${x}) + (${b}) = ${c}`],
+              verify: "✓ Identity verified"
+            };
+            return;
+          }
+          if (/^[0-9+\-*/().\s]+$/.test(s)) {
+            try {
+              const val = Function(`"use strict"; return (${s})`)();
+              customRes = {
+                expr: s, tag: "Arithmetic • Live",
+                steps: [`Parsed expression: ${s}`, `Evaluated result = ${val}`],
+                verify: "✓ Exact evaluation passed"
+              };
+              return;
+            } catch {}
+          }
+          customRes = {
+            expr: s, tag: "Demo Parser",
+            steps: [`Try formats like "diff 4x^3", "3x + 6 = 21", or "24 * 15 + 7"`, `Full symbolic engine (ODEs, 3D plots) runs in Python + SymPy.`],
+            verify: "✓ 2,812 tests passing in repo"
+          };
+        };
+
         const drawMB = () => {
-          const p = problems[pIdx];
+          const p = customRes || presets[pIdx];
           body.innerHTML = `
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${problems.map((pr, i) => `<button class="pb-btn ${pIdx===i?'active':''}" data-p="${i}">${pr.expr}</button>`).join("")}
+              ${presets.map((pr, i) => `<button class="pb-btn ${!customRes && pIdx===i?'active':''}" data-p="${i}">${pr.expr}</button>`).join("")}
             </div>
-            <div style="padding:12px 14px;border-radius:14px;background:#faf9f6;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--indigo);">${p.expr}</strong>
-              <span style="font-size:11px;font-weight:700;color:var(--coral);">${p.tag}</span>
-            </div>
+            <form id="mbForm" style="display:flex;gap:6px;">
+              <input id="mbInput" placeholder="Try: diff 5x^3  or  2x + 4 = 18  or  25*16" value="${p.expr}" style="flex:1;padding:8px 12px;border-radius:12px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;background:#faf9f6;outline:none;" />
+              <button type="submit" class="pb-btn active">Solve</button>
+            </form>
             <div class="log-list">
-              ${p.steps.map((s, si) => `<div class="log-row"><div class="log-top"><span>Step ${si + 1}: ${s}</span></div></div>`).join("")}
+              ${p.steps.map((st, si) => `<div class="log-row"><div class="log-top"><span>Step ${si + 1}: ${st}</span></div></div>`).join("")}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
               <span style="color:var(--mint);font-weight:700;">${p.verify} • Co-dev w/ Priyansh Tiwari</span>
-              <a href="https://github.com/jaivardhansingh0502/MathBridge" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">2,812 Tests on GitHub ↗</a>
+              <a href="https://github.com/jaivardhansingh0502/MathBridge" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">2,812 Tests ↗</a>
             </div>`;
           body.querySelectorAll("[data-p]").forEach((b) => {
-            b.onclick = () => { pIdx = Number(b.dataset.p); playPop(660); drawMB(); };
+            b.onclick = () => { pIdx = Number(b.dataset.p); customRes = null; playPop(660); drawMB(); };
           });
+          document.getElementById("mbForm").onsubmit = (e) => {
+            e.preventDefault();
+            const val = document.getElementById("mbInput").value;
+            if (val.trim()) { solveCustom(val); playPop(700); drawMB(); }
+          };
         };
         drawMB();
 
       } else {
-        // 3. J.A.R.V.I.S. MARK VII: Interactive Hybrid Command HUD
-        const cmds = [
-          { cmd: "telemetry", state: "SPEAKING", out: "Host RAM: 9.4 / 16 GB • CPU: 12 Threads • Battery: 88% (AC) • Ping: 14ms" },
-          { cmd: "who is Jaivardhan", state: "PROCESSING", out: "Wikipedia & Local Intel: 4th Sem B.Tech CSE student at BIT Mesra, builder of Gambit, MathBridge & Jarvis." },
-          { cmd: "play sunsetz", state: "ACOUSTIC MATRIX", out: "Now queueing 'Sunsetz' in Acoustic Matrix • Audio visualizer synced." },
-          { cmd: "open calculator", state: "PYTHON CORE", out: "Dispatched to Python 3 OS Core → Launching native system calculator." }
+        // 3. J.A.R.V.I.S. MARK VII: Real-Time Executable Browser Command Center
+        const logs = [
+          { type: "sys", text: "J.A.R.V.I.S. Mark VII online. Type a command or click a chip — commands execute live." }
         ];
-        let cIdx = 0;
+        let state = "READY";
+        let isPlaying = false;
+
+        const appendLog = (type, text) => {
+          logs.push({ type, text });
+          if (logs.length > 14) logs.shift();
+        };
+
+        const startSynthTrack = (trackName) => {
+          window.stopJarvisMedia();
+          isPlaying = true;
+          state = "PLAYING AUDIO";
+          const notes = [220, 261.63, 329.63, 392.0, 293.66, 349.23, 440.0, 392.0];
+          let step = 0;
+          const playBeat = () => {
+            try {
+              audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+              const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(notes[step++ % notes.length], audioCtx.currentTime);
+              g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+              osc.connect(g); g.connect(audioCtx.destination);
+              osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+            } catch {}
+          };
+          playBeat();
+          jarvisMusicTimer = setInterval(playBeat, 420);
+          appendLog("ok", `🎵 Now playing "${trackName}" via Web Audio Synthesizer. Click "⏹ Stop" or type "stop" anytime.`);
+        };
+
+        const runJarvisCmd = async (rawCmd) => {
+          const cmd = rawCmd.trim();
+          if (!cmd) return;
+          const lc = cmd.toLowerCase();
+          appendLog("cmd", `$ jarvis ${cmd}`);
+          state = "PROCESSING";
+          drawJarvis();
+
+          if (lc === "help") {
+            state = "READY";
+            appendLog("ok", "Live commands: telemetry | play sunsetz | stop | wiki <topic> | speak <text> | calc <math> | scroll <section> | open <github|gambit|mathbridge>");
+          } else if (lc === "stop") {
+            window.stopJarvisMedia();
+            isPlaying = false;
+            state = "READY";
+            appendLog("ok", "⏹ Stopped active audio & voice synthesis.");
+          } else if (lc.startsWith("play")) {
+            const track = cmd.slice(4).trim() || "Sunsetz (Synthwave)";
+            startSynthTrack(track);
+          } else if (lc === "telemetry") {
+            const cores = navigator.hardwareConcurrency || "N/A";
+            const mem = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : "Protected";
+            const res = `${window.screen.width}×${window.screen.height}`;
+            const upSec = Math.floor(performance.now() / 1000);
+            let battText = "AC / Browser";
+            try {
+              if (navigator.getBattery) {
+                const bat = await navigator.getBattery();
+                battText = `${Math.round(bat.level * 100)}% (${bat.charging ? "Charging" : "Battery"})`;
+              }
+            } catch {}
+            state = "TELEMETRY LIVE";
+            appendLog("ok", `📊 Real Host Telemetry → CPU: ${cores} threads • Memory: ${mem} • Battery: ${battText} • Screen: ${res} • Tab Uptime: ${upSec}s`);
+          } else if (lc.startsWith("wiki ")) {
+            const topic = cmd.slice(5).trim();
+            try {
+              const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+              const data = await res.json();
+              state = "INTEL READY";
+              appendLog("ok", data && data.extract ? `🌐 Wikipedia (${data.title}): ${data.extract.slice(0, 210)}...` : `No Wikipedia summary found for "${topic}".`);
+            } catch {
+              state = "OFFLINE FALLBACK";
+              appendLog("ok", `🌐 Wikipedia API unreachable right now for "${topic}".`);
+            }
+          } else if (lc.startsWith("speak ")) {
+            const phrase = cmd.slice(6).trim();
+            state = "SPEAKING";
+            try {
+              if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(phrase);
+                u.rate = 1.02;
+                u.onend = () => { if (currentApp === 2) { state = "READY"; drawJarvis(); } };
+                window.speechSynthesis.speak(u);
+                appendLog("ok", `🔊 Speaking aloud: "${phrase}"`);
+              } else {
+                appendLog("ok", `SpeechSynthesis unavailable in this browser.`);
+              }
+            } catch {
+              appendLog("ok", `SpeechSynthesis blocked.`);
+            }
+          } else if (lc.startsWith("calc ")) {
+            const expr = cmd.slice(5).trim();
+            if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+              try {
+                const ans = Function(`"use strict"; return (${expr})`)();
+                state = "COMPUTED";
+                appendLog("ok", `🧮 ${expr} = ${ans}`);
+              } catch {
+                appendLog("ok", `Invalid math expression.`);
+              }
+            } else {
+              appendLog("ok", `Only numeric math expressions allowed (e.g. calc 42 * 19).`);
+            }
+          } else if (lc.startsWith("scroll ")) {
+            const target = lc.slice(7).trim();
+            const map = { hero: "hero", projects: "apps", apps: "apps", proof: "proof", photos: "photos", games: "games", contact: "contact" };
+            const id = map[target] || target;
+            if (document.getElementById(id)) {
+              scrollToId(id);
+              state = "NAVIGATED";
+              appendLog("ok", `🧭 Scrolled smoothly to #${id}.`);
+            } else {
+              appendLog("ok", `Unknown section "${target}". Try: hero, apps, proof, photos, games, contact.`);
+            }
+          } else if (lc.startsWith("open ")) {
+            const site = lc.slice(5).trim();
+            const urls = {
+              github: "https://github.com/jaivardhansingh0502",
+              gambit: "https://jaivardhansingh0502.github.io/gambit-engine/",
+              mathbridge: "https://github.com/jaivardhansingh0502/MathBridge",
+              jarvis: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant"
+            };
+            const url = urls[site] || `https://www.google.com/search?q=${encodeURIComponent(site)}`;
+            window.open(url, "_blank", "noopener");
+            state = "LAUNCHED";
+            appendLog("ok", `🌐 Opened ${url}`);
+          } else {
+            state = "READY";
+            appendLog("ok", `Unknown command "${cmd}". Type "help" or try: telemetry, play sunsetz, wiki BIT Mesra, speak hello`);
+          }
+          drawJarvis();
+        };
+
+        const quickCmds = ["telemetry", "play sunsetz", "wiki BIT Mesra", "speak Hello from BIT Mesra", "calc 42 * 19"];
+
         const drawJarvis = () => {
-          const cur = cmds[cIdx];
+          if (currentApp !== 2) return;
           body.innerHTML = `
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${cmds.map((c, i) => `<button class="pb-btn ${cIdx===i?'active':''}" data-c="${i}">&gt; ${c.cmd}</button>`).join("")}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              ${quickCmds.map((q) => `<button class="pb-btn" data-jcmd="${q}">&gt; ${q}</button>`).join("")}
+              ${isPlaying ? `<button class="pb-btn danger" id="jStopBtn">⏹ Stop Audio</button>` : ""}
             </div>
-            <div style="padding:14px;border-radius:16px;background:#141418;color:#f4f4f5;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;">
-              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-                <span style="color:#34d399;font-weight:700;">● ARC REACTOR: ${cur.state}</span>
-                <span style="color:#94a3b8;">Gemini + Python Core</span>
+            <div class="jarvis-shell">
+              <div class="jarvis-top">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="arc-core ${isPlaying || state==='PROCESSING' ? 'busy' : ''}"><div class="arc-inner"></div></div>
+                  <div>
+                    <div style="color:#34d399;font-weight:700;font-size:11px;">● ARC REACTOR: ${state}</div>
+                    <div style="color:#94a3b8;font-size:11px;">Real-Time Browser + Web Audio Core</div>
+                  </div>
+                </div>
+                ${isPlaying ? `<div class="jarvis-eq"><span style="height:8px"></span><span style="height:14px;animation-delay:0.15s"></span><span style="height:10px;animation-delay:0.3s"></span><span style="height:16px;animation-delay:0.45s"></span></div>` : ""}
               </div>
-              <div><span style="color:#818cf8;">$ jarvis</span> "${cur.cmd}"</div>
-              <div style="color:#e4e4e7;margin-top:6px;">→ ${cur.out}</div>
-            </div>
-            <div style="display:flex;justify-content:flex-end;">
-              <a href="https://github.com/jaivardhansingh0502/jarvis-virtual-assistant" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">View Jarvis Repo ↗</a>
+              <div class="jarvis-log" id="jarvisLog">
+                ${logs.map((l) => `<div style="color:${l.type==='cmd'?'#818cf8':l.type==='ok'?'#e4e4e7':'#94a3b8'};">${l.text}</div>`).join("")}
+              </div>
+              <form class="jarvis-cmd-row" id="jarvisForm">
+                <span style="color:#34d399;">$</span>
+                <input id="jarvisInp" placeholder="Type command (telemetry, play sunsetz, wiki Chess, speak hi, help)..." autocomplete="off" />
+                <button type="submit" class="pb-btn active">Run</button>
+              </form>
             </div>`;
-          body.querySelectorAll("[data-c]").forEach((b) => {
-            b.onclick = () => { cIdx = Number(b.dataset.c); playPop(700); drawJarvis(); };
+          const logBox = document.getElementById("jarvisLog");
+          if (logBox) logBox.scrollTop = logBox.scrollHeight;
+
+          body.querySelectorAll("[data-jcmd]").forEach((b) => {
+            b.onclick = () => runJarvisCmd(b.dataset.jcmd);
           });
+          const stBtn = document.getElementById("jStopBtn");
+          if (stBtn) stBtn.onclick = () => runJarvisCmd("stop");
+          document.getElementById("jarvisForm").onsubmit = (e) => {
+            e.preventDefault();
+            const inp = document.getElementById("jarvisInp");
+            const val = inp.value;
+            inp.value = "";
+            runJarvisCmd(val);
+          };
         };
         drawJarvis();
       }

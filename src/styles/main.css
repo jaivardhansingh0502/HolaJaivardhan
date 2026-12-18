@@ -505,6 +505,52 @@
       box-shadow: var(--shadow-pop);
       border-color: rgba(79, 70, 229, 0.35);
     }
+    .story-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(18, 18, 23, 0.05); color: var(--ink);
+    }
+    .link-tag { text-decoration: none; background: rgba(79,70,229,0.1); color: var(--indigo); }
+    .link-tag:hover { background: var(--indigo); color: #fff; }
+
+    /* Jarvis Real-Time HUD Styles */
+    .jarvis-shell {
+      background: #11131a; color: #f4f4f5; border-radius: 18px; padding: 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .jarvis-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .arc-core {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 0 16px rgba(56,189,248,0.55), inset 0 0 8px rgba(56,189,248,0.5);
+      display: grid; place-items: center;
+      animation: spinCube 6s linear infinite;
+    }
+    .arc-core.busy { border-color: #34d399; box-shadow: 0 0 22px rgba(52,211,153,0.75); animation-duration: 1.4s; }
+    .arc-inner { width: 14px; height: 14px; border-radius: 50%; background: #38bdf8; }
+    .arc-core.busy .arc-inner { background: #34d399; }
+    .jarvis-log {
+      min-height: 135px; max-height: 185px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px; line-height: 1.5;
+    }
+    .jarvis-cmd-row {
+      display: flex; align-items: center; gap: 8px;
+      padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .jarvis-cmd-row input {
+      flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; border-radius: 10px; padding: 8px 11px; font-family: inherit; font-size: 12px; outline: none;
+    }
+    .jarvis-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+    .jarvis-eq span {
+      width: 3px; border-radius: 2px; background: #34d399;
+      animation: barPulse 0.45s ease-in-out infinite alternate;
+    }
     .app-viewport {
       position: sticky; top: 84px;
       min-height: 440px; display: flex; flex-direction: column;
