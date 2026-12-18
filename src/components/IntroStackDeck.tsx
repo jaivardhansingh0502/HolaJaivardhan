@@ -141,7 +141,7 @@ export function IntroStackDeck({ onSelectApp, onAskSpotlight, onOpenSpotlight }:
           data-idx="3"
           onClick={() => handleCardClick(3)}
         >
-          <img src="assets/photo-blossom.jpg" alt="Off-the-clock photography preview" />
+          <img src="assets/photo-moon-star.jpg" alt="Off-the-clock photography preview" />
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <strong style={{ fontSize: 15 }}>📸 Off the clock</strong>
             <button

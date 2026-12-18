@@ -87,9 +87,9 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
       <div className="pop-surface finale-card" id="finaleCard" ref={cardRef}>
         <div className="mini-avatar-stack" onClick={() => scrollToSection("photos")}>
           <div className="thumbs">
-            <img src="assets/photo-frangipani.jpg" alt="Rain-Kissed Frangipani" />
-            <img src="assets/photo-blossom.jpg" alt="Coral Bloom" />
-            <img src="assets/photo-dusk-signal.jpg" alt="Dusk Signal" />
+            <img src="assets/photo-moon-star.jpg" alt="Crescent Moon and Star" />
+            <img src="assets/photo-dusk-signal.jpg" alt="Red Light at Dusk" />
+            <img src="assets/photo-canopy.jpg" alt="Night Canopy Walk" />
           </div>
           <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)" }}>Code + Camera ↗</span>
         </div>

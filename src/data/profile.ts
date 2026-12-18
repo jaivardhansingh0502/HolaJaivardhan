@@ -238,9 +238,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
     }
   },
   photos: [
-    { src: "assets/photo-frangipani.jpg", title: "Rain-Kissed Frangipani", exif: "Macro • Monsoon", frame: "01" },
-    { src: "assets/photo-blossom.jpg", title: "Coral Gaillardia Bloom", exif: "Portrait Bokeh", frame: "02" },
-    { src: "assets/photo-dusk-signal.jpg", title: "Red Light at Dusk (57s)", exif: "Street • Twilight", frame: "03" },
-    { src: "assets/photo-canopy.jpg", title: "Night Canopy Walk", exif: "Low-Light Frame", frame: "04" }
+    { src: "assets/photo-moon-star.jpg", title: "Crescent Moon & Star", exif: "Twilight Sky", frame: "01" },
+    { src: "assets/photo-dusk-signal.jpg", title: "Red Light at Dusk (57s)", exif: "Street • Twilight", frame: "02" },
+    { src: "assets/photo-canopy.jpg", title: "Night Canopy Walk", exif: "Low-Light Frame", frame: "03" }
   ]
 };
