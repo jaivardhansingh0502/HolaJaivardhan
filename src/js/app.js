@@ -312,7 +312,7 @@ const D = window.PORTFOLIO_DATA;
               ${p.steps.map((s, si) => `<div class="log-row"><div class="log-top"><span>Step ${si + 1}: ${s}</span></div></div>`).join("")}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
-              <span style="color:var(--mint);font-weight:700;">${p.verify}</span>
+              <span style="color:var(--mint);font-weight:700;">${p.verify} • Co-dev w/ Priyansh Tiwari</span>
               <a href="https://github.com/jaivardhansingh0502/MathBridge" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">2,812 Tests on GitHub ↗</a>
             </div>`;
           body.querySelectorAll("[data-p]").forEach((b) => {
@@ -585,7 +585,7 @@ const D = window.PORTFOLIO_DATA;
         return `<strong>${D.name}</strong> is a <strong>${D.college.semester} ${D.college.degree}</strong> student at <strong>${D.college.fullName}</strong> (${D.location}) and is currently <strong>${D.status}</strong>.`;
       }
       if (l.includes("gambit") || l.includes("chess")) return `<strong>Gambit</strong> is a chess engine built from scratch in <strong>C++</strong> (board representation, legal move generation &amp; alpha-beta search), deployed live on GitHub Pages at <strong>jaivardhansingh0502.github.io/gambit-engine/</strong>.`;
-      if (l.includes("math") || l.includes("sympy") || l.includes("bridge")) return `<strong>MathBridge AI</strong> is a symbolic math solver &amp; step-by-step tutor in <strong>Python + SymPy</strong> with <strong>2,812 passing tests</strong> across calculus, ODEs, linear algebra &amp; 2D/3D plots.`;
+      if (l.includes("math") || l.includes("sympy") || l.includes("bridge") || l.includes("priyansh")) return `<strong>MathBridge AI</strong> is a symbolic math solver &amp; step-by-step tutor in <strong>Python + SymPy</strong>—currently in active development with <strong>Priyansh Tiwari</strong>—with <strong>2,812 passing tests</strong> across calculus, ODEs, linear algebra &amp; 2D/3D plots.`;
       if (l.includes("jarvis") || l.includes("assistant") || l.includes("voice")) return `<strong>J.A.R.V.I.S. Mark VII</strong> is a hybrid virtual assistant combining a <strong>Next.js / TypeScript</strong> Arc Reactor HUD with a <strong>Python 3 Core</strong> for voice commands, Gemini AI, and live PC hardware telemetry.`;
       if (l.includes("codebit") || l.includes("upcoming")) return `<strong>CodeBIT</strong> is Jaivardhan's upcoming project—a campus coding &amp; competitive programming hub tailored for <strong>BIT Mesra</strong>.`;
       if (l.includes("game") || l.includes("bored") || l.includes("stone") || l.includes("paper")) return `Scroll to <strong>07 / Game Break</strong> to play Cyber Stone-Paper-Scissors or try the Gambit Mate-in-1 puzzle, or launch full Gambit on GitHub Pages!`;
