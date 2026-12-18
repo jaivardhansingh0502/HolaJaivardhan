@@ -52,7 +52,7 @@ const D = window.PORTFOLIO_DATA;
       if (rps) rps.textContent = (12200 + Math.floor(Math.random() * 680)).toLocaleString();
     }, 900);
 
-    const miniReplies = ["4th Sem • Open to Internships ✨", "B.Tech CSE @ BIT Mesra 🏛️", "@jaivardhansingh0502 on GitHub 🚀"];
+    const miniReplies = ["Upcoming BIT Mesra coding hub 🚀", "Gambit C++ chess engine on GH Pages ♟️", "MathBridge: 2,812 tests passing 🧮"];
     let mrIdx = 0;
     setInterval(() => {
       const el = document.getElementById("miniTwinReply");
@@ -128,10 +128,10 @@ const D = window.PORTFOLIO_DATA;
     // Scroll Choreography: Progress Bar + Spacious 3D Pipeline + Finale Zoom
     const layers = ["L0", "L1", "L2", "L3"].map((id) => document.getElementById(id));
     const layerInfo = [
-      { tag: "LAYER 01 • 4ms RENDER", title: "Next.js + Motion UI", desc: "Streams live telemetry deltas into a 60fps canvas without layout thrashing." },
-      { tag: "LAYER 02 • 9ms ROUTING", title: "WebSocket Edge Hub", desc: "Maintains persistent multiplexed channels with automatic backpressure control." },
-      { tag: "LAYER 03 • 14ms INGEST", title: "Go Ring-Buffer Pool", desc: "Zero-allocation worker pool batching 12,000+ structured events per second." },
-      { tag: "LAYER 04 • 11ms QUERY", title: "ClickHouse + SQLite-vec", desc: "Columnar OLAP aggregations paired with local vector embeddings for 38ms total p95." }
+      { tag: "LAYER 01 • VOICE & HUD", title: "Next.js + Arc Reactor HUD", desc: "Captures continuous speech via Web Speech API and animates real-time HUD states." },
+      { tag: "LAYER 02 • API ROUTE", title: "Server AI Proxy (/api/ai)", desc: "Keeps Gemini & OpenAI tokens strictly server-side with fast multi-provider switching." },
+      { tag: "LAYER 03 • CORE ENGINE", title: "Python 3 OS & SymPy Core", desc: "Handles native OS commands, voice automation, and symbolic mathematical verification." },
+      { tag: "LAYER 04 • TELEMETRY", title: "Live RAM, CPU & Battery", desc: "Streams real-time host diagnostics, ping, and system uptime directly to the UI." }
     ];
     let manualCollapse = false;
 
@@ -196,7 +196,7 @@ const D = window.PORTFOLIO_DATA;
       }
 
       // Chapter indicator
-      const ch = [["hero","01 Hero"],["vault","02 Vault"],["explode","03 3D Stack"],["apps","04 Mini-Apps"],["proof","05 Coding Proof"],["photos","06 Photos"],["contact","07 Connect"]];
+      const ch = [["hero","01 Hero"],["vault","02 Projects"],["explode","03 3D Stack"],["apps","04 Sandboxes"],["proof","05 Coding Proof"],["photos","06 Photos"],["games","07 Games"],["contact","08 Connect"]];
       let label = "01 Hero";
       for (const [id, t] of ch) {
         const el = document.getElementById(id);
@@ -229,261 +229,129 @@ const D = window.PORTFOLIO_DATA;
     function renderApp(idx) {
       const body = document.getElementById("vpBody");
       if (idx === 0) {
-        // 1. PULSEBOARD: Live Auto-Stream + Interactive Bar Chart + Chaos Spike + Expandable Trace Waterfall
-        let logs = [
-          { id: 1, route: "POST /v1/ingest", ms: 21, ok: true, auth: 4, worker: 8, db: 9 },
-          { id: 2, route: "GET /traces/live", ms: 34, ok: true, auth: 5, worker: 11, db: 18 },
-          { id: 3, route: "QUERY clickhouse.spans", ms: 62, ok: false, auth: 4, worker: 14, db: 44 },
-          { id: 4, route: "WS /stream/alerts", ms: 16, ok: true, auth: 3, worker: 6, db: 7 }
+        // 1. GAMBIT ENGINE: Interactive C++ Chess Search Simulator + GH Pages Link
+        const lines = [
+          { depth: 2, move: "1. e4 e5 2. Nf3", eval: "+0.32", nodes: "1,420", pv: "Nc6 3. Bb5 a6" },
+          { depth: 4, move: "2. Nf3 Nc6 3. Bb5", eval: "+0.44", nodes: "18,940", pv: "a6 4. Ba4 Nf6" },
+          { depth: 6, move: "4. O-O Nxe4 5. d4", eval: "+0.68", nodes: "242,100", pv: "b5 6. Bb3 d5" }
         ];
-        let filter = "all";
-        let streaming = false;
-        let spiked = false;
-        let expandedId = 1;
-        let nextId = 5;
-
-        const pushReq = (forceSlow = false) => {
-          const ms = forceSlow ? Math.floor(145 + Math.random() * 60) : Math.floor(12 + Math.random() * 44);
-          const auth = Math.max(2, Math.floor(ms * 0.14));
-          const worker = Math.max(4, Math.floor(ms * 0.28));
-          const db = Math.max(4, ms - auth - worker);
-          logs.unshift({
-            id: nextId++,
-            route: ["POST /v1/ingest", "GET /api/metrics", "QUERY clickhouse.agg", "WS /stream/hub"][Math.floor(Math.random() * 4)],
-            ms, ok: ms < 50, auth, worker, db
-          });
-          logs = logs.slice(0, 10);
-        };
-
-        const draw = () => {
-          const shown = filter === "all" ? logs : logs.filter((l) => (filter === "slow" ? !l.ok : l.ok));
-          const p95 = Math.max(...logs.map((l) => l.ms));
+        let depth = 4;
+        const drawGambit = () => {
+          const cur = lines.find((l) => l.depth === depth) || lines[1];
           body.innerHTML = `
-            <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
-              <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button class="pb-btn ${filter==='all'?'active':''}" id="fAll">All</button>
-                <button class="pb-btn ${filter==='ok'?'active':''}" id="fOk">Fast</button>
-                <button class="pb-btn ${filter==='slow'?'active':''}" id="fSlow">Slow</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;gap:6px;">
+                ${[2, 4, 6].map((d) => `<button class="pb-btn ${depth===d?'active':''}" data-d="${d}">Depth ${d}</button>`).join("")}
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="pb-btn ${streaming?'mint':''}" id="streamBtn">${streaming ? '⏸ Pause Stream' : '▶ Live Stream'}</button>
-                <button class="pb-btn danger" id="spikeBtn">🔥 Inject Spike</button>
-                <button class="pb-btn active" id="simBtn">+ Burst</button>
+              <a href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" class="pb-btn mint" style="text-decoration:none;">Play Live on GH Pages ↗</a>
+            </div>
+            <div style="padding:14px;border-radius:16px;background:#faf9f6;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--indigo);">ALPHA-BETA PRINCIPAL VARIATION</div>
+                <strong style="font-family:'JetBrains Mono',monospace;font-size:14px;">${cur.move} ${cur.pv}</strong>
               </div>
+              <span class="pop-stat" style="margin:0;background:#eef2ff;color:var(--indigo);">Eval ${cur.eval}</span>
             </div>
-
-            ${spiked ? `<div class="pb-alert"><span>⚠ Latency spike detected (${p95}ms p95) on ClickHouse worker</span><button class="pb-btn mint" id="mitigateBtn">🛠 Auto-Mitigate</button></div>` : ""}
-
-            <div class="pb-chart" title="Click any bar to inspect trace">
-              ${logs.slice().reverse().map((l) => `
-                <div class="pb-col" data-id="${l.id}" style="height:${Math.min(100, Math.max(16, Math.round(l.ms * 0.65)))}%;background:${l.ok ? 'linear-gradient(180deg,var(--indigo),var(--sky))' : 'var(--coral)'};outline:${expandedId===l.id?'2px solid var(--ink)':'none'};"></div>
-              `).join("")}
-            </div>
-
             <div class="log-list">
-              ${shown.map((l) => `
-                <div class="log-row" data-id="${l.id}">
-                  <div class="log-top">
-                    <span>${l.route}</span>
-                    <strong style="color:${l.ok ? '#059669' : '#e11d48'}">${l.ms}ms ${expandedId === l.id ? '▾' : '▸'}</strong>
-                  </div>
-                  ${expandedId === l.id ? `<div class="span-trace"><span>Auth: <b>${l.auth}ms</b></span><span>Go Pool: <b>${l.worker}ms</b></span><span>ClickHouse: <b>${l.db}ms</b></span></div>` : ''}
-                </div>`).join("")}
+              <div class="log-row"><div class="log-top"><span>Search Depth</span><strong>${cur.depth} ply</strong></div></div>
+              <div class="log-row"><div class="log-top"><span>Nodes Evaluated</span><strong>${cur.nodes} nodes</strong></div></div>
+              <div class="log-row"><div class="log-top"><span>Engine Core</span><strong>C++ MoveGen + Alpha-Beta</strong></div></div>
             </div>`;
-
-          document.getElementById("fAll").onclick = () => { filter = "all"; draw(); };
-          document.getElementById("fOk").onclick = () => { filter = "ok"; draw(); };
-          document.getElementById("fSlow").onclick = () => { filter = "slow"; draw(); };
-          document.getElementById("simBtn").onclick = () => { playPop(700); pushReq(false); pushReq(false); draw(); };
-          document.getElementById("spikeBtn").onclick = () => {
-            playPop(340); spiked = true; pushReq(true); pushReq(true); draw();
-          };
-          const mit = document.getElementById("mitigateBtn");
-          if (mit) mit.onclick = () => {
-            playPop(820); spiked = false;
-            logs = logs.map((l) => ({ ...l, ms: Math.min(l.ms, 28), ok: true, db: Math.min(l.db, 12) }));
-            draw();
-          };
-          document.getElementById("streamBtn").onclick = () => {
-            streaming = !streaming;
-            playPop(620);
-            if (streaming) {
-              pbStreamTimer = setInterval(() => { if (currentApp === 0) { pushReq(false); draw(); } }, 1100);
-            } else if (pbStreamTimer) {
-              clearInterval(pbStreamTimer); pbStreamTimer = null;
-            }
-            draw();
-          };
-          body.querySelectorAll(".log-row, .pb-col").forEach((el) => {
-            el.onclick = () => { expandedId = Number(el.dataset.id); playPop(520); draw(); };
+          body.querySelectorAll("[data-d]").forEach((b) => {
+            b.onclick = () => { depth = Number(b.dataset.d); playPop(640); drawGambit(); };
           });
         };
-        draw();
+        drawGambit();
 
       } else if (idx === 1) {
-        // 2. CANVASFLOW: Add Nodes + Drag Nodes + Click Node to Toggle Model + Animated Packet Along Wires
-        let nodeList = [
-          { id: "n1", title: "1. Prompt", sub: "Input tokens", x: 18, y: 28, tokens: 120, ms: 20 },
-          { id: "n2", title: "2. Vector RAG", sub: "SQLite-vec", x: 168, y: 128, tokens: 240, ms: 45 },
-          { id: "n3", title: "3. Gemini Eval", sub: "CRDT Sync", x: 318, y: 38, tokens: 180, ms: 95 }
-        ];
-        const extras = [
-          { title: "4. Guardrail", sub: "PII Check", tokens: 60, ms: 18 },
-          { title: "5. Cache Hit", sub: "Redis Edge", tokens: 30, ms: 6 },
-          { title: "6. Webhook", sub: "Stream Out", tokens: 40, ms: 15 }
-        ];
-        let extraIdx = 0;
-        let selectedId = "n2";
-
-        const renderCF = () => {
-          const totalTokens = nodeList.reduce((a, n) => a + n.tokens, 0);
-          const totalMs = nodeList.reduce((a, n) => a + n.ms, 0);
-          body.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="pb-btn" id="addNodeBtn">+ Add Node</button>
-                <button class="pb-btn" id="tidyBtn">✨ Tidy</button>
-              </div>
-              <button class="pb-btn active" id="pulseFlowBtn">⚡ Run Flow</button>
-            </div>
-            <div class="cf-stage" id="cfStage">
-              <svg class="cf-svg" id="cfSvg"></svg>
-              ${nodeList.map((n) => `
-                <div class="cf-node ${selectedId===n.id?'selected':''}" id="${n.id}" style="left:${n.x}px;top:${n.y}px;">
-                  <strong>${n.title}</strong>
-                  <span style="color:var(--muted);font-size:11px;">${n.sub} • ${n.ms}ms</span>
-                </div>`).join("")}
-            </div>
-            <div class="cf-meter">
-              <span><strong>${nodeList.length} Nodes</strong> • Est: <b>${totalTokens} tokens</b> • ~<b>${totalMs}ms</b></span>
-              <span style="color:var(--mint);font-weight:700;" id="cfStatus">● Ready (Drag or click nodes)</span>
-            </div>`;
-
-          const stage = document.getElementById("cfStage"), svg = document.getElementById("cfSvg");
-          const drawWires = (glow = false) => {
-            if (currentApp !== 1 || !document.getElementById("cfSvg")) return;
-            const pts = nodeList.map((nd) => {
-              const el = document.getElementById(nd.id);
-              return el ? { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 } : null;
-            }).filter(Boolean);
-            let paths = "";
-            for (let i = 0; i < pts.length - 1; i++) {
-              const a = pts[i], b = pts[i + 1];
-              const d = `M ${a.x} ${a.y} C ${a.x + 55} ${a.y}, ${b.x - 55} ${b.y}, ${b.x} ${b.y}`;
-              paths += `<path d="${d}" fill="none" stroke="${glow ? '#4f46e5' : '#94a3b8'}" stroke-width="${glow ? 3.5 : 2}" stroke-dasharray="${glow ? '6 4' : 'none'}"/>`;
-            }
-            svg.innerHTML = paths;
-          };
-          drawWires();
-
-          nodeList.forEach((nd) => {
-            const n = document.getElementById(nd.id);
-            let dr = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
-            n.onpointerdown = (e) => { dr = true; moved = false; sx = e.clientX; sy = e.clientY; ox = n.offsetLeft; oy = n.offsetTop; n.setPointerCapture(e.pointerId); };
-            n.onpointermove = (e) => {
-              if (!dr) return;
-              if (Math.hypot(e.clientX - sx, e.clientY - sy) > 4) moved = true;
-              nd.x = Math.max(6, Math.min(stage.clientWidth - 134, ox + e.clientX - sx));
-              nd.y = Math.max(6, Math.min(stage.clientHeight - 54, oy + e.clientY - sy));
-              n.style.left = nd.x + "px"; n.style.top = nd.y + "px";
-              drawWires();
-            };
-            n.onpointerup = () => {
-              dr = false;
-              if (!moved) { selectedId = nd.id; playPop(580); renderCF(); }
-            };
-          });
-
-          document.getElementById("addNodeBtn").onclick = () => {
-            if (nodeList.length >= 6) { playPop(400); return; }
-            const ex = extras[extraIdx++ % extras.length];
-            nodeList.push({
-              id: "n" + (nodeList.length + 1),
-              title: ex.title, sub: ex.sub, tokens: ex.tokens, ms: ex.ms,
-              x: Math.min(stage.clientWidth - 140, 40 + nodeList.length * 68),
-              y: 45 + (nodeList.length % 2) * 105
-            });
-            playPop(740);
-            renderCF();
-          };
-          document.getElementById("tidyBtn").onclick = () => {
-            nodeList.forEach((n, i) => { n.x = 18 + (i % 3) * 145; n.y = i < 3 ? 34 + (i % 2) * 86 : 165; });
-            playPop(620);
-            renderCF();
-          };
-          document.getElementById("pulseFlowBtn").onclick = () => {
-            playPop(780);
-            drawWires(true);
-            document.getElementById("cfStatus").textContent = "⚡ Streaming through " + nodeList.length + " nodes...";
-            nodeList.forEach((nd, i) => {
-              setTimeout(() => {
-                const el = document.getElementById(nd.id);
-                if (el) { el.style.borderColor = "var(--indigo)"; el.style.transform = "scale(1.1)"; }
-                setTimeout(() => { if (el) { el.style.transform = ""; } }, 240);
-              }, i * 210);
-            });
-            setTimeout(() => {
-              drawWires(false);
-              const st = document.getElementById("cfStatus");
-              if (st) st.textContent = `✓ Completed in ${totalMs}ms`;
-            }, nodeList.length * 230 + 250);
-          };
-        };
-        renderCF();
-
-      } else {
-        // 3. GITWHISPER: Quick Topic Chips + Interactive File Preview + AI Twin Explain
-        const samples = [
+        // 2. MATHBRIDGE AI: Interactive Step-by-Step Symbolic Math Tutor
+        const problems = [
           {
-            path: "src/auth/refresh.ts", score: "98%", snippet: "Rotates refresh token atomically with Redis lock.",
-            code: `export async function rotateRefreshToken(uid: string) {\n  const lock = await redis.set(\`lock:\${uid}\`, "1", { NX: true, EX: 5 });\n  if (!lock) throw new RetryableConflictError();\n  return issueSignedPair(uid);\n}`
+            expr: "diff x^3 * sin(x)",
+            tag: "Product Rule • Verified",
+            steps: [
+              "Apply Product Rule: d/dx[u·v] = u'·v + u·v'",
+              "u = x³ → u' = 3x²  |  v = sin(x) → v' = cos(x)",
+              "Result: 3x²·sin(x) + x³·cos(x)"
+            ],
+            verify: "✓ Finite-difference check passed (error < 1e-9)"
           },
           {
-            path: "internal/ws/broadcaster.go", score: "94%", snippet: "Fans out live trace batches across WebSocket rooms.",
-            code: `func (h *Hub) BroadcastBatch(events []TraceEvent) {\n  for client := range h.rooms[events[0].OrgID] {\n    select { case client.send <- encode(events): default: close(client.send) }\n  }\n}`
+            expr: "integrate x*cos(x)",
+            tag: "Integration by Parts (LIATE)",
+            steps: [
+              "Choose u = x (Algebraic), dv = cos(x) dx (Trig)",
+              "du = dx  |  v = sin(x)",
+              "∫ x·cos(x) dx = x·sin(x) + cos(x) + C"
+            ],
+            verify: "✓ FTC derivative check passed"
           },
           {
-            path: "crates/indexer/src/ast.rs", score: "91%", snippet: "Tree-sitter semantic chunker indexing 90k LOC in 2.1s.",
-            code: `pub fn chunk_syntax_tree(tree: &Tree, src: &str) -> Vec<CodeChunk> {\n  let mut cursor = tree.walk();\n  collect_fn_nodes(&mut cursor, src.as_bytes())\n}`
+            expr: "det [[4, 7], [2, 6]]",
+            tag: "Linear Algebra • 2×2 Matrix",
+            steps: [
+              "Formula: det(A) = a·d − b·c",
+              "= (4 × 6) − (7 × 2) = 24 − 14",
+              "Result: 10 (Matrix is invertible)"
+            ],
+            verify: "✓ SymPy + NumPy cross-check passed"
           }
         ];
-        let activeFile = samples[0].path;
-        let query = "auth";
-
-        const renderGW = () => {
-          const lq = query.toLowerCase();
-          const matched = samples.filter((s) => !lq || s.path.includes(lq) || s.snippet.toLowerCase().includes(lq) || s.code.toLowerCase().includes(lq));
-          const list = matched.length ? matched : samples;
-          const current = list.find((s) => s.path === activeFile) || list[0];
-          activeFile = current.path;
-
+        let pIdx = 0;
+        const drawMB = () => {
+          const p = problems[pIdx];
           body.innerHTML = `
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${["auth", "ws", "ast", "all"].map((q) => `<button class="pb-btn ${query===q?'active':''}" data-q="${q}">${q}</button>`).join("")}
+              ${problems.map((pr, i) => `<button class="pb-btn ${pIdx===i?'active':''}" data-p="${i}">${pr.expr}</button>`).join("")}
             </div>
-            <div class="gw-search"><input id="gwInp" placeholder="Search codebase semantically..." value="${query==='all'?'':query}" /></div>
-            <div id="gwOut">
-              ${list.map((s) => `
-                <div class="gw-result ${s.path===activeFile?'active':''}" data-path="${s.path}">
-                  <div style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--indigo);margin-bottom:2px;">${s.path} (${s.score})</div>
-                  <div style="color:var(--muted);">${s.snippet}</div>
-                </div>`).join("")}
+            <div style="padding:12px 14px;border-radius:14px;background:#faf9f6;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--indigo);">${p.expr}</strong>
+              <span style="font-size:11px;font-weight:700;color:var(--coral);">${p.tag}</span>
             </div>
-            <div class="gw-code">${current.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
-            <div style="display:flex;justify-content:flex-end;">
-              <button class="pb-btn active" onclick="askSpotlight('Explain ${current.path} in GitWhisper')">✦ Explain ${current.path.split('/').pop()} with AI Twin</button>
+            <div class="log-list">
+              ${p.steps.map((s, si) => `<div class="log-row"><div class="log-top"><span>Step ${si + 1}: ${s}</span></div></div>`).join("")}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
+              <span style="color:var(--mint);font-weight:700;">${p.verify} • Co-dev w/ Priyansh Tiwari</span>
+              <a href="https://github.com/jaivardhansingh0502/MathBridge" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">2,812 Tests on GitHub ↗</a>
             </div>`;
-
-          body.querySelectorAll("[data-q]").forEach((b) => {
-            b.onclick = () => { query = b.dataset.q === "all" ? "" : b.dataset.q; playPop(580); renderGW(); };
+          body.querySelectorAll("[data-p]").forEach((b) => {
+            b.onclick = () => { pIdx = Number(b.dataset.p); playPop(660); drawMB(); };
           });
-          body.querySelectorAll(".gw-result").forEach((el) => {
-            el.onclick = () => { activeFile = el.dataset.path; playPop(640); renderGW(); };
-          });
-          const inp = document.getElementById("gwInp");
-          inp.oninput = (e) => { query = e.target.value; renderGW(); const ni = document.getElementById("gwInp"); ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); };
         };
-        renderGW();
+        drawMB();
+
+      } else {
+        // 3. J.A.R.V.I.S. MARK VII: Interactive Hybrid Command HUD
+        const cmds = [
+          { cmd: "telemetry", state: "SPEAKING", out: "Host RAM: 9.4 / 16 GB • CPU: 12 Threads • Battery: 88% (AC) • Ping: 14ms" },
+          { cmd: "who is Jaivardhan", state: "PROCESSING", out: "Wikipedia & Local Intel: 4th Sem B.Tech CSE student at BIT Mesra, builder of Gambit, MathBridge & Jarvis." },
+          { cmd: "play sunsetz", state: "ACOUSTIC MATRIX", out: "Now queueing 'Sunsetz' in Acoustic Matrix • Audio visualizer synced." },
+          { cmd: "open calculator", state: "PYTHON CORE", out: "Dispatched to Python 3 OS Core → Launching native system calculator." }
+        ];
+        let cIdx = 0;
+        const drawJarvis = () => {
+          const cur = cmds[cIdx];
+          body.innerHTML = `
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${cmds.map((c, i) => `<button class="pb-btn ${cIdx===i?'active':''}" data-c="${i}">&gt; ${c.cmd}</button>`).join("")}
+            </div>
+            <div style="padding:14px;border-radius:16px;background:#141418;color:#f4f4f5;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                <span style="color:#34d399;font-weight:700;">● ARC REACTOR: ${cur.state}</span>
+                <span style="color:#94a3b8;">Gemini + Python Core</span>
+              </div>
+              <div><span style="color:#818cf8;">$ jarvis</span> "${cur.cmd}"</div>
+              <div style="color:#e4e4e7;margin-top:6px;">→ ${cur.out}</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <a href="https://github.com/jaivardhansingh0502/jarvis-virtual-assistant" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">View Jarvis Repo ↗</a>
+            </div>`;
+          body.querySelectorAll("[data-c]").forEach((b) => {
+            b.onclick = () => { cIdx = Number(b.dataset.c); playPop(700); drawJarvis(); };
+          });
+        };
+        drawJarvis();
       }
     }
     renderApp(0);
@@ -523,7 +391,7 @@ const D = window.PORTFOLIO_DATA;
     // Coding Proof: GitHub Commits Heatmap & LeetCode Triple Ring
     const ghGrid = document.getElementById("ghGrid");
     const ghLevels = ["", "l1", "l2", "l3", "l4"];
-    const ghProjects = ["PulseBoard", "CanvasFlow", "GitWhisper", "Portfolio Studio"];
+    const ghProjects = ["Gambit Engine", "MathBridge AI", "J.A.R.V.I.S.", "CodeBIT"];
     if (D.github) {
       document.getElementById("ghStreakBadge").textContent = `${D.github.streakDays}-Day Streak`;
       document.getElementById("ghCommitsVal").textContent = D.github.commits2026.toLocaleString();
@@ -716,9 +584,11 @@ const D = window.PORTFOLIO_DATA;
       if (l.includes("bit") || l.includes("college") || l.includes("mesra") || l.includes("who") || l.includes("bio")) {
         return `<strong>${D.name}</strong> is a <strong>${D.college.semester} ${D.college.degree}</strong> student at <strong>${D.college.fullName}</strong> (${D.location}) and is currently <strong>${D.status}</strong>.`;
       }
-      if (l.includes("pulse")) return `<strong>PulseBoard</strong> ingests 12k events/sec in Go, batches into ClickHouse for 38ms p95 queries, and streams live trace waterfalls over WebSockets.`;
-      if (l.includes("canvas") || l.includes("60fps")) return `<strong>CanvasFlow</strong> uses a custom spatial quadtree on HTML5 Canvas + Yjs CRDTs so 500+ interactive nodes run at a locked 60fps.`;
-      if (l.includes("layer") || l.includes("stack")) return `The 4 layers combine a <strong>Next.js + Motion UI</strong> frontend, <strong>WebSocket</strong> real-time edge, <strong>Go ring-buffer workers</strong>, and <strong>ClickHouse / SQLite-vec</strong> storage.`;
+      if (l.includes("gambit") || l.includes("chess")) return `<strong>Gambit</strong> is a chess engine built from scratch in <strong>C++</strong> (board representation, legal move generation &amp; alpha-beta search), deployed live on GitHub Pages at <strong>jaivardhansingh0502.github.io/gambit-engine/</strong>.`;
+      if (l.includes("math") || l.includes("sympy") || l.includes("bridge") || l.includes("priyansh")) return `<strong>MathBridge AI</strong> is a symbolic math solver &amp; step-by-step tutor in <strong>Python + SymPy</strong>—currently in active development with <strong>Priyansh Tiwari</strong>—with <strong>2,812 passing tests</strong> across calculus, ODEs, linear algebra &amp; 2D/3D plots.`;
+      if (l.includes("jarvis") || l.includes("assistant") || l.includes("voice")) return `<strong>J.A.R.V.I.S. Mark VII</strong> is a hybrid virtual assistant combining a <strong>Next.js / TypeScript</strong> Arc Reactor HUD with a <strong>Python 3 Core</strong> for voice commands, Gemini AI, and live PC hardware telemetry.`;
+      if (l.includes("codebit") || l.includes("upcoming")) return `<strong>CodeBIT</strong> is Jaivardhan's upcoming project—a campus coding &amp; competitive programming hub tailored for <strong>BIT Mesra</strong>.`;
+      if (l.includes("game") || l.includes("bored") || l.includes("stone") || l.includes("paper")) return `Scroll to <strong>07 / Game Break</strong> to play Cyber Stone-Paper-Scissors or try the Gambit Mate-in-1 puzzle, or launch full Gambit on GitHub Pages!`;
       if (l.includes("leetcode") || l.includes("commit") || l.includes("github") || l.includes("dsa")) {
         return `<strong>${D.leetcode.solvedTotal} LeetCode problems</strong> solved (${D.leetcode.badge} rating <strong>${D.leetcode.rating}</strong>, ${D.leetcode.topPercent}) + live GitHub profile <strong>@${D.github.username}</strong>.`;
       }
@@ -771,3 +641,43 @@ const D = window.PORTFOLIO_DATA;
       layoutIntroStack();
     };
     layoutIntroStack();
+
+    // Section 07 Games: Cyber Stone-Paper-Scissors & Gambit Quick Puzzle
+    let rpsWins = 0, rpsBot = 0, rpsStreak = 0;
+    window.playRPS = function (userMove) {
+      const moves = ["Stone", "Paper", "Scissor"];
+      const botMove = moves[Math.floor(Math.random() * 3)];
+      let msg = "";
+      if (userMove === botMove) {
+        rpsStreak = 0;
+        msg = `Draw! Both picked ${userMove}.`;
+        playPop(520);
+      } else if (
+        (userMove === "Stone" && botMove === "Scissor") ||
+        (userMove === "Paper" && botMove === "Stone") ||
+        (userMove === "Scissor" && botMove === "Paper")
+      ) {
+        rpsWins++; rpsStreak++;
+        msg = `You Win! ${userMove} beats ${botMove} ⚡`;
+        playPop(780);
+      } else {
+        rpsBot++; rpsStreak = 0;
+        msg = `AI Wins! ${botMove} beats ${userMove}.`;
+        playPop(380);
+      }
+      document.getElementById("rpsStatus").textContent = msg;
+      document.getElementById("rpsWins").textContent = rpsWins;
+      document.getElementById("rpsBot").textContent = rpsBot;
+      document.getElementById("rpsStreak").textContent = `${rpsStreak} 🔥`;
+    };
+
+    window.checkGambitMove = function (move) {
+      const hint = document.getElementById("puzzleHint");
+      if (move === "Qh7#") {
+        playPop(820);
+        hint.innerHTML = `<strong style="color:var(--mint);">✓ Checkmate! Qh7# wins on the spot. Play the full C++ engine on GitHub Pages!</strong>`;
+      } else {
+        playPop(420);
+        hint.innerHTML = `<strong style="color:var(--coral);">Not mate — Black's king escapes! Try the Queen move.</strong>`;
+      }
+    };

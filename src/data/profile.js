@@ -14,77 +14,89 @@ window.PORTFOLIO_DATA = {
     semester: "4th Semester",
     founded: "Est. 1955"
   },
-  tagline: "4th semester B.Tech CSE student at BIT Mesra — building tactile web interfaces, core algorithms, and AI-powered tools.",
-  bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love combining crisp interactive UI with solid systems & algorithmic problem solving—currently open to Software Engineering internships.",
+  tagline: "4th semester B.Tech CSE student at BIT Mesra — building chess engines, symbolic AI math solvers, and hybrid virtual assistants.",
+  bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love combining crisp interactive UI with core C++ / Python systems and AI engineering—currently open to Software Engineering internships.",
   stats: [
     { label: "Commits (2026)", value: "1,284" },
     { label: "Public Repos", value: "6" },
-    { label: "GitHub Stars", value: "7+" },
+    { label: "MathBridge Tests", value: "2,812" },
     { label: "Avg Lighthouse", value: "99/100" }
   ],
   skills: {
-    Frontend: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Framer Motion", "HTML5 Canvas"],
-    Backend: ["C++", "Python", "Node.js", "PostgreSQL", "REST APIs", "WebSockets"],
-    DevOps_AI: ["Git & GitHub", "Linux", "Docker", "AI Assistants", "Search Algorithms"]
+    Core: ["C++", "Python", "TypeScript", "JavaScript", "SymPy", "OOP & DSA"],
+    Web_AI: ["React", "Next.js", "Tailwind CSS", "HTML5 Canvas", "Gemini / OpenAI APIs", "Web Speech API"],
+    Tools: ["Git & GitHub", "GitHub Pages", "Pytest", "REST APIs", "Linux"]
   },
   github: {
     username: "jaivardhansingh0502",
     commits2026: 1284,
     streakDays: 42,
-    mergedPRs: 14,
+    mergedPRs: 6,
     stars: "7+"
   },
-  // Placeholder until Step 2 (Projects)
   projects: [
     {
-      id: "pulseboard",
-      title: "PulseBoard",
-      subtitle: "Real-Time Distributed Telemetry & Error Triage",
+      id: "gambit",
+      title: "Gambit Engine",
+      subtitle: "Chess Engine Built From Scratch in C++",
       year: "2026",
-      category: "Full-Stack",
-      tags: ["Next.js", "Go", "ClickHouse", "WebSockets"],
-      metrics: "12k events/sec • 38ms p95 query",
-      summary: "Lightweight observability dashboard ingesting structured logs and streaming live trace waterfalls without cloud bloat.",
-      problem: "Small engineering teams pay huge SaaS bills or struggle with heavy self-hosted observability stacks just to inspect live request traces.",
-      architecture: "Go ingestion edge buffers events into ring memory, batches writes to ClickHouse, and pushes live alerts to a Next.js canvas via WebSockets.",
-      tradeoffs: "Chose ClickHouse + Go worker pools over Kafka for single-binary deployment simplicity.",
-      impact: "Cut tail-latency debugging time by 60% across beta deployments.",
-      repoUrl: "https://github.com/jaivardhansingh0502",
+      category: "Systems & Game AI",
+      tags: ["C++", "Alpha-Beta Pruning", "Minimax", "GitHub Pages"],
+      metrics: "Custom Board Rep • Search AI • Live Demo",
+      summary: "Built a chess engine from scratch in C++ — from legal move generation and board representation to alpha-beta search algorithms and AI play.",
+      problem: "Understanding real-time game tree search and low-level board state optimization without relying on black-box chess libraries.",
+      architecture: "Bitboard/array board state paired with minimax + alpha-beta pruning, positional evaluation tables, and an interactive web deployment on GitHub Pages.",
+      tradeoffs: "Prioritized clean C++ move generation and pruning cutoffs to boost search depth per second.",
+      impact: "Deployed live on GitHub Pages with interactive play.",
+      liveUrl: "https://jaivardhansingh0502.github.io/gambit-engine/",
+      repoUrl: "https://github.com/jaivardhansingh0502/gambit-engine",
       accent: "#4f46e5"
     },
     {
-      id: "canvasflow",
-      title: "CanvasFlow",
-      subtitle: "Multiplayer Node-Based AI Prompt Studio",
+      id: "mathbridge",
+      title: "MathBridge AI",
+      subtitle: "Symbolic Math Solver & Step-by-Step Tutor (In Development with Priyansh Tiwari)",
       year: "2026",
-      category: "AI / Creative",
-      tags: ["React", "Canvas API", "CRDTs", "TypeScript"],
-      metrics: "60 FPS @ 500 nodes • Zero-lag sync",
-      summary: "Infinite spatial canvas for chaining LLM prompts, inspecting token costs, and collaborating live with teammates.",
-      problem: "Linear chat threads break down when teams compare prompts or wire multi-step AI pipelines.",
-      architecture: "Custom HTML5 Canvas renderer paired with Yjs CRDTs over WebRTC/WebSockets.",
-      tradeoffs: "Built a custom spatial quadtree renderer instead of DOM SVG nodes for 60fps.",
-      impact: "Smooth interactive graph performance up to 500+ nodes.",
-      repoUrl: "https://github.com/jaivardhansingh0502",
+      category: "Python & Symbolic AI",
+      tags: ["Python", "SymPy", "2,812 Tests", "With Priyansh Tiwari"],
+      metrics: "2,812 Passing Tests • In Development with Priyansh Tiwari",
+      summary: "AI-powered symbolic mathematics solver & step-by-step tutor—currently in active development with Priyansh Tiwari—covering algebra, calculus, ODEs, matrices & 2D/3D plots.",
+      problem: "Standard calculators only spit out final numbers instead of teaching the underlying steps and verifying results independently.",
+      architecture: "Brain-first Python + SymPy symbolic engine with independent numerical/quadrature verification and 2,812 automated pytest checks.",
+      tradeoffs: "Built a rigorous symbolic core first before adding handwriting recognition and Apple Notes workflow integrations.",
+      impact: "2,812 tests passing across algebra, multivariable calculus, ODEs, and linear algebra.",
+      liveUrl: "https://github.com/jaivardhansingh0502/MathBridge",
+      repoUrl: "https://github.com/jaivardhansingh0502/MathBridge",
       accent: "#f43f5e"
     },
     {
-      id: "gitwhisper",
-      title: "GitWhisper CLI",
-      subtitle: "Terminal-First Semantic Codebase Search",
-      year: "2025",
-      category: "DevTools",
-      tags: ["Rust", "SQLite-vec", "Tree-sitter", "CLI"],
-      metrics: "90k LOC indexed in 2.1s • Local-first",
-      summary: "Fast local CLI that parses ASTs with Tree-sitter and answers architectural questions in your terminal.",
-      problem: "Grep fails when you know what a module does conceptually but not the exact symbol name.",
-      architecture: "Tree-sitter chunks functions semantically into SQLite-vec embeddings.",
-      tradeoffs: "AST-aware chunking doubled retrieval precision over fixed token windows.",
-      impact: "Fast local semantic indexing.",
-      repoUrl: "https://github.com/jaivardhansingh0502",
+      id: "jarvis",
+      title: "J.A.R.V.I.S. Mark VII",
+      subtitle: "Hybrid TypeScript + Python AI Virtual Assistant",
+      year: "2026",
+      category: "AI & Full-Stack",
+      tags: ["Next.js", "TypeScript", "Python Core", "Gemini AI"],
+      metrics: "Voice HUD • Hardware Telemetry • Hybrid Core",
+      summary: "Futuristic AI command center pairing a Next.js + Arc Reactor Web UI with a native Python core for voice interaction, OS automation, and live PC telemetry.",
+      problem: "Browser-only assistants cannot inspect live host hardware or launch local OS workflows, while terminal scripts lack visual feedback.",
+      architecture: "Hybrid split: React 19 / Next.js 15 holographic HUD + Web Speech API on the front, backed by secure server AI routes and a Python 3 OS core.",
+      tradeoffs: "Kept API tokens isolated on server routes while streaming live system RAM, CPU, battery, and news intel to the HUD.",
+      impact: "Combines voice control, neural Q&A, music matrix, and real-time host diagnostics in one command center.",
+      liveUrl: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant",
+      repoUrl: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant",
       accent: "#10b981"
     }
   ],
+  upcoming: {
+    title: "CodeBIT",
+    tag: "Upcoming Project",
+    subtitle: "Developer & Competitive Coding Hub crafted for BIT Mesra",
+    stack: ["Next.js", "TypeScript", "Live Contests", "AI Hints"]
+  },
+  games: {
+    gambitLiveUrl: "https://jaivardhansingh0502.github.io/gambit-engine/",
+    rpsRepoUrl: "https://github.com/jaivardhansingh0502/rock-paper-scissors-python"
+  },
   // Placeholder until Step 3 (LeetCode)
   leetcode: {
     username: "jaivardhansingh",
@@ -101,7 +113,6 @@ window.PORTFOLIO_DATA = {
       { title: "207. Course Schedule", diff: "Medium", runtime: "2ms • Beats 96%" }
     ]
   },
-  // Placeholder until Step 4 & 5 (Socials & Real Photos)
   socials: [
     { name: "GitHub", handle: "github.com/jaivardhansingh0502", url: "https://github.com/jaivardhansingh0502" }
   ],
