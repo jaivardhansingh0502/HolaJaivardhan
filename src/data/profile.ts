@@ -70,6 +70,8 @@ export interface PortfolioData {
     profileUrl: string;
     ranking: number;
     rating: number;
+    currentStreak: number;
+    totalActiveDays: number;
     badge: string;
     topPercent: string;
     solvedTotal: number;
@@ -186,6 +188,8 @@ export const PORTFOLIO_DATA: PortfolioData = {
     profileUrl: "https://leetcode.com/u/Jaivardhan_Singh08/",
     ranking: 364700,
     rating: 364700,
+    currentStreak: 139,
+    totalActiveDays: 210,
     badge: "Rank #364,700",
     topPercent: "C++ • Arrays, Trees, Binary Search & DP",
     solvedTotal: 382,

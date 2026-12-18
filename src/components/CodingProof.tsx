@@ -154,7 +154,7 @@ export function CodingProof() {
 
         <article className="pop-surface proof-card pop-in tilt-3d" style={{ transitionDelay: "120ms" }} id="lcCard" ref={lcCardRef}>
           <span className="pop-float-tag" style={{ background: "var(--amber)", color: "var(--ink)" }}>
-            🏆 <span id="lcBadgeText">{leetcode.badge} • C++</span>
+            🔥 <span id="lcBadgeText">{leetcode.currentStreak}-Day Streak</span>
           </span>
           <div className="lc-head">
             <div>
@@ -265,6 +265,21 @@ export function CodingProof() {
                   </a>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="gh-stats-row">
+            <div className="gh-stat-box">
+              <strong id="lcStreakVal">🔥 {leetcode.currentStreak} Days</strong>
+              <span>Current Streak</span>
+            </div>
+            <div className="gh-stat-box">
+              <strong id="lcActiveDaysVal">{leetcode.totalActiveDays} Days</strong>
+              <span>All-Time Active Days</span>
+            </div>
+            <div className="gh-stat-box">
+              <strong id="lcRankVal">#{leetcode.ranking.toLocaleString()}</strong>
+              <span>Global Rank</span>
             </div>
           </div>
         </article>
