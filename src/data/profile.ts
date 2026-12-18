@@ -238,8 +238,9 @@ export const PORTFOLIO_DATA: PortfolioData = {
     }
   },
   photos: [
-    { src: "assets/photo-desk.jpg", title: "Window Light & Coffee", exif: "35mm • f/1.8", frame: "01" },
-    { src: "assets/photo-street.jpg", title: "Golden Hour Walk", exif: "50mm • f/2.0", frame: "02" },
-    { src: "assets/photo-lake.jpg", title: "Chasing Quiet Hills", exif: "28mm • f/4.0", frame: "03" }
+    { src: "assets/photo-frangipani.jpg", title: "Rain-Kissed Frangipani", exif: "Macro • Monsoon", frame: "01" },
+    { src: "assets/photo-blossom.jpg", title: "Coral Gaillardia Bloom", exif: "Portrait Bokeh", frame: "02" },
+    { src: "assets/photo-dusk-signal.jpg", title: "Red Light at Dusk (57s)", exif: "Street • Twilight", frame: "03" },
+    { src: "assets/photo-canopy.jpg", title: "Night Canopy Walk", exif: "Low-Light Frame", frame: "04" }
   ]
 };
