@@ -1,19 +1,26 @@
-# Portfolio — UI Exploration & Production Build
+# Jaivardhan Singh — Portfolio
 
-Interactive light-tone developer portfolio featuring tactile motion, an embedded `⌘K` AI Twin Spotlight, a 3D architecture pipeline, live interactive mini-apps, GitHub/LeetCode proof, and an AFK shutter-slice photography gallery.
+Interactive developer portfolio built with **React + TypeScript + Vite**, featuring a full-screen interactive halftone dot-matrix canvas of the BIT Mesra Main Building, a 3D stacked intro deck, live project sandboxes (**Gambit Engine**, **MathBridge AI** with Priyansh Tiwari, and real-time **J.A.R.V.I.S. Mark VII**), GitHub/LeetCode telemetry, an AFK photography showcase, mini-games, and an embedded `⌘K` AI Twin Spotlight.
 
-## Current Structure
+## Tech Stack & Structure
 
-- `index.html` — Active **Interactive Light Studio** UI prototype
-- `shared/data.js` — Centralized profile, projects, GitHub, and LeetCode data
-- `assets/` — Sample photography assets used during UI layout testing
-- `prototypes/` — Exploratory UI style concepts (`01-bento-grid` through `06-light-editorial-ai`)
-- `server.mjs` — Zero-dependency local static server for previewing
+- **React 19 + TypeScript + Vite** ([package.json](package.json), [vite.config.ts](vite.config.ts), [tsconfig.json](tsconfig.json))
+- `src/App.tsx` & `src/components/` — Modular `.tsx` components (`BitCampusHero`, `IntroStackDeck`, `BentoVault`, `Pipeline3D`, `LiveSandboxes`, `CodingProof`, `PhotoShowcase`, `GameBreak`, `FinaleContact`, `FloatingDock`, `AiTwinSpotlight`, `DotBackground`)
+- `src/data/profile.ts` — Typed portfolio profile, projects, GitHub, LeetCode, and gallery data
+- `src/styles/main.css` — Light editorial studio design system, spring motion & Jarvis HUD styles
+- `public/assets/` — Campus & photography assets
+- `.github/workflows/deploy.yml` — GitHub Actions CI build & GitHub Pages deployment
 
-## Local Preview
+## Local Development
 
 ```bash
-node server.mjs
+npm install
+npm run dev
 ```
 
-Then open `http://127.0.0.1:4173`.
+To build and preview the production bundle locally:
+
+```bash
+npm run build
+npm run preview
+```
