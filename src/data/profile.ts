@@ -1,4 +1,85 @@
-window.PORTFOLIO_DATA = {
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  year: string;
+  category: string;
+  tags: string[];
+  metrics: string;
+  summary: string;
+  problem: string;
+  architecture: string;
+  tradeoffs: string;
+  impact: string;
+  liveUrl: string;
+  repoUrl: string;
+  accent: string;
+}
+
+export interface PhotoItem {
+  src: string;
+  title: string;
+  exif: string;
+  frame: string;
+}
+
+export interface LeetCodeTier {
+  solved: number;
+  total: number;
+  topics: string;
+}
+
+export interface PortfolioData {
+  name: string;
+  brand: string;
+  handle: string;
+  role: string;
+  location: string;
+  timezone: string;
+  status: string;
+  email: string;
+  college: {
+    name: string;
+    fullName: string;
+    degree: string;
+    semester: string;
+    founded: string;
+  };
+  tagline: string;
+  bio: string;
+  github: {
+    username: string;
+    commits2026: number;
+    streakDays: number;
+    mergedPRs: number;
+    stars: string;
+  };
+  projects: ProjectItem[];
+  upcoming: {
+    title: string;
+    tag: string;
+    subtitle: string;
+    stack: string[];
+  };
+  games: {
+    gambitLiveUrl: string;
+    rpsRepoUrl: string;
+  };
+  leetcode: {
+    username: string;
+    rating: number;
+    badge: string;
+    topPercent: string;
+    solvedTotal: number;
+    easy: LeetCodeTier;
+    medium: LeetCodeTier;
+    hard: LeetCodeTier;
+    recent: Array<{ title: string; diff: "Easy" | "Medium" | "Hard"; runtime: string }>;
+  };
+  photos: PhotoItem[];
+}
+
+export const PORTFOLIO_DATA: PortfolioData = {
   name: "Jaivardhan Singh",
   brand: "JAIVARDHAN.DEV",
   handle: "@jaivardhansingh0502",
@@ -14,19 +95,9 @@ window.PORTFOLIO_DATA = {
     semester: "4th Semester",
     founded: "Est. 1955"
   },
-  tagline: "4th semester B.Tech CSE student at BIT Mesra — building chess engines, symbolic AI math solvers, and hybrid virtual assistants.",
+  tagline:
+    "4th semester B.Tech CSE student at BIT Mesra — building chess engines, symbolic AI math solvers, and hybrid virtual assistants.",
   bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love combining crisp interactive UI with core C++ / Python systems and AI engineering—currently open to Software Engineering internships.",
-  stats: [
-    { label: "Commits (2026)", value: "1,284" },
-    { label: "Public Repos", value: "6" },
-    { label: "MathBridge Tests", value: "2,812" },
-    { label: "Avg Lighthouse", value: "99/100" }
-  ],
-  skills: {
-    Core: ["C++", "Python", "TypeScript", "JavaScript", "SymPy", "OOP & DSA"],
-    Web_AI: ["React", "Next.js", "Tailwind CSS", "HTML5 Canvas", "Gemini / OpenAI APIs", "Web Speech API"],
-    Tools: ["Git & GitHub", "GitHub Pages", "Pytest", "REST APIs", "Linux"]
-  },
   github: {
     username: "jaivardhansingh0502",
     commits2026: 1284,
@@ -43,9 +114,12 @@ window.PORTFOLIO_DATA = {
       category: "Systems & Game AI",
       tags: ["C++", "Alpha-Beta Pruning", "Minimax", "GitHub Pages"],
       metrics: "Custom Board Rep • Search AI • Live Demo",
-      summary: "Built a chess engine from scratch in C++ — from legal move generation and board representation to alpha-beta search algorithms and AI play.",
-      problem: "Understanding real-time game tree search and low-level board state optimization without relying on black-box chess libraries.",
-      architecture: "Bitboard/array board state paired with minimax + alpha-beta pruning, positional evaluation tables, and an interactive web deployment on GitHub Pages.",
+      summary:
+        "Built a chess engine from scratch in C++ — from legal move generation and board representation to alpha-beta search algorithms and AI play.",
+      problem:
+        "Understanding real-time game tree search and low-level board state optimization without relying on black-box chess libraries.",
+      architecture:
+        "Bitboard/array board state paired with minimax + alpha-beta pruning, positional evaluation tables, and an interactive web deployment on GitHub Pages.",
       tradeoffs: "Prioritized clean C++ move generation and pruning cutoffs to boost search depth per second.",
       impact: "Deployed live on GitHub Pages with interactive play.",
       liveUrl: "https://jaivardhansingh0502.github.io/gambit-engine/",
@@ -60,10 +134,14 @@ window.PORTFOLIO_DATA = {
       category: "Python & Symbolic AI",
       tags: ["Python", "SymPy", "2,812 Tests", "With Priyansh Tiwari"],
       metrics: "2,812 Passing Tests • In Development with Priyansh Tiwari",
-      summary: "AI-powered symbolic mathematics solver & step-by-step tutor—currently in active development with Priyansh Tiwari—covering algebra, calculus, ODEs, matrices & 2D/3D plots.",
-      problem: "Standard calculators only spit out final numbers instead of teaching the underlying steps and verifying results independently.",
-      architecture: "Brain-first Python + SymPy symbolic engine with independent numerical/quadrature verification and 2,812 automated pytest checks.",
-      tradeoffs: "Built a rigorous symbolic core first before adding handwriting recognition and Apple Notes workflow integrations.",
+      summary:
+        "AI-powered symbolic mathematics solver & step-by-step tutor—currently in active development with Priyansh Tiwari—covering algebra, calculus, ODEs, matrices & 2D/3D plots.",
+      problem:
+        "Standard calculators only spit out final numbers instead of teaching the underlying steps and verifying results independently.",
+      architecture:
+        "Brain-first Python + SymPy symbolic engine with independent numerical/quadrature verification and 2,812 automated pytest checks.",
+      tradeoffs:
+        "Built a rigorous symbolic core first before adding handwriting recognition and Apple Notes workflow integrations.",
       impact: "2,812 tests passing across algebra, multivariable calculus, ODEs, and linear algebra.",
       liveUrl: "https://github.com/jaivardhansingh0502/MathBridge",
       repoUrl: "https://github.com/jaivardhansingh0502/MathBridge",
@@ -77,10 +155,14 @@ window.PORTFOLIO_DATA = {
       category: "AI & Full-Stack",
       tags: ["Next.js", "TypeScript", "Python Core", "Gemini AI"],
       metrics: "Voice HUD • Hardware Telemetry • Hybrid Core",
-      summary: "Futuristic AI command center pairing a Next.js + Arc Reactor Web UI with a native Python core for voice interaction, OS automation, and live PC telemetry.",
-      problem: "Browser-only assistants cannot inspect live host hardware or launch local OS workflows, while terminal scripts lack visual feedback.",
-      architecture: "Hybrid split: React 19 / Next.js 15 holographic HUD + Web Speech API on the front, backed by secure server AI routes and a Python 3 OS core.",
-      tradeoffs: "Kept API tokens isolated on server routes while streaming live system RAM, CPU, battery, and news intel to the HUD.",
+      summary:
+        "Futuristic AI command center pairing a Next.js + Arc Reactor Web UI with a native Python core for voice interaction, OS automation, and live PC telemetry.",
+      problem:
+        "Browser-only assistants cannot inspect live host hardware or launch local OS workflows, while terminal scripts lack visual feedback.",
+      architecture:
+        "Hybrid split: React 19 / Next.js 15 holographic HUD + Web Speech API on the front, backed by secure server AI routes and a Python 3 OS core.",
+      tradeoffs:
+        "Kept API tokens isolated on server routes while streaming live system RAM, CPU, battery, and news intel to the HUD.",
       impact: "Combines voice control, neural Q&A, music matrix, and real-time host diagnostics in one command center.",
       liveUrl: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant",
       repoUrl: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant",
@@ -97,7 +179,6 @@ window.PORTFOLIO_DATA = {
     gambitLiveUrl: "https://jaivardhansingh0502.github.io/gambit-engine/",
     rpsRepoUrl: "https://github.com/jaivardhansingh0502/rock-paper-scissors-python"
   },
-  // Placeholder until Step 3 (LeetCode)
   leetcode: {
     username: "jaivardhansingh",
     rating: 1940,
@@ -113,9 +194,6 @@ window.PORTFOLIO_DATA = {
       { title: "207. Course Schedule", diff: "Medium", runtime: "2ms • Beats 96%" }
     ]
   },
-  socials: [
-    { name: "GitHub", handle: "github.com/jaivardhansingh0502", url: "https://github.com/jaivardhansingh0502" }
-  ],
   photos: [
     { src: "assets/photo-desk.jpg", title: "Window Light & Coffee", exif: "35mm • f/1.8", frame: "01" },
     { src: "assets/photo-street.jpg", title: "Golden Hour Walk", exif: "50mm • f/2.0", frame: "02" },
