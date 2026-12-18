@@ -578,6 +578,8 @@
       transition: transform 0.2s var(--spring), background 0.15s, color 0.15s;
     }
     .vp-tab.active { background: var(--ink); color: #fff; border-color: transparent; }
+    .vp-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .vp-actions a.pb-btn { text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; }
     .vp-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
 
     /* Mini-App UI styles */

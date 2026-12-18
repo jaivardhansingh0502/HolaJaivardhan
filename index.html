@@ -349,7 +349,10 @@
             <button class="vp-tab" onclick="selectApp(2)">Jarvis</button>
           </div>
           <span class="vp-badge" id="vpTitle">LIVE • GAMBIT</span>
-          <button class="pb-btn" onclick="askSpotlight('Explain ' + currentAppName())">Ask AI Twin ↗</button>
+          <div class="vp-actions">
+            <a class="pb-btn" id="vpSourceLink" href="https://github.com/jaivardhansingh0502/gambit-engine" target="_blank" rel="noopener">View Source ↗</a>
+            <button class="pb-btn" onclick="askSpotlight('Explain ' + currentAppName())">Ask AI Twin ↗</button>
+          </div>
         </div>
         <div class="vp-body" id="vpBody"></div>
       </div>

@@ -233,6 +233,10 @@ const D = window.PORTFOLIO_DATA;
     };
 
     function renderApp(idx) {
+      const srcEl = document.getElementById("vpSourceLink");
+      if (srcEl && D.projects[idx]) {
+        srcEl.href = D.projects[idx].repoUrl || D.projects[idx].liveUrl || "#apps";
+      }
       const body = document.getElementById("vpBody");
       if (idx === 0) {
         // 1. GAMBIT ENGINE: Interactive Opening & Depth Analyzer + Mini Visual Board
