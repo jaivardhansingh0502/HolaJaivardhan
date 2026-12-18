@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { GH_BASELINE_COUNTS, LC_BASELINE_COUNTS } from "../data/heatmapBaseline";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
+
+const LC_CACHE_KEY = "jv_lc_cache_v1";
+const CACHE_TTL_MS = 20 * 60 * 1000;
+
+function recordToMap(rec: Record<string, number>): Map<string, number> {
+  return new Map(Object.entries(rec).map(([k, v]) => [k, Number(v) || 0]));
+}
 
 interface HeatmapDay {
   date: string;
@@ -74,15 +82,15 @@ export function CodingProof() {
   const [repoCount, setRepoCount] = useState(github.mergedPRs);
   const [starsCount, setStarsCount] = useState(Number(github.stars) || 6);
   const [ghRepos, setGhRepos] = useState<LiveRepoItem[]>(DEFAULT_REPOS);
-  const [ghCountMap, setGhCountMap] = useState<Map<string, number>>(() => new Map());
+  const [ghCountMap, setGhCountMap] = useState<Map<string, number>>(() => recordToMap(GH_BASELINE_COUNTS));
   const [ghLevelMap, setGhLevelMap] = useState<Map<string, number>>(() => new Map());
   const [ghSyncStatus, setGhSyncStatus] = useState<"baseline" | "syncing" | "live">("baseline");
 
-  // Real-time LeetCode state
+  // Real-time LeetCode state (seeded with verified baseline + localStorage cache)
   const [leetcode, setLeetcode] = useState(PORTFOLIO_DATA.leetcode);
   const [lcSyncStatus, setLcSyncStatus] = useState<"baseline" | "syncing" | "live">("baseline");
   const [lcHoverInfo, setLcHoverInfo] = useState("Hover any square to inspect daily submissions");
-  const [lcCountMap, setLcCountMap] = useState<Map<string, number>>(() => new Map());
+  const [lcCountMap, setLcCountMap] = useState<Map<string, number>>(() => recordToMap(LC_BASELINE_COUNTS));
   const [leetFocus, setLeetFocus] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [ringVisible, setRingVisible] = useState(false);
   const lcCardRef = useRef<HTMLElement | null>(null);
@@ -152,29 +160,56 @@ export function CodingProof() {
     }
   }, []);
 
-  const syncLeetCode = useCallback(async (withPop = false) => {
+  const syncLeetCode = useCallback(async (force = false) => {
     const u = PORTFOLIO_DATA.leetcode.username;
     if (!u) return;
-    if (withPop) playPop(680);
+    if (force) playPop(680);
+
+    // Use fresh localStorage cache on normal page loads to prevent Render 429 rate-limits
+    if (!force) {
+      try {
+        const raw = localStorage.getItem(LC_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw) as {
+            ts: number;
+            leetcode?: typeof PORTFOLIO_DATA.leetcode;
+            counts?: Record<string, number>;
+          };
+          if (cached.ts && Date.now() - cached.ts < CACHE_TTL_MS && cached.leetcode && cached.counts) {
+            setLeetcode(cached.leetcode);
+            setLcCountMap(recordToMap(cached.counts));
+            setLcSyncStatus("live");
+            return;
+          }
+        }
+      } catch {
+        // ignore cache errors
+      }
+    }
+
     setLcSyncStatus("syncing");
     try {
       const base = `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(u)}`;
       const [profRes, calRes, subRes] = await Promise.allSettled([
-        fetch(`${base}/profile`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/calendar`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/acSubmission?limit=3`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null))
+        fetch(`${base}/profile`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/calendar`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/acSubmission?limit=3`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null))
       ]);
       const prof = profRes.status === "fulfilled" ? profRes.value : null;
       const cal = calRes.status === "fulfilled" ? calRes.value : null;
       const sub = subRes.status === "fulfilled" ? subRes.value : null;
 
+      let nextCountsObj: Record<string, number> = { ...LC_BASELINE_COUNTS };
       if (cal && typeof cal.submissionCalendar === "string") {
         try {
           const parsed = JSON.parse(cal.submissionCalendar) as Record<string, number>;
           const lcMap = new Map<string, number>();
+          nextCountsObj = {};
           for (const [ts, count] of Object.entries(parsed)) {
             const iso = new Date(Number(ts) * 1000).toISOString().slice(0, 10);
-            lcMap.set(iso, (lcMap.get(iso) ?? 0) + Number(count));
+            const val = (lcMap.get(iso) ?? 0) + Number(count);
+            lcMap.set(iso, val);
+            nextCountsObj[iso] = val;
           }
           setLcCountMap(lcMap);
         } catch {
@@ -183,25 +218,33 @@ export function CodingProof() {
       }
 
       if (prof || cal || (sub && Array.isArray(sub.submission))) {
-        setLeetcode((prev) => ({
-          ...prev,
-          solvedTotal: typeof prof?.totalSolved === "number" ? prof.totalSolved : prev.solvedTotal,
-          ranking: typeof prof?.ranking === "number" ? prof.ranking : prev.ranking,
-          easy: { ...prev.easy, solved: typeof prof?.easySolved === "number" ? prof.easySolved : prev.easy.solved },
-          medium: { ...prev.medium, solved: typeof prof?.mediumSolved === "number" ? prof.mediumSolved : prev.medium.solved },
-          hard: { ...prev.hard, solved: typeof prof?.hardSolved === "number" ? prof.hardSolved : prev.hard.solved },
-          currentStreak: typeof cal?.streak === "number" ? cal.streak : prev.currentStreak,
-          totalActiveDays: typeof cal?.totalActiveDays === "number" ? cal.totalActiveDays : prev.totalActiveDays,
-          recent:
-            Array.isArray(sub?.submission) && sub.submission.length
-              ? sub.submission.slice(0, 3).map((item: { title: string; titleSlug: string; lang?: string }) => ({
-                  title: item.title,
-                  slug: item.titleSlug,
-                  diff: "Medium" as const,
-                  runtime: `AC • ${(item.lang || "cpp").toUpperCase()}`
-                }))
-              : prev.recent
-        }));
+        setLeetcode((prev) => {
+          const next = {
+            ...prev,
+            solvedTotal: typeof prof?.totalSolved === "number" ? prof.totalSolved : prev.solvedTotal,
+            ranking: typeof prof?.ranking === "number" ? prof.ranking : prev.ranking,
+            easy: { ...prev.easy, solved: typeof prof?.easySolved === "number" ? prof.easySolved : prev.easy.solved },
+            medium: { ...prev.medium, solved: typeof prof?.mediumSolved === "number" ? prof.mediumSolved : prev.medium.solved },
+            hard: { ...prev.hard, solved: typeof prof?.hardSolved === "number" ? prof.hardSolved : prev.hard.solved },
+            currentStreak: typeof cal?.streak === "number" ? cal.streak : prev.currentStreak,
+            totalActiveDays: typeof cal?.totalActiveDays === "number" ? cal.totalActiveDays : prev.totalActiveDays,
+            recent:
+              Array.isArray(sub?.submission) && sub.submission.length
+                ? sub.submission.slice(0, 3).map((item: { title: string; titleSlug: string; lang?: string }) => ({
+                    title: item.title,
+                    slug: item.titleSlug,
+                    diff: "Medium" as const,
+                    runtime: `AC • ${(item.lang || "cpp").toUpperCase()}`
+                  }))
+                : prev.recent
+          };
+          try {
+            localStorage.setItem(LC_CACHE_KEY, JSON.stringify({ ts: Date.now(), leetcode: next, counts: nextCountsObj }));
+          } catch {
+            // ignore storage quota errors
+          }
+          return next;
+        });
         setLcSyncStatus("live");
       } else {
         setLcSyncStatus("baseline");
