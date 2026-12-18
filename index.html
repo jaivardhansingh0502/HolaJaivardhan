@@ -59,20 +59,14 @@
     <div class="intro-stack-stage" id="introStackStage">
       <article class="pop-surface stack-intro-card" data-slot="0" data-idx="0">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:11px;font-weight:800;color:var(--indigo);">01 / FEATURED BUILD</span>
-          <span style="font-size:11px;font-weight:700;color:var(--mint);">● 38ms p95</span>
+          <span style="font-size:11px;font-weight:800;color:var(--indigo);">01 / FEATURED ENGINE</span>
+          <span style="font-size:11px;font-weight:700;color:var(--mint);">● Live on GH Pages</span>
         </div>
-        <h3 style="font-size:22px;">Real-Time Telemetry</h3>
-        <div style="display:flex;align-items:flex-end;gap:5px;height:54px;padding:8px;border-radius:12px;background:#f4f4f8;">
-          <div style="flex:1;height:45%;background:var(--indigo);border-radius:4px;"></div>
-          <div style="flex:1;height:82%;background:var(--indigo);border-radius:4px;"></div>
-          <div style="flex:1;height:60%;background:var(--coral);border-radius:4px;"></div>
-          <div style="flex:1;height:95%;background:var(--indigo);border-radius:4px;"></div>
-          <div style="flex:1;height:72%;background:var(--mint);border-radius:4px;"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:12px;color:var(--muted);">PulseBoard live sandbox</span>
-          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); scrollToId('apps'); selectApp(0);">Launch →</button>
+        <h3 style="font-size:22px;">Gambit Chess Engine</h3>
+        <p style="font-size:13.5px;color:var(--muted);">Built from scratch in C++ — board representation, search algorithms &amp; AI.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);" onclick="event.stopPropagation();">GH Pages ↗</a>
+          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); scrollToId('apps'); selectApp(0);">Try Sandbox →</button>
         </div>
       </article>
 
@@ -116,106 +110,117 @@
 
   <!-- 2. KINETIC 3D BENTO POP-OUT VAULT -->
   <section class="section" id="vault">
-    <div class="sec-tag">02 / Kinetic Feature Bento</div>
-    <h2 class="sec-title">Every card is a <span class="serif">living</span> micro-demo.</h2>
-    <p class="sec-desc">Move your mouse over any card for 3D depth tilt, floating callouts, and interactive motion.</p>
+    <div class="sec-tag">02 / Featured Projects &amp; Roadmap</div>
+    <h2 class="sec-title">Built from <span class="serif">scratch,</span> brick by brick.</h2>
+    <p class="sec-desc">From a C++ chess engine and a 2,812-test symbolic math solver to J.A.R.V.I.S. and my upcoming BIT Mesra build, CodeBIT.</p>
 
     <div class="vault-grid">
-      <article class="pop-surface vault-card wide pop-in tilt-3d" style="transition-delay:0ms;" onclick="askSpotlight('Tell me about PulseBoard')">
-        <span class="pop-float-tag">⚡ <span id="liveRps">12,480</span> req/s</span>
-        <div class="kv-stage" style="background:linear-gradient(135deg,#eef2ff,#f0f9ff);">
-          <div class="live-bars">
-            <div class="l-bar" style="height:40%;animation-delay:0s"></div>
-            <div class="l-bar" style="height:82%;animation-delay:0.12s"></div>
-            <div class="l-bar" style="height:55%;animation-delay:0.24s"></div>
-            <div class="l-bar" style="height:95%;animation-delay:0.36s"></div>
-            <div class="l-bar" style="height:68%;animation-delay:0.48s"></div>
-            <div class="l-bar" style="height:88%;animation-delay:0.6s"></div>
-            <div class="l-bar" style="height:48%;animation-delay:0.72s"></div>
-            <div class="l-bar" style="height:79%;animation-delay:0.84s"></div>
-            <div class="l-bar" style="height:92%;animation-delay:0.96s"></div>
+      <!-- Card 1 (Wide): Gambit Chess Engine -->
+      <article class="pop-surface vault-card wide pop-in tilt-3d" style="transition-delay:0ms;" onclick="scrollToId('apps'); selectApp(0)">
+        <span class="pop-float-tag">♟️ C++ • Live GH Pages</span>
+        <div class="kv-stage" style="background:linear-gradient(135deg,#eef2ff,#f0f9ff);justify-content:space-between;gap:14px;">
+          <div style="display:grid;grid-template-columns:repeat(4,20px);border-radius:8px;overflow:hidden;border:1px solid var(--border);">
+            <span style="height:20px;background:#fff;display:grid;place-items:center;font-size:12px;">♜</span>
+            <span style="height:20px;background:#cbd5e1;display:grid;place-items:center;font-size:12px;"></span>
+            <span style="height:20px;background:#fff;display:grid;place-items:center;font-size:12px;">♛</span>
+            <span style="height:20px;background:#cbd5e1;display:grid;place-items:center;font-size:12px;">♚</span>
+            <span style="height:20px;background:#cbd5e1;display:grid;place-items:center;font-size:12px;">♟</span>
+            <span style="height:20px;background:#fff;display:grid;place-items:center;font-size:12px;"></span>
+            <span style="height:20px;background:#cbd5e1;display:grid;place-items:center;font-size:12px;">♘</span>
+            <span style="height:20px;background:#fff;display:grid;place-items:center;font-size:12px;">♖</span>
           </div>
-        </div>
-        <div>
-          <h3>38ms Telemetry Engine</h3>
-          <p>Go ring-buffer ingestion streaming live request waterfalls into ClickHouse OLAP.</p>
-        </div>
-      </article>
-
-      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:80ms;" onclick="scrollToId('explode')">
-        <span class="pop-float-tag" style="background:var(--coral);">🧊 3D Layers</span>
-        <div class="kv-stage" style="background:linear-gradient(135deg,#fdf2f8,#eef2ff);">
-          <div class="cube-scene">
-            <div class="cube-3d">
-              <div class="c-face cf1"></div><div class="c-face cf2"></div>
-              <div class="c-face cf3"></div><div class="c-face cf4"></div>
-              <div class="c-face cf5"></div><div class="c-face cf6"></div>
+          <div style="flex:1;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:6px;">ALPHA-BETA EVAL • <span id="liveRps">12,480</span> nodes/s</div>
+            <div class="live-bars" style="height:44px;">
+              <div class="l-bar" style="height:45%;animation-delay:0s"></div>
+              <div class="l-bar" style="height:82%;animation-delay:0.12s"></div>
+              <div class="l-bar" style="height:60%;animation-delay:0.24s"></div>
+              <div class="l-bar" style="height:95%;animation-delay:0.36s"></div>
+              <div class="l-bar" style="height:74%;animation-delay:0.48s"></div>
             </div>
           </div>
         </div>
         <div>
-          <h3>Interactive 3D Depth</h3>
-          <p>Scroll-choreographed isometric layers &amp; real CSS 3D perspective.</p>
+          <h3>Gambit — C++ Chess Engine</h3>
+          <p>Board representation, legal move generation, alpha-beta pruning &amp; AI play deployed on GitHub Pages.</p>
         </div>
       </article>
 
-      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:140ms;" onclick="askSpotlight('How does CanvasFlow hit 60fps?')">
-        <span class="pop-float-tag">🎨 60 FPS</span>
+      <!-- Card 2: MathBridge AI -->
+      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:80ms;" onclick="scrollToId('apps'); selectApp(1)">
+        <span class="pop-float-tag" style="background:var(--coral);">🧮 2,812 Tests</span>
+        <div class="kv-stage" style="background:linear-gradient(135deg,#fdf2f8,#eef2ff);flex-direction:column;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11.5px;">
+          <div style="color:var(--indigo);font-weight:700;">∫ x·cos(x) dx</div>
+          <div style="color:var(--ink);">= x·sin(x) + cos(x) + C</div>
+          <span style="font-size:10.5px;color:var(--mint);font-weight:700;">✓ FTC Verified</span>
+        </div>
+        <div>
+          <h3>MathBridge AI</h3>
+          <p>Python + SymPy symbolic solver &amp; step-by-step calculus tutor with 2D/3D plots.</p>
+        </div>
+      </article>
+
+      <!-- Card 3: J.A.R.V.I.S. Mark VII -->
+      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:140ms;" onclick="scrollToId('apps'); selectApp(2)">
+        <span class="pop-float-tag">⚡ Hybrid AI</span>
         <div class="kv-stage" style="background:linear-gradient(135deg,#fff1f2,#fef3c7);">
           <div class="orbit-ring">
-            <div class="orb-dot" style="top:-11px;left:35px;">⚡</div>
-            <div class="orb-dot" style="bottom:-11px;left:35px;">✨</div>
-            <div class="orb-dot" style="left:-11px;top:35px;">🧩</div>
+            <div class="orb-dot" style="top:-11px;left:35px;">🎙️</div>
+            <div class="orb-dot" style="bottom:-11px;left:35px;">🧠</div>
+            <div class="orb-dot" style="left:-11px;top:35px;">📊</div>
           </div>
         </div>
         <div>
-          <h3>Spatial CRDT Canvas</h3>
-          <p>500+ multiplayer AI prompt nodes synced with zero lag.</p>
+          <h3>J.A.R.V.I.S. Mark VII</h3>
+          <p>Next.js + Python virtual assistant with voice HUD &amp; live PC hardware telemetry.</p>
         </div>
       </article>
 
+      <!-- Card 4: Live Typing AI Twin Card -->
       <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:200ms;" onclick="openSpotlight()">
         <span class="pop-float-tag" style="background:var(--indigo);">✦ Press ⌘K</span>
         <div class="kv-stage" style="flex-direction:column;align-items:stretch;gap:7px;background:linear-gradient(135deg,#ecfdf5,#eff6ff);">
-          <div style="align-self:flex-end;background:var(--ink);color:#fff;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:600;">BIT Mesra CSE?</div>
-          <div id="miniTwinReply" style="align-self:flex-start;background:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:11.5px;font-weight:600;color:var(--indigo);">4th Sem • Open to Internships ✨</div>
+          <div style="align-self:flex-end;background:var(--ink);color:#fff;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:600;">What is CodeBIT?</div>
+          <div id="miniTwinReply" style="align-self:flex-start;background:#fff;border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:11.5px;font-weight:600;color:var(--indigo);">Upcoming BIT Mesra coding hub 🚀</div>
         </div>
         <div>
           <h3>Built-In AI Twin</h3>
-          <p>Instant Q&amp;A assistant trained on my college, projects &amp; commits.</p>
+          <p>Ask about Gambit, MathBridge, Jarvis, or upcoming CodeBIT anytime.</p>
         </div>
       </article>
 
-      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:260ms;" onclick="scrollToId('apps'); selectApp(2)">
-        <span class="pop-float-tag" style="background:var(--mint);">🦀 2.1s Index</span>
+      <!-- Card 5: UPCOMING: CodeBIT -->
+      <article class="pop-surface vault-card pop-in tilt-3d" style="transition-delay:260ms;" onclick="askSpotlight('Tell me about CodeBIT')">
+        <span class="pop-float-tag" style="background:var(--mint);">🚀 Upcoming</span>
         <div class="kv-stage" style="background:#f0fdf4;font-family:'JetBrains Mono',monospace;font-size:11px;flex-direction:column;align-items:flex-start;gap:4px;">
           <div class="scan-beam"></div>
-          <div style="color:#047857;">fn parse_ast(repo) -&gt; Vec&lt;Chunk&gt;</div>
-          <div style="color:#52525b;">  tree_sitter::walk(90_000 LOC)</div>
-          <div style="color:var(--indigo);font-weight:700;">  ✓ 98% semantic match</div>
+          <div style="color:#047857;font-weight:700;">&gt; init CodeBIT --campus="BIT Mesra"</div>
+          <div style="color:#52525b;">  contests • peer rooms • AI hints</div>
+          <div style="color:var(--indigo);font-weight:700;">  ● Status: Building Next</div>
         </div>
         <div>
-          <h3>Rust AST Code Search</h3>
-          <p>GitWhisper semantic codebase search in your terminal.</p>
+          <h3>Upcoming: CodeBIT</h3>
+          <p>Next flagship build—a coding &amp; practice hub crafted for BIT Mesra.</p>
         </div>
       </article>
 
-      <article class="pop-surface vault-card wide pop-in tilt-3d" style="transition-delay:320ms;" onclick="doClap()">
-        <span class="pop-float-tag" style="background:var(--amber);color:var(--ink);">🎉 Hover Pills</span>
+      <!-- Card 6 (Wide): Cursor-Dodging Spring Pills -->
+      <article class="pop-surface vault-card wide pop-in tilt-3d" style="transition-delay:320ms;" onclick="scrollToId('games')">
+        <span class="pop-float-tag" style="background:var(--amber);color:var(--ink);">🎮 Play Games ↓</span>
         <div class="kv-stage" style="background:linear-gradient(135deg,#fefce8,#fdf2f8);">
           <div class="dodge-zone" id="dodgeZone">
             <span class="dodge-pill">C++</span>
             <span class="dodge-pill">Python</span>
+            <span class="dodge-pill">SymPy</span>
             <span class="dodge-pill">TypeScript</span>
-            <span class="dodge-pill">React</span>
             <span class="dodge-pill">Next.js</span>
-            <span class="dodge-pill">Node.js</span>
-            <span class="dodge-pill">AI Systems</span>
+            <span class="dodge-pill">Gambit AI</span>
+            <span class="dodge-pill">CodeBIT</span>
           </div>
         </div>
         <div>
-          <h3>Tactile Spring Physics &amp; Micro-FX</h3>
-          <p>Cursor-reactive dodging pills, synthesized Web Audio pops, and click confetti bursts.</p>
+          <h3>Getting Bored? Play a Game Built by Me</h3>
+          <p>Try my interactive mini-games below or launch Gambit directly on GitHub Pages.</p>
         </div>
       </article>
     </div>
@@ -226,17 +231,17 @@
     <div class="explode-sticky">
       <div class="pop-in">
         <div class="sec-tag">03 / Interactive 3D Pipeline</div>
-        <h2 class="sec-title">Trace a live <span class="serif">request</span> in 3D.</h2>
-        <p class="sec-desc" style="margin-bottom:22px;">Click any layer to inspect it, or fire a live request packet down the glowing pipeline to watch each stage light up.</p>
+        <h2 class="sec-title">How <span class="serif">J.A.R.V.I.S.</span> thinks in 3D.</h2>
+        <p class="sec-desc" style="margin-bottom:22px;">Click any layer to inspect the hybrid Next.js + Python architecture, or fire a live command trace down the pipeline.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-primary" onclick="traceLiveRequest()">⚡ Trace Live Request</button>
+          <button class="btn-primary" onclick="traceLiveRequest()">⚡ Trace Live Command</button>
           <button class="btn-glass" id="explodeToggleBtn" onclick="toggleExplodeManual()">🧊 Toggle Stack</button>
         </div>
 
         <div class="layer-inspector" id="layerInspector">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:4px;" id="inspTag">LAYER 01 • 4ms RENDER</div>
-          <strong style="font-size:16px;display:block;margin-bottom:4px;" id="inspTitle">Next.js + Motion UI</strong>
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.55;" id="inspDesc">Streams live telemetry deltas into a 60fps canvas without layout thrashing.</p>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--indigo);margin-bottom:4px;" id="inspTag">LAYER 01 • VOICE &amp; HUD</div>
+          <strong style="font-size:16px;display:block;margin-bottom:4px;" id="inspTitle">Next.js + Arc Reactor UI</strong>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.55;" id="inspDesc">Captures continuous speech via Web Speech API and animates real-time HUD states.</p>
         </div>
       </div>
 
@@ -245,34 +250,34 @@
 
         <div class="arch-layer lit-layer" id="L0" onclick="inspectLayer(0)">
           <div class="arch-left">
-            <div class="arch-ico" style="background:#eef2ff;">🖥️</div>
-            <div><div style="font-size:11px;font-weight:700;color:var(--indigo);">LAYER 01 • CLIENT</div><strong>Next.js + Motion UI</strong></div>
+            <div class="arch-ico" style="background:#eef2ff;">🎙️</div>
+            <div><div style="font-size:11px;font-weight:700;color:var(--indigo);">LAYER 01 • FRONTEND</div><strong>Next.js + Arc Reactor HUD</strong></div>
           </div>
-          <span class="pop-stat" style="margin:0;">4ms • 60fps</span>
+          <span class="pop-stat" style="margin:0;">Web Speech</span>
         </div>
 
         <div class="arch-layer" id="L1" onclick="inspectLayer(1)">
           <div class="arch-left">
-            <div class="arch-ico" style="background:#fff1f2;">🔌</div>
-            <div><div style="font-size:11px;font-weight:700;color:var(--coral);">LAYER 02 • EDGE</div><strong>WebSocket Edge Hub</strong></div>
+            <div class="arch-ico" style="background:#fff1f2;">🛡️</div>
+            <div><div style="font-size:11px;font-weight:700;color:var(--coral);">LAYER 02 • API ROUTE</div><strong>Server AI Proxy (/api/ai)</strong></div>
           </div>
-          <span class="pop-stat" style="margin:0;">9ms • Live</span>
+          <span class="pop-stat" style="margin:0;">Gemini / GPT</span>
         </div>
 
         <div class="arch-layer" id="L2" onclick="inspectLayer(2)">
           <div class="arch-left">
-            <div class="arch-ico" style="background:#fef3c7;">⚙️</div>
-            <div><div style="font-size:11px;font-weight:700;color:var(--amber);">LAYER 03 • WORKERS</div><strong>Go Ring-Buffer Pool</strong></div>
+            <div class="arch-ico" style="background:#fef3c7;">🐍</div>
+            <div><div style="font-size:11px;font-weight:700;color:var(--amber);">LAYER 03 • CORE ENGINE</div><strong>Python 3 OS &amp; SymPy Core</strong></div>
           </div>
-          <span class="pop-stat" style="margin:0;">14ms • 12k/s</span>
+          <span class="pop-stat" style="margin:0;">Automation</span>
         </div>
 
         <div class="arch-layer" id="L3" onclick="inspectLayer(3)">
           <div class="arch-left">
-            <div class="arch-ico" style="background:#ecfdf5;">🗄️</div>
-            <div><div style="font-size:11px;font-weight:700;color:var(--mint);">LAYER 04 • STORAGE</div><strong>ClickHouse + SQLite-vec</strong></div>
+            <div class="arch-ico" style="background:#ecfdf5;">📊</div>
+            <div><div style="font-size:11px;font-weight:700;color:var(--mint);">LAYER 04 • TELEMETRY</div><strong>Live RAM, CPU &amp; Battery</strong></div>
           </div>
-          <span class="pop-stat" style="margin:0;">11ms • OLAP</span>
+          <span class="pop-stat" style="margin:0;">Real-Time</span>
         </div>
       </div>
     </div>
@@ -280,26 +285,31 @@
 
   <!-- 4. BOUNCING LIVE MINI-APPS SHOWCASE -->
   <section class="section" id="apps">
-    <div class="sec-tag">04 / Interactive Builds</div>
-    <h2 class="sec-title">Play with the <span class="serif">actual</span> apps.</h2>
-    <p class="sec-desc">Switch projects on the left—the viewport pops in a live working sandbox on the right.</p>
+    <div class="sec-tag">04 / Interactive Project Sandboxes</div>
+    <h2 class="sec-title">Play with the <span class="serif">actual</span> projects.</h2>
+    <p class="sec-desc">Switch between Gambit, MathBridge, and J.A.R.V.I.S. — each sandbox lets you test the project logic live.</p>
 
     <div class="split-stage">
       <div class="story-list">
         <article class="story-card active pop-in" onclick="selectApp(0, this)">
-          <div style="font-size:11.5px;font-weight:700;color:var(--indigo);margin-bottom:6px;">01 / TELEMETRY</div>
-          <h3 style="margin-bottom:6px;">PulseBoard</h3>
-          <p style="font-size:14px;color:var(--muted);">Simulate live request bursts &amp; filter slow traces in real time.</p>
+          <div style="font-size:11.5px;font-weight:700;color:var(--indigo);margin-bottom:6px;">01 / C++ CHESS ENGINE</div>
+          <h3 style="margin-bottom:6px;">Gambit Engine</h3>
+          <p style="font-size:14px;color:var(--muted);">Board representation, alpha-beta search depth &amp; live GitHub Pages deployment.</p>
         </article>
         <article class="story-card pop-in" style="transition-delay:100ms;" onclick="selectApp(1, this)">
-          <div style="font-size:11.5px;font-weight:700;color:var(--coral);margin-bottom:6px;">02 / SPATIAL AI</div>
-          <h3 style="margin-bottom:6px;">CanvasFlow</h3>
-          <p style="font-size:14px;color:var(--muted);">Drag AI prompt nodes around and trigger live pulse flows.</p>
+          <div style="font-size:11.5px;font-weight:700;color:var(--coral);margin-bottom:6px;">02 / SYMBOLIC AI TUTOR</div>
+          <h3 style="margin-bottom:6px;">MathBridge AI</h3>
+          <p style="font-size:14px;color:var(--muted);">Step-by-step calculus, integrals &amp; matrix solver backed by 2,812 tests.</p>
         </article>
         <article class="story-card pop-in" style="transition-delay:200ms;" onclick="selectApp(2, this)">
-          <div style="font-size:11.5px;font-weight:700;color:var(--mint);margin-bottom:6px;">03 / RUST CLI</div>
-          <h3 style="margin-bottom:6px;">GitWhisper</h3>
-          <p style="font-size:14px;color:var(--muted);">Run semantic AST code search queries across indexed files.</p>
+          <div style="font-size:11.5px;font-weight:700;color:var(--mint);margin-bottom:6px;">03 / HYBRID AI ASSISTANT</div>
+          <h3 style="margin-bottom:6px;">J.A.R.V.I.S. Mark VII</h3>
+          <p style="font-size:14px;color:var(--muted);">Test voice/command routing, host telemetry &amp; Wikipedia intel.</p>
+        </article>
+        <article class="story-card pop-in" style="transition-delay:260ms;border-style:dashed;" onclick="askSpotlight('Tell me about CodeBIT')">
+          <div style="font-size:11.5px;font-weight:700;color:var(--amber);margin-bottom:6px;">🚀 UPCOMING BUILD</div>
+          <h3 style="margin-bottom:6px;">CodeBIT</h3>
+          <p style="font-size:14px;color:var(--muted);">Upcoming BIT Mesra competitive coding &amp; peer prep platform.</p>
         </article>
       </div>
 
@@ -307,11 +317,11 @@
         <div class="vp-bar">
           <div class="vp-dots"><span></span><span></span><span></span></div>
           <div class="vp-tabs" id="vpTabs">
-            <button class="vp-tab active" onclick="selectApp(0)">PulseBoard</button>
-            <button class="vp-tab" onclick="selectApp(1)">CanvasFlow</button>
-            <button class="vp-tab" onclick="selectApp(2)">GitWhisper</button>
+            <button class="vp-tab active" onclick="selectApp(0)">Gambit</button>
+            <button class="vp-tab" onclick="selectApp(1)">MathBridge</button>
+            <button class="vp-tab" onclick="selectApp(2)">Jarvis</button>
           </div>
-          <span class="vp-badge" id="vpTitle">LIVE SANDBOX</span>
+          <span class="vp-badge" id="vpTitle">LIVE • GAMBIT</span>
           <button class="pb-btn" onclick="askSpotlight('Explain ' + currentAppName())">Ask AI Twin ↗</button>
         </div>
         <div class="vp-body" id="vpBody"></div>
@@ -399,7 +409,82 @@
     <div id="photoStage" class="pop-in"></div>
   </section>
 
-  <!-- 7. SCROLL-ZOOMING FINALE CARD -->
+  <!-- 7. GETTING BORED? PLAY A GAME BUILT BY ME -->
+  <section class="section" id="games">
+    <div class="photo-toolbar">
+      <div>
+        <div class="sec-tag">07 / Game Break</div>
+        <h2 class="sec-title" style="margin-bottom:8px;">Getting bored? Play a <span class="serif">game</span> built by me.</h2>
+        <p class="sec-desc" style="margin-bottom:0;">Play a quick round right here or launch my deployed chess engine directly on GitHub Pages.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-primary" href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" style="text-decoration:none;">♟️ Play Gambit (GitHub Pages) ↗</a>
+      </div>
+    </div>
+
+    <div class="proof-grid">
+      <!-- Mini Game 1: Cyber Stone Paper Scissors -->
+      <article class="pop-surface proof-card pop-in">
+        <span class="pop-float-tag" style="background:var(--coral);">🎮 Live Mini-Arena</span>
+        <div class="gh-head">
+          <div>
+            <h3 style="font-size:22px;margin-bottom:2px;">Cyber Stone • Paper • Scissor</h3>
+            <span style="font-size:12.5px;color:var(--muted);" id="rpsStatus">Pick your move to challenge the AI!</span>
+          </div>
+          <a href="https://github.com/jaivardhansingh0502/rock-paper-scissors-python" target="_blank" rel="noopener" class="pb-btn" style="text-decoration:none;color:var(--ink);">GitHub Repo ↗</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <button type="button" class="pb-btn" style="padding:14px 8px;border-radius:16px;font-size:14px;" onclick="playRPS('Stone')">🪨 Stone</button>
+          <button type="button" class="pb-btn" style="padding:14px 8px;border-radius:16px;font-size:14px;" onclick="playRPS('Paper')">📄 Paper</button>
+          <button type="button" class="pb-btn" style="padding:14px 8px;border-radius:16px;font-size:14px;" onclick="playRPS('Scissor')">✂️ Scissor</button>
+        </div>
+
+        <div class="gh-stats-row">
+          <div class="gh-stat-box"><strong id="rpsWins">0</strong><span>Your Wins</span></div>
+          <div class="gh-stat-box"><strong id="rpsBot">0</strong><span>AI Wins</span></div>
+          <div class="gh-stat-box"><strong id="rpsStreak">0 🔥</strong><span>Win Streak</span></div>
+        </div>
+      </article>
+
+      <!-- Mini Game 2: Gambit Mate-in-1 + GH Pages Card -->
+      <article class="pop-surface proof-card pop-in" style="transition-delay:120ms;">
+        <span class="pop-float-tag" style="background:var(--indigo);">♟️ Gambit Live</span>
+        <div>
+          <h3 style="font-size:22px;margin-bottom:4px;">Gambit Quick Puzzle (Mate in 1)</h3>
+          <p style="font-size:13px;color:var(--muted);" id="puzzleHint">White to move! Which move delivers instant checkmate?</p>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px;border-radius:18px;background:#faf9f6;border:1px solid var(--border);">
+          <div style="display:grid;grid-template-columns:repeat(4,34px);border-radius:10px;overflow:hidden;border:1px solid var(--border);font-size:18px;">
+            <span style="height:34px;background:#fff;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;">♚</span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;">♟</span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;">♟</span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;">♕</span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;">♔</span>
+            <span style="height:34px;background:#cbd5e1;display:grid;place-items:center;"></span>
+            <span style="height:34px;background:#fff;display:grid;place-items:center;">♖</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:160px;">
+            <button type="button" class="pb-btn" onclick="checkGambitMove('Qh7#')">♕ Qh7# (Checkmate)</button>
+            <button type="button" class="pb-btn" onclick="checkGambitMove('Rd1+')">♖ Rd1+ (Check)</button>
+            <a href="https://jaivardhansingh0502.github.io/gambit-engine/" target="_blank" rel="noopener" class="pb-btn active" style="text-align:center;text-decoration:none;">Full Engine on GH Pages ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 8. SCROLL-ZOOMING FINALE CARD -->
   <section class="section" id="contact">
     <div class="pop-surface finale-card" id="finaleCard">
       <div class="mini-avatar-stack" onclick="scrollToId('photos')">
@@ -410,7 +495,7 @@
         </div>
         <span style="font-size:12px;font-weight:700;color:var(--ink);">Code + Camera ↗</span>
       </div>
-      <div class="sec-tag" style="display:block;width:fit-content;margin:0 auto 12px;">07 / Let's Connect</div>
+      <div class="sec-tag" style="display:block;width:fit-content;margin:0 auto 12px;">08 / Let's Connect</div>
       <h2 class="sec-title" style="margin-bottom:12px;">Open to <span class="serif">internships</span> &amp; collabs.</h2>
       <p style="color:var(--muted);max-width:500px;margin:0 auto 24px;line-height:1.6;">4th semester B.Tech CSE at BIT Mesra. Send a confetti high-five, copy my email, or chat with my AI Twin!</p>
       <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
@@ -434,6 +519,7 @@
       <div class="dock-item" onclick="scrollToId('apps'); playPop()">⚡<span class="dock-tip">Live Mini-Apps</span></div>
       <div class="dock-item" onclick="scrollToId('proof'); playPop()">🏆<span class="dock-tip">LeetCode &amp; Commits</span></div>
       <div class="dock-item" onclick="scrollToId('photos'); playPop()">📸<span class="dock-tip">My Photos</span></div>
+      <div class="dock-item" onclick="scrollToId('games'); playPop()">🎮<span class="dock-tip">Play Games</span></div>
       <div class="dock-item" onclick="doClap()">🙌<span class="dock-tip">Pop Confetti</span></div>
     </div>
   </div>
@@ -461,9 +547,10 @@
         <div class="spot-msgs" id="spotMsgs"></div>
         <div class="spot-chips">
           <button class="spot-chip" onclick="askSpotlight('Tell me about BIT Mesra & his bio')">BIT Mesra &amp; Bio</button>
-          <button class="spot-chip" onclick="askSpotlight('Tell me about PulseBoard')">PulseBoard</button>
-          <button class="spot-chip" onclick="askSpotlight('Explain the 4 architecture layers')">4-Layer Stack</button>
-          <button class="spot-chip" onclick="askSpotlight('Tell me about his LeetCode and GitHub commits')">LeetCode &amp; Commits</button>
+          <button class="spot-chip" onclick="askSpotlight('Tell me about Gambit chess engine')">Gambit Engine</button>
+          <button class="spot-chip" onclick="askSpotlight('Tell me about MathBridge AI')">MathBridge AI</button>
+          <button class="spot-chip" onclick="askSpotlight('Tell me about Jarvis assistant')">J.A.R.V.I.S.</button>
+          <button class="spot-chip" onclick="askSpotlight('Tell me about upcoming CodeBIT')">CodeBIT</button>
           <button class="spot-chip" onclick="askSpotlight('Is he open to internships?')">Internships</button>
         </div>
       </div>
