@@ -233,7 +233,7 @@
       border: 1px solid var(--border); background: #bae6fd;
     }
     #bitCanvas {
-      width: 100%; height: 158px; display: block;
+      width: 100%; height: 174px; display: block;
       image-rendering: pixelated; image-rendering: crisp-edges;
     }
     .bit-sky-btn {
