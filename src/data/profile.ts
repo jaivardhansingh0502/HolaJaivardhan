@@ -67,6 +67,8 @@ export interface PortfolioData {
   };
   leetcode: {
     username: string;
+    profileUrl: string;
+    ranking: number;
     rating: number;
     badge: string;
     topPercent: string;
@@ -74,7 +76,7 @@ export interface PortfolioData {
     easy: LeetCodeTier;
     medium: LeetCodeTier;
     hard: LeetCodeTier;
-    recent: Array<{ title: string; diff: "Easy" | "Medium" | "Hard"; runtime: string }>;
+    recent: Array<{ title: string; slug: string; diff: "Easy" | "Medium" | "Hard"; runtime: string }>;
   };
   photos: PhotoItem[];
 }
@@ -180,18 +182,35 @@ export const PORTFOLIO_DATA: PortfolioData = {
     rpsRepoUrl: "https://github.com/jaivardhansingh0502/rock-paper-scissors-python"
   },
   leetcode: {
-    username: "jaivardhansingh",
-    rating: 1940,
-    badge: "Knight",
-    topPercent: "Top 4.2%",
-    solvedTotal: 485,
-    easy: { solved: 180, total: 850, topics: "Arrays, Two Pointers, HashMaps" },
-    medium: { solved: 235, total: 1750, topics: "Sliding Window, Graphs, DP, Trees" },
-    hard: { solved: 70, total: 780, topics: "Segment Trees, Tries, Bitmask DP" },
+    username: "Jaivardhan_Singh08",
+    profileUrl: "https://leetcode.com/u/Jaivardhan_Singh08/",
+    ranking: 364700,
+    rating: 364700,
+    badge: "Rank #364,700",
+    topPercent: "C++ • Arrays, Trees, Binary Search & DP",
+    solvedTotal: 382,
+    easy: { solved: 161, total: 850, topics: "Arrays (199), Strings (59), Sorting (49)" },
+    medium: { solved: 203, total: 1750, topics: "Binary Search (45), Trees (36), DFS/BFS, Graphs" },
+    hard: { solved: 18, total: 780, topics: "Dynamic Programming (20), Monotonic Stack, Union-Find" },
     recent: [
-      { title: "146. LRU Cache", diff: "Medium", runtime: "0ms • Beats 98%" },
-      { title: "295. Find Median from Data Stream", diff: "Hard", runtime: "12ms • Beats 95%" },
-      { title: "207. Course Schedule", diff: "Medium", runtime: "2ms • Beats 96%" }
+      {
+        title: "295. Find Median from Data Stream",
+        slug: "find-median-from-data-stream",
+        diff: "Hard",
+        runtime: "Hard • C++"
+      },
+      {
+        title: "355. Design Twitter",
+        slug: "design-twitter",
+        diff: "Medium",
+        runtime: "Medium • C++"
+      },
+      {
+        title: "973. K Closest Points to Origin",
+        slug: "k-closest-points-to-origin",
+        diff: "Medium",
+        runtime: "Medium • C++"
+      }
     ]
   },
   photos: [

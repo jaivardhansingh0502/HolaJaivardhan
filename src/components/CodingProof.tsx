@@ -83,7 +83,7 @@ export function CodingProof() {
 
   const topicInfo =
     leetFocus === "all"
-      ? `${leetcode.topPercent} • Graphs, DP, Trees & Tries`
+      ? leetcode.topPercent
       : `Topics: ${leetcode[leetFocus].topics}`;
   const centerVal = leetFocus === "all" ? leetcode.solvedTotal : leetcode[leetFocus].solved;
   const centerSub = leetFocus === "all" ? "Solved" : leetFocus.toUpperCase();
@@ -154,14 +154,23 @@ export function CodingProof() {
 
         <article className="pop-surface proof-card pop-in tilt-3d" style={{ transitionDelay: "120ms" }} id="lcCard" ref={lcCardRef}>
           <span className="pop-float-tag" style={{ background: "var(--amber)", color: "var(--ink)" }}>
-            🏆{" "}
-            <span id="lcBadgeText">
-              {leetcode.badge} • {leetcode.rating.toLocaleString()}
-            </span>
+            🏆 <span id="lcBadgeText">{leetcode.badge} • C++</span>
           </span>
           <div className="lc-head">
             <div>
-              <h3 style={{ fontSize: 21, marginBottom: 2 }}>LeetCode Stats</h3>
+              <h3 style={{ fontSize: 21, marginBottom: 2 }}>
+                LeetCode (
+                <a
+                  href={leetcode.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "var(--indigo)", textDecoration: "none" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  @{leetcode.username} ↗
+                </a>
+                )
+              </h3>
               <span style={{ fontSize: 12.5, color: "var(--muted)" }} id="lcTopicInfo">
                 {topicInfo}
               </span>
@@ -238,14 +247,22 @@ export function CodingProof() {
               </div>
               <div className="lc-recent" id="lcRecent">
                 {leetcode.recent.map((r) => (
-                  <div key={r.title} className="lc-row">
+                  <a
+                    key={r.title}
+                    href={`https://leetcode.com/problems/${r.slug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lc-row"
+                    style={{ textDecoration: "none", color: "inherit" }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <span>
                       <strong>{r.title}</strong>
                     </span>
                     <span style={{ color: r.diff === "Hard" ? "var(--coral)" : "var(--amber)", fontWeight: 700 }}>
-                      {r.runtime}
+                      {r.runtime} ↗
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

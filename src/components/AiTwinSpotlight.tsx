@@ -28,7 +28,7 @@ export function buildTwinReply(q: string): string {
     return `Scroll to <strong>07 / Game Break</strong> to play Cyber Stone-Paper-Scissors or try the Gambit Mate-in-1 puzzle, or launch full Gambit on GitHub Pages!`;
   }
   if (l.includes("leetcode") || l.includes("commit") || l.includes("github") || l.includes("dsa")) {
-    return `<strong>${D.leetcode.solvedTotal} LeetCode problems</strong> solved (${D.leetcode.badge} rating <strong>${D.leetcode.rating}</strong>, ${D.leetcode.topPercent}) + live GitHub profile <strong>@${D.github.username}</strong>.`;
+    return `<strong>${D.leetcode.solvedTotal} LeetCode problems</strong> solved (${D.leetcode.easy.solved} Easy / ${D.leetcode.medium.solved} Med / ${D.leetcode.hard.solved} Hard • ${D.leetcode.badge} on <strong>${D.leetcode.username}</strong>) + live GitHub profile <strong>@${D.github.username}</strong>.`;
   }
   if (l.includes("hire") || l.includes("avail") || l.includes("intern")) {
     return `Yes! <strong>${D.status}</strong> — 4th Sem B.Tech CSE at BIT Mesra. Reach out at <strong>${D.email}</strong>.`;
