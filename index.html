@@ -35,7 +35,7 @@
 
     <div class="hero-content">
       <div class="eyebrow">🎓 4th Sem B.Tech CSE • BIT Mesra • Open to Internships</div>
-      <h1>Hi, I'm <span class="serif">Jaivardhan</span> Singh.</h1>
+      <h1>Hola, I'm <span class="serif">Jaivardhan</span> Singh.</h1>
       <p>4th semester Computer Science &amp; Engineering student at BIT Mesra—building tactile web interfaces, core algorithms, and AI-powered tools. Currently open to Software Engineering internships.</p>
       <div class="hero-ctas">
         <button class="btn-primary" onclick="openSpotlight()"><span>✦ Ask My AI Twin</span><span class="kbd">⌘K</span></button>
@@ -50,49 +50,67 @@
     </div>
   </section>
 
-  <!-- INTRO CARDS BAND RIGHT BELOW COLLEGE HERO -->
+  <!-- STACKED INTERACTIVE INTRO DECK RIGHT BELOW COLLEGE HERO -->
   <section class="intro-cards-band" id="intro-cards">
-    <div class="intro-cards-grid">
-      <article class="pop-surface intro-card pop-in tilt-3d" onclick="scrollToId('apps'); selectApp(0)">
+    <div style="text-align:center;margin-bottom:14px;">
+      <span class="sec-tag" style="margin-bottom:6px;">Quick Highlights • Click any card behind to bring it forward</span>
+    </div>
+
+    <div class="intro-stack-stage" id="introStackStage">
+      <article class="pop-surface stack-intro-card" data-slot="0" data-idx="0">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:11px;font-weight:800;color:var(--indigo);">01 / FEATURED BUILD</span>
           <span style="font-size:11px;font-weight:700;color:var(--mint);">● 38ms p95</span>
         </div>
-        <h3 style="font-size:20px;">Real-Time Telemetry</h3>
-        <div style="display:flex;align-items:flex-end;gap:5px;height:52px;padding:8px;border-radius:12px;background:#f4f4f8;">
+        <h3 style="font-size:22px;">Real-Time Telemetry</h3>
+        <div style="display:flex;align-items:flex-end;gap:5px;height:54px;padding:8px;border-radius:12px;background:#f4f4f8;">
           <div style="flex:1;height:45%;background:var(--indigo);border-radius:4px;"></div>
           <div style="flex:1;height:82%;background:var(--indigo);border-radius:4px;"></div>
           <div style="flex:1;height:60%;background:var(--coral);border-radius:4px;"></div>
           <div style="flex:1;height:95%;background:var(--indigo);border-radius:4px;"></div>
           <div style="flex:1;height:72%;background:var(--mint);border-radius:4px;"></div>
         </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">PulseBoard live sandbox</span>
+          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); scrollToId('apps'); selectApp(0);">Launch →</button>
+        </div>
       </article>
 
-      <article class="pop-surface intro-card pop-in tilt-3d" style="transition-delay:80ms;" onclick="askSpotlight('Is he open to internships?')">
+      <article class="pop-surface stack-intro-card" data-slot="1" data-idx="1">
         <span style="font-size:11px;font-weight:800;color:var(--coral);">02 / STATUS</span>
         <div>
-          <h3 style="font-size:20px;margin-bottom:4px;">Open to Internships</h3>
-          <p style="font-size:13px;color:var(--muted);">SDE • Full-Stack • AI Systems • B.Tech CSE 4th Sem</p>
+          <h3 style="font-size:22px;margin-bottom:6px;">Open to Internships</h3>
+          <p style="font-size:13.5px;color:var(--muted);">SDE • Full-Stack • AI Systems • 4th Sem B.Tech CSE at BIT Mesra</p>
         </div>
-        <span class="pop-stat" style="width:fit-content;margin:0;">Available 2026</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pop-stat" style="margin:0;">Available 2026</span>
+          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); askSpotlight('Is he open to internships?');">Ask Twin →</button>
+        </div>
       </article>
 
-      <article class="pop-surface intro-card pop-in tilt-3d" style="transition-delay:160ms;" onclick="openSpotlight()">
+      <article class="pop-surface stack-intro-card" data-slot="2" data-idx="2">
         <span style="font-size:11px;font-weight:800;color:var(--mint);">✦ AI TWIN ONLINE</span>
         <div>
-          <h3 style="font-size:20px;margin-bottom:4px;">Ask Anything Instantly</h3>
-          <p style="font-size:13px;color:var(--muted);">Trained on BIT Mesra bio, projects &amp; GitHub commits</p>
+          <h3 style="font-size:22px;margin-bottom:6px;">Ask Anything Instantly</h3>
+          <p style="font-size:13.5px;color:var(--muted);">Trained on BIT Mesra journey, projects &amp; live GitHub stats</p>
         </div>
-        <span class="pop-stat" style="width:fit-content;margin:0;">Press ⌘K</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pop-stat" style="margin:0;">Press ⌘K</span>
+          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); openSpotlight();">Open ⌘K →</button>
+        </div>
       </article>
 
-      <article class="pop-surface intro-card pop-in tilt-3d" style="transition-delay:240ms;" onclick="scrollToId('photos')">
+      <article class="pop-surface stack-intro-card" data-slot="3" data-idx="3">
         <img src="assets/photo-desk.jpg" alt="Off-the-clock photography preview" />
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:14px;">📸 Off the clock</strong>
-          <span style="font-size:11px;color:var(--indigo);font-weight:700;">View Gallery ↗</span>
+          <strong style="font-size:15px;">📸 Off the clock</strong>
+          <button type="button" class="pb-btn active" onclick="event.stopPropagation(); scrollToId('photos');">View Gallery ↗</button>
         </div>
       </article>
+    </div>
+
+    <div style="text-align:center;margin-top:8px;">
+      <button type="button" class="pb-btn" onclick="cycleIntroDeck()">↻ Cycle Cards (1/4)</button>
     </div>
   </section>
 

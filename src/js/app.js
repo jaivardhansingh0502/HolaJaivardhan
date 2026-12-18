@@ -738,3 +738,36 @@ const D = window.PORTFOLIO_DATA;
     });
     window.scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     window.copyEmail = () => { navigator.clipboard?.writeText(D.email); playPop(760); addSpot("bot", `Copied <strong>${D.email}</strong> to clipboard!`); openSpotlight(); };
+
+    // Stacked Intro Deck: click any card underneath to bring it straight to front
+    const stackCards = [...document.querySelectorAll(".stack-intro-card")];
+    let stackFront = 0;
+    function layoutIntroStack() {
+      const n = stackCards.length;
+      if (!n) return;
+      stackCards.forEach((c, idx) => {
+        const slot = (idx - stackFront + n) % n;
+        c.dataset.slot = String(slot);
+      });
+      const cycleBtn = document.querySelector("#intro-cards button[onclick='cycleIntroDeck()']");
+      if (cycleBtn) cycleBtn.textContent = `↻ Cycle Cards (${stackFront + 1}/${n})`;
+    }
+    stackCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = Number(card.dataset.idx);
+        if (idx !== stackFront) {
+          stackFront = idx;
+          playPop(640);
+          layoutIntroStack();
+        } else {
+          cycleIntroDeck();
+        }
+      });
+    });
+    window.cycleIntroDeck = () => {
+      if (!stackCards.length) return;
+      stackFront = (stackFront + 1) % stackCards.length;
+      playPop(620);
+      layoutIntroStack();
+    };
+    layoutIntroStack();
