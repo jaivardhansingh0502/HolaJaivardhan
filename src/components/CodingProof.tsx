@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
 
@@ -7,7 +7,9 @@ const GH_PROJECTS = ["Gambit Engine", "MathBridge AI", "J.A.R.V.I.S.", "CodeBIT"
 const CIRC = 339.3;
 
 export function CodingProof() {
-  const { github, leetcode } = PORTFOLIO_DATA;
+  const { github } = PORTFOLIO_DATA;
+  const [leetcode, setLeetcode] = useState(PORTFOLIO_DATA.leetcode);
+  const [lcSyncStatus, setLcSyncStatus] = useState<"baseline" | "syncing" | "live">("baseline");
   const [hoverInfo, setHoverInfo] = useState("Hover any square to inspect commits");
   const [waveTick, setWaveTick] = useState<number>(-1);
   const [repoCount, setRepoCount] = useState<number>(github.mergedPRs);
@@ -17,6 +19,55 @@ export function CodingProof() {
   const [leetFocus, setLeetFocus] = useState<"all" | "easy" | "medium" | "hard">("all");
   const [ringVisible, setRingVisible] = useState(false);
   const lcCardRef = useRef<HTMLElement | null>(null);
+
+  const syncLeetCode = useCallback(async (withPop = false) => {
+    const u = PORTFOLIO_DATA.leetcode.username;
+    if (!u) return;
+    if (withPop) playPop(680);
+    setLcSyncStatus("syncing");
+    try {
+      const base = `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(u)}`;
+      const [profRes, calRes, subRes] = await Promise.allSettled([
+        fetch(`${base}/profile`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/calendar`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/acSubmission?limit=3`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null))
+      ]);
+      const prof = profRes.status === "fulfilled" ? profRes.value : null;
+      const cal = calRes.status === "fulfilled" ? calRes.value : null;
+      const sub = subRes.status === "fulfilled" ? subRes.value : null;
+
+      if (prof || cal || (sub && Array.isArray(sub.submission))) {
+        setLeetcode((prev) => ({
+          ...prev,
+          solvedTotal: typeof prof?.totalSolved === "number" ? prof.totalSolved : prev.solvedTotal,
+          ranking: typeof prof?.ranking === "number" ? prof.ranking : prev.ranking,
+          easy: { ...prev.easy, solved: typeof prof?.easySolved === "number" ? prof.easySolved : prev.easy.solved },
+          medium: { ...prev.medium, solved: typeof prof?.mediumSolved === "number" ? prof.mediumSolved : prev.medium.solved },
+          hard: { ...prev.hard, solved: typeof prof?.hardSolved === "number" ? prof.hardSolved : prev.hard.solved },
+          currentStreak: typeof cal?.streak === "number" ? cal.streak : prev.currentStreak,
+          totalActiveDays: typeof cal?.totalActiveDays === "number" ? cal.totalActiveDays : prev.totalActiveDays,
+          recent:
+            Array.isArray(sub?.submission) && sub.submission.length
+              ? sub.submission.slice(0, 3).map((item: { title: string; titleSlug: string; lang?: string }) => ({
+                  title: item.title,
+                  slug: item.titleSlug,
+                  diff: "Medium" as const,
+                  runtime: `AC • ${(item.lang || "cpp").toUpperCase()}`
+                }))
+              : prev.recent
+        }));
+        setLcSyncStatus("live");
+      } else {
+        setLcSyncStatus("baseline");
+      }
+    } catch {
+      setLcSyncStatus("baseline");
+    }
+  }, []);
+
+  useEffect(() => {
+    syncLeetCode(false);
+  }, [syncLeetCode]);
 
   const cells = useMemo(() => {
     return Array.from({ length: 112 }, (_, i) => {
@@ -175,6 +226,17 @@ export function CodingProof() {
                 {topicInfo}
               </span>
             </div>
+            <button
+              type="button"
+              id="lcSyncBtn"
+              className={`pb-btn ${lcSyncStatus === "live" ? "mint" : ""}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                syncLeetCode(true);
+              }}
+            >
+              {lcSyncStatus === "live" ? "● Live Synced" : lcSyncStatus === "syncing" ? "↻ Syncing..." : "↻ Live Sync"}
+            </button>
           </div>
 
           <div className="lc-body">
@@ -259,7 +321,16 @@ export function CodingProof() {
                     <span>
                       <strong>{r.title}</strong>
                     </span>
-                    <span style={{ color: r.diff === "Hard" ? "var(--coral)" : "var(--amber)", fontWeight: 700 }}>
+                    <span
+                      style={{
+                        color: r.runtime.startsWith("AC")
+                          ? "var(--mint)"
+                          : r.diff === "Hard"
+                            ? "var(--coral)"
+                            : "var(--amber)",
+                        fontWeight: 700
+                      }}
+                    >
                       {r.runtime} ↗
                     </span>
                   </a>
