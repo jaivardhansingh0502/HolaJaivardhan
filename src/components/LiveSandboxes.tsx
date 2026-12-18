@@ -163,16 +163,51 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
     appendJLog("cmd", `$ jarvis ${cmd}`);
     setJState("PROCESSING");
 
-    if (lc === "help") {
+    const navExt = navigator as Navigator & {
+      deviceMemory?: number;
+      getBattery?: () => Promise<{ level: number; charging: boolean; chargingTime?: number; dischargingTime?: number }>;
+      connection?: { effectiveType?: string; downlink?: number };
+    };
+
+    const getBatteryText = async () => {
+      try {
+        if (navExt.getBattery) {
+          const bat = await navExt.getBattery();
+          return `${Math.round(bat.level * 100)}% (${bat.charging ? "Charging" : "On Battery"})`;
+        }
+      } catch {
+        // ignore browser denial
+      }
+      return "AC / Browser-Protected";
+    };
+
+    const lookupWiki = async (topic: string) => {
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+        const data = await res.json();
+        setJState("INTEL READY");
+        appendJLog(
+          "ok",
+          data?.extract
+            ? `🌐 Wikipedia (${data.title}): ${String(data.extract).slice(0, 220)}...`
+            : `No Wikipedia summary found for "${topic}". Try telemetry, battery percentage, play sunsetz, or calc 42 * 19.`
+        );
+      } catch {
+        setJState("OFFLINE FALLBACK");
+        appendJLog("ok", `🌐 Wikipedia API unreachable right now for "${topic}".`);
+      }
+    };
+
+    if (lc === "help" || lc === "commands" || lc === "?") {
       setJState("READY");
       appendJLog(
         "ok",
-        "Live commands: telemetry | play sunsetz | stop | wiki <topic> | speak <text> | calc <math> | scroll <section> | open <github|gambit|mathbridge>"
+        "Try natural commands too! telemetry | battery percentage | cpu | ram | time | play sunsetz | stop | wiki <topic> | speak <text> | calc <math> | scroll <section> | open <site>"
       );
       return;
     }
 
-    if (lc === "stop") {
+    if (lc === "stop" || lc === "pause" || lc === "mute" || lc === "silence" || lc === "quiet") {
       stopJarvisMedia();
       setJPlaying(false);
       setJState("READY");
@@ -180,8 +215,8 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       return;
     }
 
-    if (lc.startsWith("play")) {
-      const track = cmd.slice(4).trim() || "Sunsetz (Synthwave)";
+    if (lc.startsWith("play") || lc === "music" || lc === "song") {
+      const track = lc.startsWith("play") ? cmd.slice(4).trim() || "Sunsetz (Synthwave)" : "Sunsetz (Synthwave)";
       stopJarvisMedia();
       setJPlaying(true);
       setJState("PLAYING AUDIO");
@@ -211,21 +246,57 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       return;
     }
 
-    if (lc === "telemetry") {
+    if (lc.includes("battery") || lc.includes("charge") || lc === "power") {
+      const battText = await getBatteryText();
+      setJState("BATTERY LIVE");
+      appendJLog("ok", `🔋 Host Battery: ${battText}`);
+      return;
+    }
+
+    if (lc === "cpu" || lc.includes("processor") || lc.includes("threads") || lc.includes("cores")) {
+      setJState("CPU LIVE");
+      appendJLog("ok", `🧠 Logical CPU Cores: ${navigator.hardwareConcurrency || "N/A"} threads`);
+      return;
+    }
+
+    if (lc === "ram" || lc.includes("memory")) {
+      const mem = navExt.deviceMemory ? `${navExt.deviceMemory} GB` : "Browser-Protected";
+      setJState("MEMORY LIVE");
+      appendJLog("ok", `💾 Device Memory: ~${mem}`);
+      return;
+    }
+
+    if (lc.includes("screen") || lc.includes("resolution") || lc.includes("viewport")) {
+      setJState("DISPLAY LIVE");
+      appendJLog(
+        "ok",
+        `🖥️ Screen: ${window.screen.width}×${window.screen.height} • Viewport: ${window.innerWidth}×${window.innerHeight}`
+      );
+      return;
+    }
+
+    if (lc.includes("network") || lc.includes("wifi") || lc === "online" || lc.includes("internet")) {
+      const conn = navExt.connection;
+      const speed = conn?.effectiveType ? `${conn.effectiveType.toUpperCase()} (${conn.downlink ?? "?"} Mbps)` : "Active";
+      setJState("NETWORK LIVE");
+      appendJLog("ok", `📡 Status: ${navigator.onLine ? "Online" : "Offline"} • Link: ${speed}`);
+      return;
+    }
+
+    if (lc.includes("time") || lc.includes("date") || lc === "today") {
+      const now = new Date();
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      setJState("CLOCK LIVE");
+      appendJLog("ok", `🕒 ${now.toLocaleString()} (${tz})`);
+      return;
+    }
+
+    if (lc === "telemetry" || lc.includes("system") || lc.includes("specs") || lc.includes("hardware")) {
       const cores = navigator.hardwareConcurrency || "N/A";
-      const navWithMem = navigator as Navigator & { deviceMemory?: number; getBattery?: () => Promise<{ level: number; charging: boolean }> };
-      const mem = navWithMem.deviceMemory ? `${navWithMem.deviceMemory} GB` : "Protected";
+      const mem = navExt.deviceMemory ? `${navExt.deviceMemory} GB` : "Protected";
       const res = `${window.screen.width}×${window.screen.height}`;
       const upSec = Math.floor(performance.now() / 1000);
-      let battText = "AC / Browser";
-      try {
-        if (navWithMem.getBattery) {
-          const bat = await navWithMem.getBattery();
-          battText = `${Math.round(bat.level * 100)}% (${bat.charging ? "Charging" : "Battery"})`;
-        }
-      } catch {
-        // ignore battery access denial
-      }
+      const battText = await getBatteryText();
       setJState("TELEMETRY LIVE");
       appendJLog(
         "ok",
@@ -234,27 +305,8 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       return;
     }
 
-    if (lc.startsWith("wiki ")) {
-      const topic = cmd.slice(5).trim();
-      try {
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
-        const data = await res.json();
-        setJState("INTEL READY");
-        appendJLog(
-          "ok",
-          data?.extract
-            ? `🌐 Wikipedia (${data.title}): ${String(data.extract).slice(0, 210)}...`
-            : `No Wikipedia summary found for "${topic}".`
-        );
-      } catch {
-        setJState("OFFLINE FALLBACK");
-        appendJLog("ok", `🌐 Wikipedia API unreachable right now for "${topic}".`);
-      }
-      return;
-    }
-
-    if (lc.startsWith("speak ")) {
-      const phrase = cmd.slice(6).trim();
+    if (lc.startsWith("speak ") || lc.startsWith("say ")) {
+      const phrase = cmd.replace(/^(speak|say)\s+/i, "").trim();
       setJState("SPEAKING");
       try {
         if (window.speechSynthesis) {
@@ -273,27 +325,29 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       return;
     }
 
-    if (lc.startsWith("calc ")) {
-      const expr = cmd.slice(5).trim();
-      if (/^[0-9+\-*/().\s]+$/.test(expr)) {
-        try {
-          const ans = Function(`"use strict"; return (${expr})`)();
-          setJState("COMPUTED");
-          appendJLog("ok", `🧮 ${expr} = ${ans}`);
-          return;
-        } catch {
-          // fall through
-        }
+    const mathCandidate = lc.startsWith("calc ")
+      ? cmd.slice(5).trim()
+      : lc.replace(/^(what is|calculate|solve)\s+/i, "").replace(/\?$/, "").trim();
+    if (/^[0-9+\-*/().\s]+$/.test(mathCandidate) && /[0-9]/.test(mathCandidate) && /[+\-*/]/.test(mathCandidate)) {
+      try {
+        const ans = Function(`"use strict"; return (${mathCandidate})`)();
+        setJState("COMPUTED");
+        appendJLog("ok", `🧮 ${mathCandidate} = ${ans}`);
+        return;
+      } catch {
+        // fall through
       }
+    } else if (lc.startsWith("calc ")) {
       setJState("READY");
       appendJLog("ok", `Invalid math expression. Try "calc 42 * 19".`);
       return;
     }
 
-    if (lc.startsWith("scroll ")) {
-      const target = lc.slice(7).trim();
+    if (lc.startsWith("scroll ") || lc.startsWith("go to ")) {
+      const target = lc.replace(/^(scroll|go to)\s+/i, "").trim();
       const map: Record<string, string> = {
         hero: "hero",
+        current: "current",
         projects: "apps",
         apps: "apps",
         proof: "proof",
@@ -308,7 +362,7 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
         appendJLog("ok", `🧭 Scrolled smoothly to #${id}.`);
       } else {
         setJState("READY");
-        appendJLog("ok", `Unknown section "${target}". Try: hero, apps, proof, photos, games, contact.`);
+        appendJLog("ok", `Unknown section "${target}". Try: hero, current, apps, proof, photos, games, contact.`);
       }
       return;
     }
@@ -317,6 +371,7 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       const site = lc.slice(5).trim();
       const urls: Record<string, string> = {
         github: "https://github.com/jaivardhansingh0502",
+        leetcode: "https://leetcode.com/u/Jaivardhan_Singh08/",
         gambit: "https://jaivardhansingh0502.github.io/gambit-engine/",
         mathbridge: "https://github.com/jaivardhansingh0502/MathBridge",
         jarvis: "https://github.com/jaivardhansingh0502/jarvis-virtual-assistant"
@@ -328,8 +383,34 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       return;
     }
 
-    setJState("READY");
-    appendJLog("ok", `Unknown command "${cmd}". Type "help" or try: telemetry, play sunsetz, wiki BIT Mesra, speak hello`);
+    if (lc.startsWith("wiki ") || lc.startsWith("search ")) {
+      const topic = cmd.replace(/^(wiki|search)\s+/i, "").trim();
+      await lookupWiki(topic);
+      return;
+    }
+
+    if (lc.includes("mathbridge") || lc.includes("priyansh")) {
+      setJState("INTEL READY");
+      appendJLog("ok", "🧮 MathBridge AI is built with Python + SymPy alongside Priyansh Tiwari (2,812 passing tests).");
+      return;
+    }
+    if (lc.includes("gambit") || lc.includes("chess")) {
+      setJState("INTEL READY");
+      appendJLog("ok", "♟️ Gambit Engine is Jaivardhan's C++ chess engine live at jaivardhansingh0502.github.io/gambit-engine/.");
+      return;
+    }
+    if (lc.includes("jaivardhan") || lc.includes("intern") || lc.includes("codebit")) {
+      setJState("INTEL READY");
+      appendJLog(
+        "ok",
+        `🎓 ${PORTFOLIO_DATA.name} (${PORTFOLIO_DATA.role}) • ${PORTFOLIO_DATA.status}. Upcoming build: CodeBIT.`
+      );
+      return;
+    }
+
+    // Fallback: strip conversational prefixes and query live Wikipedia
+    const cleanTopic = cmd.replace(/^(who is|what is|tell me about|define)\s+/i, "").replace(/\?+$/, "").trim();
+    await lookupWiki(cleanTopic || cmd);
   };
 
   const activeProject = PORTFOLIO_DATA.projects[activeIdx];
