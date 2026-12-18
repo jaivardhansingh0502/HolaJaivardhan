@@ -726,6 +726,28 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
           </div>
         </div>
       </div>
+
+      <div className="pop-surface minor-projects-bar pop-in" id="minorProjects">
+        <div>
+          <span style={{ fontSize: 11, fontWeight: 800, color: "var(--indigo)", letterSpacing: "0.06em" }}>
+            MORE REPOSITORIES • GITHUB
+          </span>
+          <h3 style={{ fontSize: 20, margin: "4px 0" }}>Check out minor projects on GitHub.</h3>
+          <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
+            Browse smaller experiments, utilities, and builds across my GitHub repositories.
+          </p>
+        </div>
+        <a
+          id="minorProjectsLink"
+          href={`https://github.com/${PORTFOLIO_DATA.github.username}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary"
+          style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+        >
+          View All Repositories ↗
+        </a>
+      </div>
     </section>
   );
 }

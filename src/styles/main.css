@@ -506,6 +506,11 @@
       border-color: rgba(79, 70, 229, 0.35);
     }
     .story-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .minor-projects-bar {
+      margin-top: 26px; padding: 20px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(238,242,255,0.68));
+    }
     .tag {
       font-family: var(--font-ui); font-size: 11px; font-weight: 700;
       padding: 4px 10px; border-radius: 999px;
