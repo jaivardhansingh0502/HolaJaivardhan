@@ -68,17 +68,24 @@
         }
 
         const idx = (sy * w + sx) * 4;
-        const r = data[idx];
-        const g = data[idx + 1];
-        const b = data[idx + 2];
+        let r = data[idx];
+        let g = data[idx + 1];
+        let b = data[idx + 2];
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-        // Subtle airy dots in bright sky, fuller vivid dots on BIT Mesra architecture & grounds
-        const radius = lum > 0.85
-          ? gap * 0.24
-          : gap * (0.45 - lum * 0.14);
+        // Deepen contrast & richness on building/foliage so the campus stands out boldly
+        if (lum <= 0.85) {
+          r = Math.max(0, Math.round((r - 128) * 1.18 + 110));
+          g = Math.max(0, Math.round((g - 128) * 1.18 + 110));
+          b = Math.max(0, Math.round((b - 128) * 1.18 + 110));
+        }
 
-        const alpha = lum > 0.88 ? 0.52 : 0.94;
+        // Airy dots in bright sky, bold vivid dots across BIT Mesra building & lawn
+        const radius = lum > 0.85
+          ? gap * 0.25
+          : gap * (0.49 - lum * 0.14);
+
+        const alpha = lum > 0.88 ? 0.55 : 0.98;
         const startX = scatter ? x + (Math.random() - 0.5) * 90 : x;
         const startY = scatter ? y + (Math.random() - 0.5) * 90 : y;
 

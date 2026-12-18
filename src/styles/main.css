@@ -151,8 +151,8 @@
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(248,247,243,0.92) 0%, rgba(248,247,243,0.72) 38%, rgba(248,247,243,0.08) 72%, rgba(248,247,243,0.02) 100%),
-        linear-gradient(180deg, rgba(248,247,243,0.45) 0%, rgba(248,247,243,0.0) 26%, rgba(248,247,243,0.72) 100%);
+        radial-gradient(ellipse 58% 62% at 22% 72%, rgba(248,247,243,0.74) 0%, rgba(248,247,243,0.28) 58%, rgba(248,247,243,0.0) 100%),
+        linear-gradient(180deg, rgba(248,247,243,0.22) 0%, rgba(248,247,243,0.0) 35%, rgba(248,247,243,0.38) 100%);
     }
     .hero-content {
       position: relative; z-index: 2;
@@ -170,7 +170,7 @@
     @media (max-width: 860px) {
       .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 22px; padding: 96px 20px 108px; }
       .hero-scrim {
-        background: linear-gradient(180deg, rgba(248,247,243,0.15) 0%, rgba(248,247,243,0.55) 45%, rgba(248,247,243,0.94) 85%);
+        background: radial-gradient(ellipse 95% 65% at 40% 72%, rgba(248,247,243,0.78) 0%, rgba(248,247,243,0.34) 55%, rgba(248,247,243,0.04) 100%);
       }
     }
 
@@ -205,8 +205,9 @@
       padding-right: 6px;
     }
     .hero p {
-      font-size: 17px; color: var(--muted); line-height: 1.65; max-width: 520px;
+      font-size: 17.5px; color: #141418; font-weight: 500; line-height: 1.65; max-width: 520px;
       font-style: italic;
+      text-shadow: 0 1px 14px rgba(248, 247, 243, 0.92);
       margin-bottom: 28px;
       animation: heroPop 0.9s 0.16s var(--spring) both;
     }
@@ -238,55 +239,22 @@
     .btn-glass:hover { transform: translateY(-4px) scale(1.05); background: #fff; }
     .kbd { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.18); }
 
-    /* HERO 3D EXPLODING POP-OUT DECK */
-    .hero-deck-stage {
-      position: relative; height: 430px; perspective: 1200px;
-      display: flex; align-items: center; justify-content: center;
-      animation: heroPop 1s 0.22s var(--spring) both;
+    /* INTRO CARDS BAND RIGHT BELOW HERO */
+    .intro-cards-band {
+      max-width: 1180px; margin: 0 auto; padding: 54px 24px 12px;
     }
-    .float-card {
-      position: absolute; width: min(330px, 86vw);
-      padding: 20px; border-radius: 26px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      border: 1px solid #fff;
-      box-shadow: 0 26px 60px -18px rgba(18, 18, 23, 0.18), inset 0 0 0 1px var(--border);
-      cursor: pointer;
-      transition: transform 0.55s var(--spring), box-shadow 0.35s, z-index 0s;
+    .intro-cards-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+      perspective: 1200px;
     }
-    .fc-1 { transform: translate(-42px, -46px) rotate(-6deg); z-index: 2; }
-    .fc-2 { transform: translate(38px, 44px) rotate(5deg); z-index: 1; }
-    .fc-photo { transform: translate(62px, -64px) rotate(8deg); z-index: 2; width: min(210px, 60vw); padding: 10px 10px 14px; border-radius: 18px; }
-    .fc-photo img { width: 100%; height: 132px; object-fit: cover; border-radius: 12px; display: block; }
-    .fc-main { transform: translate(0, 0) rotate(0deg); z-index: 3; width: min(350px, 88vw); }
-    .bit-pixel-wrap {
-      position: relative; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border); background: #bae6fd;
+    @media (max-width: 1020px) { .intro-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .intro-cards-grid { grid-template-columns: 1fr; } }
+    .intro-card {
+      padding: 20px; border-radius: 24px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    #bitCanvas {
-      width: 100%; height: 174px; display: block;
-      image-rendering: pixelated; image-rendering: crisp-edges;
-    }
-    .bit-sky-btn {
-      position: absolute; top: 8px; right: 8px; z-index: 2;
-      cursor: pointer; border: 1px solid rgba(255,255,255,0.65);
-      background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink);
-      transition: transform 0.2s var(--spring);
-    }
-    .bit-sky-btn:hover { transform: scale(1.08); }
-
-    .hero-deck-stage:hover .fc-1 { transform: translate(-106px, -78px) rotate(-10deg) scale(1.03); }
-    .hero-deck-stage:hover .fc-2 { transform: translate(92px, 84px) rotate(9deg) scale(1.03); }
-    .hero-deck-stage:hover .fc-photo { transform: translate(128px, -96px) rotate(11deg) scale(1.04); }
-    .hero-deck-stage:hover .fc-main { transform: translateY(-10px) scale(1.05); box-shadow: var(--shadow-pop); }
-    .float-card:hover { z-index: 10 !important; transform: translateY(-18px) scale(1.08) rotate(0deg) !important; box-shadow: var(--shadow-pop) !important; }
-
-    @media (max-width: 620px) {
-      .hero-deck-stage { height: 370px; }
-      .hero-deck-stage:hover .fc-1 { transform: translate(-24px, -68px) rotate(-6deg); }
-      .hero-deck-stage:hover .fc-2 { transform: translate(24px, 68px) rotate(6deg); }
-      .fc-photo { display: none; }
+    .intro-card img {
+      width: 100%; height: 104px; object-fit: cover; border-radius: 14px; display: block;
     }
 
     /* SHARED SECTION STYLING */
