@@ -111,7 +111,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
   github: {
     username: "jaivardhansingh0502",
     profileUrl: "https://github.com/jaivardhansingh0502",
-    commits2026: 246,
+    commits2026: 255,
     streakDays: 2,
     activeDaysYear: 71,
     mergedPRs: 6,

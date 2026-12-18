@@ -4,6 +4,7 @@ import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
 
 const LC_CACHE_KEY = "jv_lc_cache_v1";
+const GH_CACHE_KEY = "jv_gh_cache_v1";
 const CACHE_TTL_MS = 20 * 60 * 1000;
 
 function recordToMap(rec: Record<string, number>): Map<string, number> {
@@ -98,20 +99,61 @@ export function CodingProof() {
   const ghHeatmap = useMemo(() => buildHeatmapDays(ghCountMap, ghLevelMap), [ghCountMap, ghLevelMap]);
   const lcHeatmap = useMemo(() => buildHeatmapDays(lcCountMap), [lcCountMap]);
 
-  const syncGitHub = useCallback(async (withPop = false) => {
+  const syncGitHub = useCallback(async (force = false) => {
     const u = PORTFOLIO_DATA.github.username;
     if (!u) return;
-    if (withPop) playPop(680);
+    if (force) playPop(680);
+
+    // Load cached live snapshot first if recent and not a forced refresh
+    if (!force) {
+      try {
+        const raw = localStorage.getItem(GH_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw) as {
+            ts: number;
+            total1Y?: number;
+            activeDays?: number;
+            streak?: number;
+            repoCount?: number;
+            starsCount?: number;
+            repos?: LiveRepoItem[];
+            counts?: Record<string, number>;
+            levels?: Record<string, number>;
+          };
+          if (cached.ts && Date.now() - cached.ts < 3 * 60 * 1000 && cached.counts) {
+            if (typeof cached.total1Y === "number") setGhTotal1Y(cached.total1Y);
+            if (typeof cached.activeDays === "number") setGhActiveDays(cached.activeDays);
+            if (typeof cached.streak === "number") setGhStreak(cached.streak);
+            if (typeof cached.repoCount === "number") setRepoCount(cached.repoCount);
+            if (typeof cached.starsCount === "number") setStarsCount(cached.starsCount);
+            if (Array.isArray(cached.repos)) setGhRepos(cached.repos);
+            setGhCountMap(recordToMap(cached.counts));
+            if (cached.levels) setGhLevelMap(recordToMap(cached.levels));
+            setGhSyncStatus("live");
+            return;
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+
     setGhSyncStatus("syncing");
     try {
+      const bust = Date.now();
       const [userRes, reposRes, contribRes] = await Promise.allSettled([
-        fetch(`https://api.github.com/users/${u}`, { signal: AbortSignal.timeout(9000) }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`https://api.github.com/users/${u}/repos?sort=updated&per_page=12`, { signal: AbortSignal.timeout(9000) }).then((r) =>
-          r.ok ? r.json() : null
-        ),
-        fetch(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`, { signal: AbortSignal.timeout(9000) }).then((r) =>
-          r.ok ? r.json() : null
-        )
+        fetch(`https://api.github.com/users/${u}`, {
+          cache: force ? "no-store" : "default",
+          signal: AbortSignal.timeout(9000)
+        }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`https://api.github.com/users/${u}/repos?sort=updated&per_page=12`, {
+          cache: force ? "no-store" : "default",
+          signal: AbortSignal.timeout(9000)
+        }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`https://github-contributions-api.jogruber.de/v4/${u}?y=last&_=${bust}`, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(9000)
+        }).then((r) => (r.ok ? r.json() : null))
       ]);
 
       const user = userRes.status === "fulfilled" ? userRes.value : null;
@@ -119,20 +161,30 @@ export function CodingProof() {
       const contrib = contribRes.status === "fulfilled" ? contribRes.value : null;
 
       let updated = false;
+      let nextRepoCount = PORTFOLIO_DATA.github.mergedPRs;
+      let nextStars = Number(PORTFOLIO_DATA.github.stars) || 6;
+      let nextRepos = DEFAULT_REPOS;
+      let nextTotal1Y = PORTFOLIO_DATA.github.commits2026;
+      let nextActive = PORTFOLIO_DATA.github.activeDaysYear;
+      let nextStreak = PORTFOLIO_DATA.github.streakDays;
+      const nextCountsObj: Record<string, number> = { ...GH_BASELINE_COUNTS };
+      const nextLevelsObj: Record<string, number> = {};
+
       if (user && typeof user.public_repos === "number") {
-        setRepoCount(user.public_repos);
+        nextRepoCount = user.public_repos;
+        setRepoCount(nextRepoCount);
         updated = true;
       }
       if (Array.isArray(repos) && repos.length) {
-        setStarsCount(repos.reduce((s: number, r: { stargazers_count?: number }) => s + (r.stargazers_count || 0), 0));
-        setGhRepos(
-          repos.slice(0, 3).map((r: { name: string; html_url: string; language?: string; stargazers_count?: number }) => ({
-            name: r.name,
-            url: r.html_url,
-            lang: r.language || "Code",
-            stars: r.stargazers_count || 0
-          }))
-        );
+        nextStars = repos.reduce((s: number, r: { stargazers_count?: number }) => s + (r.stargazers_count || 0), 0);
+        nextRepos = repos.slice(0, 3).map((r: { name: string; html_url: string; language?: string; stargazers_count?: number }) => ({
+          name: r.name,
+          url: r.html_url,
+          lang: r.language || "Code",
+          stars: r.stargazers_count || 0
+        }));
+        setStarsCount(nextStars);
+        setGhRepos(nextRepos);
         updated = true;
       }
       if (contrib && Array.isArray(contrib.contributions)) {
@@ -143,16 +195,41 @@ export function CodingProof() {
         for (const item of list) {
           cMap.set(item.date, item.count || 0);
           lMap.set(item.date, item.level || 0);
+          nextCountsObj[item.date] = item.count || 0;
+          nextLevelsObj[item.date] = item.level || 0;
           if ((item.count || 0) > 0) active++;
         }
+        nextActive = active;
+        nextStreak = calcStreakFromSortedDays(list);
         setGhCountMap(cMap);
         setGhLevelMap(lMap);
-        setGhActiveDays(active);
-        setGhStreak(calcStreakFromSortedDays(list));
+        setGhActiveDays(nextActive);
+        setGhStreak(nextStreak);
         if (typeof contrib.total?.lastYear === "number") {
-          setGhTotal1Y(contrib.total.lastYear);
+          nextTotal1Y = contrib.total.lastYear;
+          setGhTotal1Y(nextTotal1Y);
         }
         updated = true;
+      }
+      if (updated) {
+        try {
+          localStorage.setItem(
+            GH_CACHE_KEY,
+            JSON.stringify({
+              ts: Date.now(),
+              total1Y: nextTotal1Y,
+              activeDays: nextActive,
+              streak: nextStreak,
+              repoCount: nextRepoCount,
+              starsCount: nextStars,
+              repos: nextRepos,
+              counts: nextCountsObj,
+              levels: nextLevelsObj
+            })
+          );
+        } catch {
+          // ignore storage quota errors
+        }
       }
       setGhSyncStatus(updated ? "live" : "baseline");
     } catch {
