@@ -55,7 +55,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
         </div>
 
         <div className="resume-page" id="printableResume">
-          <header className="resume-header">
+          <div className="resume-header">
             <div>
               <h2>{name}</h2>
               <p>
@@ -75,7 +75,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </a>
               </span>
             </div>
-          </header>
+          </div>
 
           <section className="resume-sec">
             <h3>Education</h3>
