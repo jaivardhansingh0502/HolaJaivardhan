@@ -6,7 +6,7 @@
 
 ### *4th Semester B.Tech CSE @ Birla Institute of Technology, Mesra • Open to Software Engineering Internships*
 
-**[Live Portfolio (Vercel) ↗](https://holajaivardhan.vercel.app)** · **[GitHub ↗](https://github.com/jaivardhansingh0502)** · **[LeetCode ↗](https://leetcode.com/u/Jaivardhan_Singh08/)** · **[LinkedIn ↗](https://www.linkedin.com/in/jaivardhan-singh-4a69b8380/)**
+**[Live Portfolio (Vercel) ↗](https://holajaivardhan.vercel.app)** · **[GitHub Pages ↗](https://jaivardhansingh0502.github.io/HolaJaivardhan/)** · **[GitHub ↗](https://github.com/jaivardhansingh0502)** · **[LeetCode ↗](https://leetcode.com/u/Jaivardhan_Singh08/)** · **[LinkedIn ↗](https://www.linkedin.com/in/jaivardhan-singh-4a69b8380/)**
 
 ![React 19](https://img.shields.io/badge/React-19-121217?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-121217?style=flat-square&logo=typescript&logoColor=3178C6)
@@ -60,7 +60,7 @@ An interactive, light-editorial developer portfolio built from scratch in **Reac
 HolaJaivardhan/
 ├── .github/workflows/
 │   ├── ci.yml                  # TypeScript + Vite build check
-│   └── deploy.yml              # Manual GitHub Pages workflow
+│   └── deploy.yml              # Auto-deploy to GitHub Pages on push to main
 ├── public/
 │   ├── favicon.svg             # Custom JS condensed serif monogram favicon
 │   └── assets/                 # BIT Mesra campus, portrait, & nocturnal photos
@@ -110,4 +110,5 @@ npm run preview   # Serves dist/ locally at http://127.0.0.1:4173/
 ## Deployment
 
 - **Production (Vercel):** Connected directly to `jaivardhansingh0502/HolaJaivardhan` (`main` branch) and served live at **[holajaivardhan.vercel.app](https://holajaivardhan.vercel.app)** with automatic deployments on every push.
+- **GitHub Pages:** Built and deployed from `dist/` via `.github/workflows/deploy.yml` to **[jaivardhansingh0502.github.io/HolaJaivardhan](https://jaivardhansingh0502.github.io/HolaJaivardhan/)**.
 - **CI:** TypeScript type-checking (`tsc -b`) and production bundling (`vite build`) verified on every commit.
