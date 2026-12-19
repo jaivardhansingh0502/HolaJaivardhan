@@ -703,6 +703,7 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
                     onChange={(e) => setMbInput(e.target.value)}
                     style={{
                       flex: 1,
+                      minWidth: 0,
                       padding: "8px 12px",
                       borderRadius: 12,
                       border: "1px solid var(--border)",
