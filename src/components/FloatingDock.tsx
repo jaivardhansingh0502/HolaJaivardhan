@@ -27,7 +27,7 @@ const SVG_PROPS = {
 
 const DOCK_ITEMS: DockEntry[] = [
   {
-    tip: "Hero & BIT Mesra",
+    tip: "Top • BIT Mesra Intro",
     action: "hero",
     dark: false,
     icon: (

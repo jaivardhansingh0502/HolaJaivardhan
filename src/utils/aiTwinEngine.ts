@@ -110,15 +110,17 @@ const TOPICS: KnowledgeTopic[] = [
   {
     id: "bio",
     terms: [
-      ["bio", 4],
-      ["about", 3],
-      ["who is", 4],
-      ["introduce", 4],
-      ["jaivardhan", 2],
+      ["bio", 5],
+      ["about", 4],
+      ["who is", 5],
+      ["who are", 3],
+      ["introduce", 5],
+      ["yourself", 4],
+      ["jaivardhan", 1],
       ["bit mesra", 5],
-      ["mesra", 4],
-      ["college", 4],
-      ["birla", 4],
+      ["mesra", 5],
+      ["college", 5],
+      ["birla", 5],
       ["location", 4],
       ["where", 3],
       ["ranchi", 4],
@@ -129,10 +131,34 @@ const TOPICS: KnowledgeTopic[] = [
       ["branch", 4],
       ["cse", 3]
     ],
-    jumpTo: () => ({ id: "hero", label: "Jump to BIT Mesra Hero" }),
+    jumpTo: () => ({ id: "hero", label: "View BIT Mesra Intro" }),
     render: () => {
       const D = PORTFOLIO_DATA;
       return `<strong>${D.name}</strong> (<code>${D.handle}</code>) is a <strong>${D.college.semester} ${D.college.degree}</strong> student at <strong>${D.college.fullName}</strong> (${D.location} • ${D.timezone}). Status: <strong>${D.status}</strong>. ${D.bio}`;
+    }
+  },
+  {
+    id: "status",
+    terms: [
+      ["current status", 8],
+      ["status", 7],
+      ["currently", 5],
+      ["right now", 5],
+      ["doing now", 6],
+      ["available", 6],
+      ["availability", 6],
+      ["open to", 6],
+      ["looking for", 5],
+      ["hire", 6],
+      ["hiring", 6],
+      ["intern", 6],
+      ["internship", 6],
+      ["internships", 6]
+    ],
+    jumpTo: () => ({ id: "current", label: "View Current Sprint" }),
+    render: () => {
+      const D = PORTFOLIO_DATA;
+      return `<strong>Current Status (${D.name}):</strong><br/>• <strong>Academic:</strong> <strong>${D.college.semester} ${D.college.degree}</strong> at ${D.college.name} (<strong>${D.academics.cumulative} CGPA</strong> across Sem 1–3)<br/>• <strong>Roles:</strong> <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems)<br/>• <strong>Active Build:</strong> Co-developing <strong>MathBridge AI</strong> with <strong>Priyansh Tiwari</strong> (SymPy + 2,812 passing tests)<br/>• <strong>Connect:</strong> Arrange a 1:1 call in <strong>09 / Let's Connect</strong> or reach out via <code>${D.email}</code>.`;
     }
   },
   {
@@ -350,23 +376,33 @@ const TOPICS: KnowledgeTopic[] = [
   {
     id: "photos",
     terms: [
+      ["hobbies", 7],
+      ["hobby", 7],
+      ["interests", 6],
+      ["interest", 5],
+      ["free time", 6],
+      ["spare time", 6],
+      ["away from keyboard", 7],
+      ["off the clock", 7],
+      ["afk", 5],
       ["photo", 6],
       ["photos", 6],
       ["photography", 6],
       ["camera", 5],
       ["pictures", 5],
       ["images", 4],
-      ["hobby", 5],
-      ["hobbies", 5],
-      ["away from keyboard", 6],
-      ["off the clock", 6],
       ["moon", 4],
       ["dusk", 4],
       ["canopy", 4]
     ],
     jumpTo: () => ({ id: "photos", label: "Open 07 / Photography" }),
-    render: () => {
+    render: (q) => {
+      const l = q.toLowerCase();
       const titles = PORTFOLIO_DATA.photos.map((p) => `<strong>${p.title}</strong> (${p.exif})`).join(", ");
+      const isHobbyQuery = /hob|interest|free\s*time|spare|afk|off the clock/.test(l);
+      if (isHobbyQuery) {
+        return `<strong>Jaivardhan's Hobbies &amp; Off-the-Clock Interests:</strong><br/>• <strong>Night &amp; Twilight Photography:</strong> Shooting low-light frames in <strong>07 / Away From Keyboard</strong> — ${titles}<br/>• <strong>Chess &amp; Strategy:</strong> Built <strong>Gambit Engine</strong> in C++ from scratch + plays tactical puzzles<br/>• <strong>Indie Games &amp; Music:</strong> Crafted <strong>Cyber Stone • Paper • Scissor</strong> in 08 / Game Break &amp; hid a <em>Sunsetz</em> track inside Jarvis.`;
+      }
       return `Off the clock, Jaivardhan shoots twilight &amp; nocturnal photography featured in <strong>07 / Away From Keyboard</strong>: ${titles}. Switch between Shutter Slices and Cursor Photo Trail!`;
     }
   },
@@ -401,12 +437,10 @@ const TOPICS: KnowledgeTopic[] = [
       ["email", 6],
       ["mail", 5],
       ["reach", 5],
-      ["hire", 6],
-      ["intern", 6],
-      ["internship", 6],
-      ["internships", 6],
-      ["available", 5],
-      ["availability", 5],
+      ["hire", 5],
+      ["intern", 4],
+      ["internship", 4],
+      ["internships", 4],
       ["collab", 5],
       ["connect", 5],
       ["resume", 4],
@@ -426,7 +460,32 @@ const TOPICS: KnowledgeTopic[] = [
   }
 ];
 
-function scoreTopic(lowerQ: string, topic: KnowledgeTopic): number {
+function withinOneEdit(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  if (a === b) return true;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+    } else {
+      edits += 1;
+      if (edits > 1) return false;
+      if (a.length > b.length) i += 1;
+      else if (b.length > a.length) j += 1;
+      else {
+        i += 1;
+        j += 1;
+      }
+    }
+  }
+  if (i < a.length || j < b.length) edits += 1;
+  return edits <= 1;
+}
+
+function scoreTopic(lowerQ: string, words: string[], topic: KnowledgeTopic): number {
   let score = 0;
   for (const [term, weight] of topic.terms) {
     if (term.length <= 3) {
@@ -434,6 +493,10 @@ function scoreTopic(lowerQ: string, topic: KnowledgeTopic): number {
       if (re.test(lowerQ)) score += weight;
     } else if (lowerQ.includes(term)) {
       score += weight;
+    } else if (!term.includes(" ") && term.length >= 5) {
+      if (words.some((w) => w.length >= 5 && withinOneEdit(w, term))) {
+        score += Math.max(1, weight - 1);
+      }
     }
   }
   return score;
@@ -442,13 +505,14 @@ function scoreTopic(lowerQ: string, topic: KnowledgeTopic): number {
 export function askAiTwin(query: string): TwinResponse {
   const q = query.trim();
   const l = q.toLowerCase();
+  const words = l.match(/[a-z0-9+.]+/g) ?? [];
   const live = getLiveSnapshot();
 
   if (!q) {
     return { html: TOPICS[0].render(q, live) };
   }
 
-  const ranked = TOPICS.map((t) => ({ topic: t, score: scoreTopic(l, t) }))
+  const ranked = TOPICS.map((t) => ({ topic: t, score: scoreTopic(l, words, t) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
 
