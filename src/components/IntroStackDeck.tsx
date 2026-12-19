@@ -31,7 +31,7 @@ export function IntroStackDeck({ onSelectApp, onAskSpotlight, onOpenSpotlight }:
     <section className="intro-cards-band" id="intro-cards">
       <div style={{ textAlign: "center", marginBottom: 14 }}>
         <span className="sec-tag" style={{ marginBottom: 6 }}>
-          Quick Highlights
+          Quick Highlights • Click any card behind to bring it forward
         </span>
       </div>
 

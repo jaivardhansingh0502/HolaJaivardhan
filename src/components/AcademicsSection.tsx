@@ -14,11 +14,13 @@ export function AcademicsSection() {
 
   return (
     <section className="section" id="academics">
-      <div className="sec-tag">04 / Academics • {college.name}</div>
+      <div className="sec-tag">06 / Academics • {college.name}</div>
       <h2 className="sec-title">
         Consistent <span className="serif">academic</span> track.
       </h2>
-      <p className="sec-desc">{college.degree} at {college.fullName}.</p>
+      <p className="sec-desc">
+        {college.degree} at {college.fullName} — maintaining a 9.4+ CGPA trajectory across completed semesters.
+      </p>
 
       <article className="pop-surface acad-card pop-in tilt-3d" id="acadCard">
         <span className="pop-float-tag" style={{ background: "var(--indigo)" }}>

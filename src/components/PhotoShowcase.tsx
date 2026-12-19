@@ -44,12 +44,12 @@ export function PhotoShowcase() {
       <section className="section" id="photos">
         <div className="photo-toolbar">
           <div>
-            <div className="sec-tag">05 / Away From Keyboard</div>
+            <div className="sec-tag">07 / Away From Keyboard</div>
             <h2 className="sec-title" style={{ marginBottom: 8 }}>
               What I shoot when I step <span className="serif">away.</span>
             </h2>
             <p className="sec-desc" style={{ marginBottom: 0 }}>
-              Hover to expand a frame or switch to Cursor Trail.
+              Hover any slice to spring-open the shutter—or switch to Cursor Trail to paint with photos.
             </p>
           </div>
           <div className="photo-modes" id="photoModes">

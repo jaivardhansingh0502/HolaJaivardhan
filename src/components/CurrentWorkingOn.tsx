@@ -18,8 +18,10 @@ export function CurrentWorkingOn({ onSelectMathBridge }: CurrentWorkingOnProps) 
           <h2 className="sec-title" style={{ fontSize: "clamp(1.7rem, 3.3vw, 2.5rem)", marginBottom: 10 }}>
             Building <span className="serif">MathBridge</span> AI.
           </h2>
-          <p style={{ color: "var(--muted)", fontSize: "15.5px", lineHeight: 1.6, marginBottom: 18, maxWidth: 520 }}>
-            Symbolic math solver &amp; step-by-step tutor in <strong>Python + SymPy</strong> — algebra, calculus, ODEs &amp; matrices.
+          <p style={{ color: "var(--muted)", fontSize: "15.5px", lineHeight: 1.6, marginBottom: 18, maxWidth: 560 }}>
+            Actively developing a symbolic mathematics solver &amp; step-by-step tutor in <strong>Python + SymPy</strong>{" "}
+            alongside <strong>Priyansh Tiwari</strong> — covering algebra, multivariable calculus, ODEs, linear algebra
+            &amp; 2D/3D plots with <strong>2,812 passing tests</strong>.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button

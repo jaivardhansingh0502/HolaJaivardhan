@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { playPop } from "../utils/sound";
+import { useEffect, useRef } from "react";
 
 interface CampusDot {
   bx: number;
@@ -12,11 +11,7 @@ interface CampusDot {
   col: string;
 }
 
-const DOT_MODES = [
-  { label: "Solid Dots", gap: 5 },
-  { label: "Medium Dots", gap: 7 },
-  { label: "Bold Dots", gap: 10 }
-] as const;
+const DOT_GAP = 5;
 
 interface BitCampusHeroProps {
   onOpenSpotlight: () => void;
@@ -25,9 +20,6 @@ interface BitCampusHeroProps {
 export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rebuildRef = useRef<(scatter?: boolean) => void>(() => {});
-  const modeIdxRef = useRef(0);
-  const [modeIdx, setModeIdx] = useState(0);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -110,7 +102,7 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
       }
       basePhotoCtx.putImageData(graded, 0, 0);
 
-      const gap = DOT_MODES[modeIdxRef.current].gap;
+      const gap = DOT_GAP;
       dots = [];
 
       for (let y = Math.floor(gap / 2); y < h; y += gap) {
@@ -150,8 +142,6 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
       settledFrames = 0;
       animating = true;
     };
-
-    rebuildRef.current = buildDotGrid;
 
     const onMove = (e: MouseEvent) => {
       const r = hero.getBoundingClientRect();
@@ -231,51 +221,28 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
     };
   }, []);
 
-  const cycleDensity = () => {
-    const next = (modeIdx + 1) % DOT_MODES.length;
-    modeIdxRef.current = next;
-    setModeIdx(next);
-    playPop(640);
-    rebuildRef.current(true);
-  };
-
-  const reassemble = () => {
-    playPop(720);
-    rebuildRef.current(true);
-  };
-
   return (
     <section className="hero" id="hero" ref={heroRef}>
       <canvas id="bitDotHero" ref={canvasRef} />
       <div className="hero-scrim" />
 
       <div className="hero-content">
-        <div className="eyebrow">🎓 4th Sem B.Tech CSE • BIT Mesra • Open to Internships</div>
         <h1>
           Hola, I'm <span className="serif">Jaivardhan</span> Singh.
         </h1>
         <p>
-          4th semester CSE student at BIT Mesra — crafting tactile web UIs, C++ engines, and AI systems.
+          4th semester Computer Science &amp; Engineering student at BIT Mesra—building tactile web interfaces, core
+          algorithms, and AI-powered tools. Currently open to Software Engineering internships.
         </p>
         <div className="hero-ctas">
           <button type="button" className="btn-primary" onClick={onOpenSpotlight}>
-            <span>✦ Ask AI Twin</span>
+            <span>✦ Ask My AI Twin</span>
             <span className="kbd">⌘K</span>
           </button>
-          <a className="btn-glass" href="#current">
-            Explore Work ↓
+          <a className="btn-glass" href="#vault">
+            Explore My Work ↓
           </a>
         </div>
-      </div>
-
-      <div className="campus-corner-hud">
-        <span>🏛️ BIT Mesra • Main Building</span>
-        <button type="button" className="pb-btn" id="dotModeBtn" onClick={cycleDensity}>
-          ⠿ {DOT_MODES[modeIdx].label}
-        </button>
-        <button type="button" className="pb-btn active" onClick={reassemble}>
-          ✦ Re-Assemble
-        </button>
       </div>
     </section>
   );

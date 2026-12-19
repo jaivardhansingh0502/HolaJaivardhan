@@ -448,11 +448,14 @@ export function CodingProof() {
 
   return (
     <section className="section" id="proof">
-      <div className="sec-tag">03 / Coding Proof</div>
+      <div className="sec-tag">05 / Real-Time Coding Proof</div>
       <h2 className="sec-title">
         Live GitHub &amp; LeetCode <span className="serif">heatmaps.</span>
       </h2>
-      <p className="sec-desc">Real-time activity across the last 5 months.</p>
+      <p className="sec-desc">
+        Synced automatically in real time across the last 5 months—hover any square on GitHub or LeetCode to inspect daily
+        activity.
+      </p>
 
       <div className="proof-grid">
         {/* GITHUB LIVE CARD */}

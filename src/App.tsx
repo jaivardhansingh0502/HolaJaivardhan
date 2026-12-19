@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AiTwinSpotlight, buildTwinReply, type SpotMessage } from "./components/AiTwinSpotlight";
 import { AcademicsSection } from "./components/AcademicsSection";
+import { BentoVault } from "./components/BentoVault";
 import { BitCampusHero } from "./components/BitCampusHero";
 import { CodingProof } from "./components/CodingProof";
 import { CurrentWorkingOn } from "./components/CurrentWorkingOn";
@@ -11,26 +12,13 @@ import { GameBreak } from "./components/GameBreak";
 import { IntroStackDeck } from "./components/IntroStackDeck";
 import { LiveSandboxes } from "./components/LiveSandboxes";
 import { PhotoShowcase } from "./components/PhotoShowcase";
+import { Pipeline3D } from "./components/Pipeline3D";
 import { PreloaderCurtain } from "./components/PreloaderCurtain";
 import { PORTFOLIO_DATA } from "./data/profile";
-import { playPop, setSoundEnabled } from "./utils/sound";
-
-const CHAPTERS: Array<[string, string]> = [
-  ["hero", "01 Hero"],
-  ["current", "Current • MathBridge"],
-  ["apps", "02 Projects"],
-  ["proof", "03 Coding Proof"],
-  ["academics", "04 Academics"],
-  ["photos", "05 Photos"],
-  ["games", "06 Games"],
-  ["contact", "07 Connect"]
-];
+import { playPop } from "./utils/sound";
 
 export function App() {
   const [introDone, setIntroDone] = useState(false);
-  const [fontMode, setFontMode] = useState<"noto" | "times">("noto");
-  const [soundOn, setSoundOn] = useState(true);
-  const [chapterLabel, setChapterLabel] = useState("01 Hero");
   const [scrollPct, setScrollPct] = useState(0);
   const [activeAppIdx, setActiveAppIdx] = useState(0);
   const [claps, setClaps] = useState(24);
@@ -43,23 +31,14 @@ export function App() {
   ]);
 
   useEffect(() => {
-    document.documentElement.dataset.font = fontMode;
-  }, [fontMode]);
+    document.documentElement.dataset.font = "noto";
+  }, []);
 
   useEffect(() => {
-    // Scroll progress bar & active chapter label
     const onScroll = () => {
       const y = window.scrollY;
       const maxS = document.documentElement.scrollHeight - window.innerHeight;
       setScrollPct(maxS > 0 ? Math.min(100, (y / maxS) * 100) : 0);
-      let label = "01 Hero";
-      for (const [id, title] of CHAPTERS) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
-          label = title;
-        }
-      }
-      setChapterLabel(label);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -115,18 +94,6 @@ export function App() {
       cleanups.forEach((fn) => fn());
     };
   }, []);
-
-  const toggleFont = () => {
-    setFontMode((m) => (m === "times" ? "noto" : "times"));
-    playPop(620);
-  };
-
-  const toggleSound = () => {
-    const next = !soundOn;
-    setSoundOn(next);
-    setSoundEnabled(next);
-    if (next) playPop(680);
-  };
 
   const handleSelectApp = (idx: number) => {
     playPop(560);
@@ -186,27 +153,6 @@ export function App() {
       </div>
       <DotBackground />
 
-      <header>
-        <div className="hdr-pill">
-          <span className="live-dot" />
-          <span>{PORTFOLIO_DATA.brand}</span>
-          <span style={{ color: "var(--muted)", fontWeight: 600 }} id="hdrChapter">
-            {chapterLabel}
-          </span>
-        </div>
-        <div className="hdr-actions">
-          <button type="button" className="chip-btn" id="fontToggle" onClick={toggleFont}>
-            {fontMode === "times" ? "Aa Times New Roman" : "Aa Noto Condensed"}
-          </button>
-          <button type="button" className="chip-btn" id="soundToggle" onClick={toggleSound}>
-            {soundOn ? "🔊 Pop FX: ON" : "🔇 Pop FX: OFF"}
-          </button>
-          <button type="button" className="chip-btn dark" onClick={() => setSpotOpen(true)}>
-            ✦ AI Twin <span className="kbd">⌘K</span>
-          </button>
-        </div>
-      </header>
-
       <BitCampusHero onOpenSpotlight={() => setSpotOpen(true)} />
       <IntroStackDeck
         onSelectApp={handleSelectApp}
@@ -214,6 +160,12 @@ export function App() {
         onOpenSpotlight={() => setSpotOpen(true)}
       />
       <CurrentWorkingOn onSelectMathBridge={() => handleSelectApp(1)} />
+      <BentoVault
+        onSelectApp={handleSelectApp}
+        onOpenSpotlight={() => setSpotOpen(true)}
+        onAskSpotlight={askSpotlight}
+      />
+      <Pipeline3D />
       <LiveSandboxes activeIdx={activeAppIdx} onSelectApp={handleSelectApp} onAskSpotlight={askSpotlight} />
       <CodingProof />
       <AcademicsSection />
