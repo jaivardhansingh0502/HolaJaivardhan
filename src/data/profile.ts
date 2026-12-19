@@ -49,8 +49,7 @@ export interface PortfolioData {
   bio: string;
   skills: {
     core: string[];
-    webAi: string[];
-    tools: string[];
+    learningNext: string[];
   };
   github: {
     username: string;
@@ -132,11 +131,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
   },
   tagline:
     "4th semester B.Tech CSE student at BIT Mesra — building chess engines, symbolic AI math solvers, and hybrid virtual assistants.",
-  bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love combining crisp interactive UI with core C++ / Python systems and AI engineering—currently open to Software Engineering internships.",
+  bio: "I'm Jaivardhan Singh, a 4th semester B.Tech Computer Science & Engineering student at BIT Mesra. I love building reliable software with C, C++, Python, Java, Spring Boot, and MySQL—and exploring TypeScript and Go next—currently open to Software Engineering internships.",
   skills: {
-    core: ["C++", "Python", "TypeScript", "JavaScript", "SymPy", "OOP & DSA"],
-    webAi: ["React 19", "Vite", "Next.js", "HTML5 Canvas", "Web Audio & Speech APIs", "Gemini / AI APIs"],
-    tools: ["Git & GitHub", "GitHub Actions", "Pytest (2,812 checks)", "REST APIs", "Linux"]
+    core: ["C", "C++", "Python", "Java", "Spring Boot", "MySQL"],
+    learningNext: ["TypeScript", "Go"]
   },
   github: {
     username: "jaivardhansingh0502",

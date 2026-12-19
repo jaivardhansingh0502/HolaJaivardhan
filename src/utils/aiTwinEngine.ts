@@ -216,25 +216,34 @@ const TOPICS: KnowledgeTopic[] = [
     terms: [
       ["skill", 6],
       ["skills", 6],
-      ["tech stack", 6],
-      ["stack", 4],
+      ["tech stack", 7],
+      ["stack", 5],
       ["languages", 5],
       ["language", 4],
       ["framework", 4],
       ["frameworks", 4],
       ["tools", 4],
       ["know", 2],
-      ["c++", 4],
-      ["python", 4],
-      ["typescript", 4],
-      ["react", 4],
-      ["nextjs", 4],
-      ["next.js", 4]
+      ["c", 3],
+      ["c programming", 6],
+      ["c++", 5],
+      ["python", 5],
+      ["java", 6],
+      ["spring", 6],
+      ["springboot", 6],
+      ["spring boot", 6],
+      ["mysql", 6],
+      ["sql", 4],
+      ["typescript", 5],
+      ["go", 5],
+      ["golang", 6],
+      ["learning", 5],
+      ["future", 4]
     ],
-    jumpTo: () => ({ id: "apps", label: "Explore Projects" }),
+    jumpTo: () => ({ id: "techStack", label: "View Tech Stack" }),
     render: () => {
       const { skills } = PORTFOLIO_DATA;
-      return `<strong>Tech Stack:</strong><br/>• <strong>Core:</strong> ${skills.core.join(", ")}<br/>• <strong>Web &amp; AI:</strong> ${skills.webAi.join(", ")}<br/>• <strong>Tools:</strong> ${skills.tools.join(", ")}`;
+      return `<strong>Tech Stack (${PORTFOLIO_DATA.name}):</strong><br/>• <strong>Core Stack:</strong> ${skills.core.join(", ")}<br/>• <strong>Learning Next:</strong> ${skills.learningNext.join(", ")}`;
     }
   },
   {

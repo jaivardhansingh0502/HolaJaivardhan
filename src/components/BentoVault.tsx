@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent } from "react";
+import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop, scrollToSection } from "../utils/sound";
 
 const MINI_REPLIES = [
@@ -7,7 +8,7 @@ const MINI_REPLIES = [
   "MathBridge: 2,812 tests passing 🧮"
 ];
 
-const DODGE_PILLS = ["C++", "Python", "SymPy", "TypeScript", "Next.js", "Gambit AI", "CodeBIT"];
+const DODGE_PILLS = ["C", "C++", "Python", "Java", "Spring Boot", "MySQL", "TypeScript", "Go"];
 
 interface BentoVaultProps {
   onSelectApp: (idx: number) => void;
@@ -215,6 +216,29 @@ export function BentoVault({ onSelectApp, onOpenSpotlight, onAskSpotlight }: Ben
           </div>
         </article>
       </div>
+
+      <article className="pop-surface stack-strip pop-in" id="techStack">
+        <div className="stack-group">
+          <span className="stack-kicker">Core Tech Stack</span>
+          <div className="stack-pills">
+            {PORTFOLIO_DATA.skills.core.map((item) => (
+              <span key={item} className="stack-pill">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="stack-group stack-future">
+          <span className="stack-kicker next">Learning Next</span>
+          <div className="stack-pills">
+            {PORTFOLIO_DATA.skills.learningNext.map((item) => (
+              <span key={item} className="stack-pill future">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
     </section>
   );
 }
