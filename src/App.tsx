@@ -15,15 +15,23 @@ import { LiveSandboxes } from "./components/LiveSandboxes";
 import { PhotoShowcase } from "./components/PhotoShowcase";
 import { Pipeline3D } from "./components/Pipeline3D";
 import { PreloaderCurtain } from "./components/PreloaderCurtain";
+import { ResumeModal } from "./components/ResumeModal";
 import { PORTFOLIO_DATA } from "./data/profile";
 import { askAiTwin } from "./utils/aiTwinEngine";
 import { playPop } from "./utils/sound";
 
 export function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(() => {
+    try {
+      return sessionStorage.getItem("jv_intro_seen_v1") === "1";
+    } catch {
+      return false;
+    }
+  });
   const [scrollPct, setScrollPct] = useState(0);
   const [activeAppIdx, setActiveAppIdx] = useState(0);
   const [spotOpen, setSpotOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [spotMsgs, setSpotMsgs] = useState<SpotMessage[]>([
     {
       role: "bot",
@@ -121,9 +129,24 @@ export function App() {
     setSpotOpen(true);
   };
 
+  const handleIntroDone = () => {
+    try {
+      sessionStorage.setItem("jv_intro_seen_v1", "1");
+    } catch {
+      // ignore storage errors
+    }
+    setIntroDone(true);
+  };
+
+  const handleReplayIntro = () => {
+    playPop(640);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    setIntroDone(false);
+  };
+
   return (
     <>
-      {!introDone && <PreloaderCurtain onDone={() => setIntroDone(true)} />}
+      {!introDone && <PreloaderCurtain onDone={handleIntroDone} />}
       <div className="scroll-progress" id="scrollProgress" style={{ width: `${scrollPct.toFixed(2)}%` }} />
       <div className="bg-orbs">
         <div className="orb o1" />
@@ -132,7 +155,7 @@ export function App() {
       </div>
       <DotBackground />
 
-      <BitCampusHero onOpenSpotlight={() => setSpotOpen(true)} />
+      <BitCampusHero onOpenSpotlight={() => setSpotOpen(true)} onOpenResume={() => setResumeOpen(true)} />
       <IntroStackDeck
         onSelectApp={handleSelectApp}
         onAskSpotlight={askSpotlight}
@@ -154,6 +177,8 @@ export function App() {
       <FinaleContact
         onCopyEmail={copyEmail}
         onOpenSpotlight={() => setSpotOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+        onReplayIntro={handleReplayIntro}
       />
 
       <FloatingDock onOpenSpotlight={() => setSpotOpen(true)} />
@@ -164,6 +189,7 @@ export function App() {
         onAsk={askSpotlight}
         onSelectApp={handleSelectApp}
       />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 }

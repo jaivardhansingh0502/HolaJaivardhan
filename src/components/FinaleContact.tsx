@@ -5,6 +5,8 @@ import { playPop, scrollToSection } from "../utils/sound";
 interface FinaleContactProps {
   onCopyEmail: () => void;
   onOpenSpotlight: () => void;
+  onOpenResume: () => void;
+  onReplayIntro: () => void;
 }
 
 interface MeetTopic {
@@ -84,7 +86,7 @@ function getSlotUtcRange(day: MeetDay, slot: MeetTimeSlot, durationMin: number):
   };
 }
 
-export function FinaleContact({ onCopyEmail, onOpenSpotlight }: FinaleContactProps) {
+export function FinaleContact({ onCopyEmail, onOpenSpotlight, onOpenResume, onReplayIntro }: FinaleContactProps) {
   // Left-panel interactive copy hint
   const [copiedInline, setCopiedInline] = useState(false);
 
@@ -326,6 +328,12 @@ export function FinaleContact({ onCopyEmail, onOpenSpotlight }: FinaleContactPro
           <div className="contact-left-pills">
             <button type="button" className="btn-glass" onClick={onOpenSpotlight}>
               ✦ AI Twin (⌘K)
+            </button>
+            <button type="button" className="btn-glass" onClick={onOpenResume}>
+              Resume / CV ↗
+            </button>
+            <button type="button" className="btn-glass" onClick={onReplayIntro}>
+              ↻ Replay Intro
             </button>
           </div>
         </div>

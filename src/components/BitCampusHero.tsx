@@ -15,9 +15,10 @@ const DOT_GAP = 5;
 
 interface BitCampusHeroProps {
   onOpenSpotlight: () => void;
+  onOpenResume: () => void;
 }
 
-export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
+export function BitCampusHero({ onOpenSpotlight, onOpenResume }: BitCampusHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -242,6 +243,9 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
           <a className="btn-glass" href="#vault">
             Explore My Work ↓
           </a>
+          <button type="button" className="btn-glass" onClick={onOpenResume}>
+            Resume / CV ↗
+          </button>
         </div>
       </div>
     </section>

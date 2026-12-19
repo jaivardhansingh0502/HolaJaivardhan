@@ -1355,21 +1355,27 @@
     }
 
     /* GAUSSIAN MAGNIFICATION DOCK */
-    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 300; }
+    .dock-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 300; max-width: calc(100vw - 20px); }
     .dock {
       display: flex; align-items: flex-end; gap: 10px; padding: 10px 14px; border-radius: 24px;
       background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 20px 50px rgba(18, 18, 23, 0.16), inset 0 0 0 1px var(--border);
-      height: 68px;
+      height: 68px; max-width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
+    .dock::-webkit-scrollbar { display: none; }
     .dock-item {
       width: 46px; height: 46px; border-radius: 15px; background: #fff; border: 1px solid var(--border);
-      color: var(--ink);
+      color: var(--ink); flex-shrink: 0;
       display: grid; place-items: center; cursor: pointer; position: relative;
       transform-origin: bottom center; transition: transform 0.12s ease-out, color 0.15s, border-color 0.15s;
       box-shadow: 0 4px 12px rgba(18, 18, 23, 0.07);
     }
+    @media (max-width: 640px) {
+      .dock { gap: 7px; padding: 8px 10px; height: 58px; border-radius: 20px; }
+      .dock-item { width: 40px; height: 40px; border-radius: 12px; }
+    }
+    @media (hover: none) { .dock-tip { display: none; } }
     .dock-item:hover:not(.dark) { color: var(--indigo); border-color: rgba(79, 70, 229, 0.3); }
     .dock-item.dark { background: var(--ink); color: #fff; border-color: transparent; }
     .dock-tip {
@@ -1569,4 +1575,78 @@
       .preloader-hanging-frame { width: min(300px, 78vw); height: min(44vh, 360px); padding: 10px; }
       .preloader-left-intro { align-items: center; text-align: center; justify-content: flex-start; padding-top: 6px; }
       .preloader-bar-wrap { justify-content: center; }
+    }
+
+    /* LIVE RESUME / CV MODAL + PRINT SHEET */
+    .resume-bg {
+      position: fixed; inset: 0; z-index: 960;
+      background: rgba(18, 18, 23, 0.45); backdrop-filter: blur(10px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 4vh 16px; overflow-y: auto;
+    }
+    .resume-sheet {
+      width: min(820px, 100%); background: #fff; border-radius: 24px;
+      box-shadow: 0 40px 90px rgba(18, 18, 23, 0.35);
+      overflow: hidden; animation: heroPop 0.32s var(--spring) both;
+    }
+    .resume-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 22px; background: #faf9f6; border-bottom: 1px solid var(--border);
+    }
+    .resume-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--indigo);
+    }
+    .resume-page {
+      padding: 28px 34px 32px; color: var(--ink);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .resume-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1.5px solid var(--ink);
+    }
+    .resume-header h2 { font-size: 26px; font-weight: 800; line-height: 1.1; margin-bottom: 4px; }
+    .resume-header p { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .resume-links {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--muted);
+    }
+    .resume-links a { color: var(--indigo); text-decoration: none; font-weight: 700; }
+    .resume-sec h3 {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--indigo);
+      padding-bottom: 5px; border-bottom: 1px solid var(--border); margin-bottom: 9px;
+    }
+    .resume-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .resume-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .resume-badge {
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: var(--indigo);
+    }
+    .resume-line { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+    .resume-item { margin-bottom: 9px; }
+    .resume-item:last-child { margin-bottom: 0; }
+    .resume-item-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      font-size: 13px; margin-bottom: 2px;
+    }
+    .resume-item-top strong span { font-weight: 500; color: var(--muted); }
+    .resume-meta { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .resume-item p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    @media (max-width: 640px) {
+      .resume-page { padding: 20px; }
+      .resume-links { align-items: flex-start; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #resumeModal, #resumeModal * { visibility: visible !important; }
+      #resumeModal {
+        position: static !important; padding: 0 !important; background: #fff !important;
+      }
+      .resume-sheet { box-shadow: none !important; border-radius: 0 !important; width: 100% !important; }
+      .no-print { display: none !important; }
+      .resume-page { padding: 0 !important; }
     }

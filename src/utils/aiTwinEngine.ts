@@ -524,7 +524,8 @@ const TOPICS: KnowledgeTopic[] = [
       ["internships", 4],
       ["collab", 5],
       ["connect", 5],
-      ["resume", 4],
+      ["resume", 7],
+      ["cv", 7],
       ["meet", 6],
       ["meeting", 6],
       ["schedule", 5],
@@ -533,10 +534,14 @@ const TOPICS: KnowledgeTopic[] = [
       ["call", 4],
       ["book", 4]
     ],
-    jumpTo: () => ({ id: "contact", label: "Arrange Meet / Connect" }),
-    render: () => {
+    jumpTo: () => ({ id: "contact", label: "Resume & Connect" }),
+    render: (q, live) => {
       const D = PORTFOLIO_DATA;
-      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>1:1 Meet:</strong> Click <strong>Arrange a Meet</strong> in section 10 to pick an IST slot &amp; export Google Calendar / <code>.ics</code><br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a> • <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
+      const l = q.toLowerCase();
+      if (l.includes("resume") || /\bcv\b/.test(l)) {
+        return `<strong>Resume Snapshot (${D.name}):</strong><br/>• <strong>Education:</strong> ${D.college.degree} (${D.college.semester}) @ ${D.college.fullName} — <strong>${D.academics.cumulative} CGPA</strong><br/>• <strong>Core Stack:</strong> ${D.skills.core.join(", ")} (Learning next: ${D.skills.learningNext.join(", ")})<br/>• <strong>Proof:</strong> ${live.lcSolved} LeetCode solves (${live.lcStreak}d streak) + 3 Hackathons (SIH 2026 ROBOMESS, Jeevan360, SkillSync)<br/>Click <strong>Resume / CV ↗</strong> in the top hero or section 10 to view or save as PDF!`;
+      }
+      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>1:1 Meet &amp; Message:</strong> Use <strong>Arrange a meet</strong> or <strong>Send a message</strong> in section 10<br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a> • <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
     }
   }
 ];

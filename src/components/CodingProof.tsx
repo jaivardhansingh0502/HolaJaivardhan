@@ -91,7 +91,7 @@ function calcStreakFromSortedDays(days: HeatmapDay[]): number {
 }
 
 const DEFAULT_REPOS: LiveRepoItem[] = [
-  { name: "portfolio", url: "https://github.com/jaivardhansingh0502/portfolio", lang: "TypeScript", stars: 0 },
+  { name: "HolaJaivardhan", url: "https://github.com/jaivardhansingh0502/HolaJaivardhan", lang: "TypeScript", stars: 0 },
   { name: "MathBridge", url: "https://github.com/jaivardhansingh0502/MathBridge", lang: "Python", stars: 0 },
   { name: "gambit-engine", url: "https://github.com/jaivardhansingh0502/gambit-engine", lang: "C++", stars: 0 }
 ];

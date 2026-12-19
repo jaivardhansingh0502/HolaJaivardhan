@@ -63,7 +63,10 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
     playPop(680);
     setProgress(100);
     setExiting(true);
-    setTimeout(() => onDoneRef.current(), EXIT_MS);
+    setTimeout(() => {
+      document.body.style.overflow = "";
+      onDoneRef.current();
+    }, EXIT_MS);
   };
 
   const phaseIdx = progress < 28 ? 0 : progress < 58 ? 1 : progress < 86 ? 2 : 3;
