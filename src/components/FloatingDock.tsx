@@ -7,16 +7,15 @@ interface FloatingDockProps {
 }
 
 const DOCK_ITEMS = [
-  { icon: "🏠", tip: "Hero & BIT Mesra", action: "hero", dark: false },
-  { icon: "✨", tip: "Pop-Out Vault", action: "vault", dark: false },
-  { icon: "🧊", tip: "3D Layers", action: "explode", dark: false },
-  { icon: "✦", tip: "Ask AI Twin (⌘K)", action: "spotlight", dark: true },
-  { icon: "⚡", tip: "Live Mini-Apps", action: "apps", dark: false },
-  { icon: "🏆", tip: "LeetCode & Commits", action: "proof", dark: false },
-  { icon: "🎓", tip: "Academics (CGPA)", action: "academics", dark: false },
-  { icon: "📸", tip: "My Photos", action: "photos", dark: false },
-  { icon: "🎮", tip: "Play Games", action: "games", dark: false },
-  { icon: "🙌", tip: "Pop Confetti", action: "clap", dark: false }
+  { icon: "🏠", tip: "Hero", action: "hero", dark: false },
+  { icon: "📌", tip: "Current Sprint", action: "current", dark: false },
+  { icon: "⚡", tip: "Projects", action: "apps", dark: false },
+  { icon: "✦", tip: "AI Twin (⌘K)", action: "spotlight", dark: true },
+  { icon: "🏆", tip: "GitHub & LeetCode", action: "proof", dark: false },
+  { icon: "🎓", tip: "Academics", action: "academics", dark: false },
+  { icon: "📸", tip: "Photos", action: "photos", dark: false },
+  { icon: "🎮", tip: "Games", action: "games", dark: false },
+  { icon: "🙌", tip: "High-Five", action: "clap", dark: false }
 ] as const;
 
 export function FloatingDock({ onOpenSpotlight, onClap }: FloatingDockProps) {

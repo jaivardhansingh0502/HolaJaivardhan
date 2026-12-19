@@ -441,13 +441,11 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
 
   return (
     <section className="section" id="apps">
-      <div className="sec-tag">04 / Interactive Project Sandboxes</div>
+      <div className="sec-tag">02 / Projects &amp; Sandboxes</div>
       <h2 className="sec-title">
-        Play with the <span className="serif">actual</span> projects.
+        Built &amp; <span className="serif">playable</span> live.
       </h2>
-      <p className="sec-desc">
-        Switch between Gambit, MathBridge, and J.A.R.V.I.S. — each sandbox lets you test the project logic live.
-      </p>
+      <p className="sec-desc">Switch between Gambit, MathBridge, and J.A.R.V.I.S. to run them live.</p>
 
       <div className="split-stage">
         <div className="story-list">
@@ -820,11 +818,11 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
       <div className="pop-surface minor-projects-bar pop-in" id="minorProjects">
         <div>
           <span style={{ fontSize: 11, fontWeight: 800, color: "var(--indigo)", letterSpacing: "0.06em" }}>
-            MORE REPOSITORIES • GITHUB
+            GITHUB ARCHIVE
           </span>
           <h3 style={{ fontSize: 20, margin: "4px 0" }}>Check out minor projects on GitHub.</h3>
           <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
-            Browse smaller experiments, utilities, and builds across my GitHub repositories.
+            Smaller experiments, scripts &amp; builds across my repositories.
           </p>
         </div>
         <a

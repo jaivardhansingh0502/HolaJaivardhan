@@ -33,14 +33,11 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
       <article className="pop-surface socials-card pop-in" id="socials">
         <div>
           <span className="sec-tag" style={{ marginBottom: 8 }}>
-            Socials • Explore More
+            Socials
           </span>
           <h3 style={{ fontSize: "clamp(1.35rem, 2.4vw, 1.8rem)", marginBottom: 4 }}>
             To gather more about me? <span className="serif">Check this out.</span>
           </h3>
-          <p style={{ fontSize: 13.5, color: "var(--muted)" }}>
-            Connect professionally on LinkedIn or catch behind-the-scenes shots &amp; updates on Instagram.
-          </p>
         </div>
 
         <div className="socials-links">
@@ -94,13 +91,13 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
           <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)" }}>Code + Camera ↗</span>
         </div>
         <div className="sec-tag" style={{ display: "block", width: "fit-content", margin: "0 auto 12px" }}>
-          09 / Let&apos;s Connect
+          07 / Let&apos;s Connect
         </div>
         <h2 className="sec-title" style={{ marginBottom: 12 }}>
           Open to <span className="serif">internships</span> &amp; collabs.
         </h2>
-        <p style={{ color: "var(--muted)", maxWidth: 500, margin: "0 auto 24px", lineHeight: 1.6 }}>
-          4th semester B.Tech CSE at BIT Mesra. Send a confetti high-five, copy my email, or chat with my AI Twin!
+        <p style={{ color: "var(--muted)", maxWidth: 460, margin: "0 auto 24px", lineHeight: 1.6 }}>
+          4th semester B.Tech CSE at BIT Mesra. Copy my email or chat with my AI Twin.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
           <button

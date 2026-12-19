@@ -255,16 +255,15 @@ export function BitCampusHero({ onOpenSpotlight }: BitCampusHeroProps) {
           Hola, I'm <span className="serif">Jaivardhan</span> Singh.
         </h1>
         <p>
-          4th semester Computer Science &amp; Engineering student at BIT Mesra—building tactile web interfaces, core
-          algorithms, and AI-powered tools. Currently open to Software Engineering internships.
+          4th semester CSE student at BIT Mesra — crafting tactile web UIs, C++ engines, and AI systems.
         </p>
         <div className="hero-ctas">
           <button type="button" className="btn-primary" onClick={onOpenSpotlight}>
-            <span>✦ Ask My AI Twin</span>
+            <span>✦ Ask AI Twin</span>
             <span className="kbd">⌘K</span>
           </button>
-          <a className="btn-glass" href="#vault">
-            Explore My Work ↓
+          <a className="btn-glass" href="#current">
+            Explore Work ↓
           </a>
         </div>
       </div>

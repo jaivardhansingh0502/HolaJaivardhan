@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { AiTwinSpotlight, buildTwinReply, type SpotMessage } from "./components/AiTwinSpotlight";
 import { AcademicsSection } from "./components/AcademicsSection";
-import { BentoVault } from "./components/BentoVault";
 import { BitCampusHero } from "./components/BitCampusHero";
 import { CodingProof } from "./components/CodingProof";
 import { CurrentWorkingOn } from "./components/CurrentWorkingOn";
@@ -12,22 +11,19 @@ import { GameBreak } from "./components/GameBreak";
 import { IntroStackDeck } from "./components/IntroStackDeck";
 import { LiveSandboxes } from "./components/LiveSandboxes";
 import { PhotoShowcase } from "./components/PhotoShowcase";
-import { Pipeline3D } from "./components/Pipeline3D";
 import { PreloaderCurtain } from "./components/PreloaderCurtain";
 import { PORTFOLIO_DATA } from "./data/profile";
 import { playPop, setSoundEnabled } from "./utils/sound";
 
 const CHAPTERS: Array<[string, string]> = [
   ["hero", "01 Hero"],
-  ["current", "Current: MathBridge"],
-  ["vault", "02 Projects"],
-  ["explode", "03 3D Stack"],
-  ["apps", "04 Sandboxes"],
-  ["proof", "05 Coding Proof"],
-  ["academics", "06 Academics"],
-  ["photos", "07 Photos"],
-  ["games", "08 Games"],
-  ["contact", "09 Connect"]
+  ["current", "Current • MathBridge"],
+  ["apps", "02 Projects"],
+  ["proof", "03 Coding Proof"],
+  ["academics", "04 Academics"],
+  ["photos", "05 Photos"],
+  ["games", "06 Games"],
+  ["contact", "07 Connect"]
 ];
 
 export function App() {
@@ -218,12 +214,6 @@ export function App() {
         onOpenSpotlight={() => setSpotOpen(true)}
       />
       <CurrentWorkingOn onSelectMathBridge={() => handleSelectApp(1)} />
-      <BentoVault
-        onSelectApp={handleSelectApp}
-        onOpenSpotlight={() => setSpotOpen(true)}
-        onAskSpotlight={askSpotlight}
-      />
-      <Pipeline3D />
       <LiveSandboxes activeIdx={activeAppIdx} onSelectApp={handleSelectApp} onAskSpotlight={askSpotlight} />
       <CodingProof />
       <AcademicsSection />

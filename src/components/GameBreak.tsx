@@ -51,12 +51,12 @@ export function GameBreak() {
     <section className="section" id="games">
       <div className="photo-toolbar">
         <div>
-          <div className="sec-tag">08 / Game Break</div>
+          <div className="sec-tag">06 / Game Break</div>
           <h2 className="sec-title" style={{ marginBottom: 8 }}>
             Getting bored? Play a <span className="serif">game</span> built by me.
           </h2>
           <p className="sec-desc" style={{ marginBottom: 0 }}>
-            Play a quick round right here or launch my deployed chess engine directly on GitHub Pages.
+            Play a quick round here or launch Gambit on GitHub Pages.
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
