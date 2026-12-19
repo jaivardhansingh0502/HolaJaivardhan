@@ -8,12 +8,12 @@ interface PreloaderCurtainProps {
 const PHASES = [
   "Initializing JAIVARDHAN.DEV...",
   "4th Sem B.Tech CSE • BIT Mesra",
-  "Loading Gambit • MathBridge AI • J.A.R.V.I.S.",
+  "Loading Projects • Hackathons • AI Twin",
   "Hola, Welcome."
 ];
 
-const HOLD_MS = 3050;
-const EXIT_MS = 480;
+const HOLD_MS = 3200;
+const EXIT_MS = 500;
 
 export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
   const [progress, setProgress] = useState(0);
@@ -34,7 +34,7 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
       if (finishedRef.current) return;
       const elapsed = now - start;
       const t = Math.min(1, elapsed / HOLD_MS);
-      const eased = 1 - Math.pow(1 - t, 2.4);
+      const eased = 1 - Math.pow(1 - t, 2.35);
       setProgress(Math.round(eased * 100));
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
@@ -67,58 +67,74 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
   };
 
   const phaseIdx = progress < 28 ? 0 : progress < 58 ? 1 : progress < 86 ? 2 : 3;
-  const ringCirc = 289;
-  const ringOffset = ringCirc * (1 - progress / 100);
+  const swashLen = 400;
+  const swashOffset = swashLen * (1 - Math.min(1, progress / 88));
+  const fillOpacity = progress > 52 ? Math.min(1, (progress - 52) / 30) : 0;
+  const strokeOffset = 520 * (1 - Math.min(1, progress / 78));
 
   return (
     <div className={`preloader-curtain ${exiting ? "exiting" : ""}`} id="preloaderCurtain" aria-label="Intro Loading Animation">
       <div className="preloader-aura" />
 
-      <div className="preloader-center">
-        <div className="preloader-orbit">
-          <svg className="preloader-ring" viewBox="0 0 110 110">
+      <div className="preloader-stage">
+        <div className="preloader-portrait-card">
+          <img src="assets/jaivardhan-portrait.jpg" alt="Jaivardhan Singh portrait" />
+          <div className="preloader-portrait-badge">
+            <span className="preloader-live-dot" />
+            <span>BIT Mesra • CSE</span>
+          </div>
+        </div>
+
+        <div className="preloader-copy">
+          <div className="preloader-coord">23.4123° N • 85.4399° E — BIT MESRA</div>
+
+          <p className="preloader-hello">Hola, I&apos;m</p>
+
+          <svg className="preloader-sig-svg" viewBox="0 0 430 96" aria-label="Jaivardhan Singh">
             <defs>
-              <linearGradient id="preGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="preGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#4f46e5" />
                 <stop offset="55%" stopColor="#f43f5e" />
                 <stop offset="100%" stopColor="#10b981" />
               </linearGradient>
             </defs>
-            <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(18,18,23,0.08)" strokeWidth="3.5" />
-            <circle
-              cx="55"
-              cy="55"
-              r="46"
+            <text
+              x="4"
+              y="62"
+              className="preloader-sig-text"
+              style={{
+                strokeDasharray: 520,
+                strokeDashoffset: strokeOffset,
+                fillOpacity
+              }}
+            >
+              Jaivardhan Singh
+            </text>
+            <path
+              d="M 6 80 C 115 69, 250 91, 416 69"
               fill="none"
               stroke="url(#preGrad)"
-              strokeWidth="4"
+              strokeWidth="3.5"
               strokeLinecap="round"
-              strokeDasharray={ringCirc}
-              strokeDashoffset={ringOffset}
+              style={{
+                strokeDasharray: swashLen,
+                strokeDashoffset: swashOffset
+              }}
             />
           </svg>
-          <span className="preloader-monogram">
-            J<span className="serif">S</span>
-          </span>
-        </div>
 
-        <div className="preloader-coord">23.4123° N • 85.4399° E — BIT MESRA</div>
+          <p className="preloader-sub" id="preloaderStatus">
+            {PHASES[phaseIdx]}
+          </p>
 
-        <h2 className="preloader-title">
-          Hola, I&apos;m <span className="serif">Jaivardhan</span> Singh.
-        </h2>
-
-        <p className="preloader-sub" id="preloaderStatus">
-          {PHASES[phaseIdx]}
-        </p>
-
-        <div className="preloader-bar-wrap">
-          <div className="preloader-bar">
-            <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+          <div className="preloader-bar-wrap">
+            <div className="preloader-bar">
+              <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="preloader-pct" id="preloaderPct">
+              {String(progress).padStart(2, "0")}%
+            </span>
           </div>
-          <span className="preloader-pct" id="preloaderPct">
-            {String(progress).padStart(2, "0")}%
-          </span>
         </div>
       </div>
 
