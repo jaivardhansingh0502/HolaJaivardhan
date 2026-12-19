@@ -1125,19 +1125,6 @@
       font-size: 14.5px; line-height: 1.55; color: var(--muted);
     }
     .contact-left-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .clap-btn {
-      cursor: pointer; border-radius: 999px; padding: 11px 18px;
-      background: linear-gradient(135deg, #eef2ff, #fdf2f8);
-      border: 1px solid rgba(79, 70, 229, 0.25);
-      font-family: inherit; font-weight: 800; font-size: 13.5px; color: var(--ink);
-      display: inline-flex; align-items: center; gap: 9px;
-      transition: transform 0.25s var(--spring);
-    }
-    .clap-btn:hover { transform: scale(1.05); }
-    .clap-btn:active { transform: scale(0.92); }
-    .contact-clap-count {
-      background: #fff; padding: 2px 9px; border-radius: 999px; font-size: 12px;
-    }
 
     .contact-form-card {
       background: rgba(255, 255, 255, 0.96);

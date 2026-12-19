@@ -1,10 +1,8 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop, scrollToSection } from "../utils/sound";
 
 interface FinaleContactProps {
-  claps: number;
-  onClap: (btnEl: HTMLButtonElement | null) => void;
   onCopyEmail: () => void;
   onOpenSpotlight: () => void;
 }
@@ -86,9 +84,7 @@ function getSlotUtcRange(day: MeetDay, slot: MeetTimeSlot, durationMin: number):
   };
 }
 
-export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: FinaleContactProps) {
-  const clapBtnRef = useRef<HTMLButtonElement | null>(null);
-
+export function FinaleContact({ onCopyEmail, onOpenSpotlight }: FinaleContactProps) {
   // Left-panel interactive copy hint
   const [copiedInline, setCopiedInline] = useState(false);
 
@@ -328,18 +324,6 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
           </div>
 
           <div className="contact-left-pills">
-            <button
-              type="button"
-              className="clap-btn contact-clap"
-              id="clapBtn"
-              ref={clapBtnRef}
-              onClick={() => onClap(clapBtnRef.current)}
-            >
-              <span>🙌 High-Five</span>
-              <span id="clapCount" className="contact-clap-count">
-                {claps}
-              </span>
-            </button>
             <button type="button" className="btn-glass" onClick={onOpenSpotlight}>
               ✦ AI Twin (⌘K)
             </button>

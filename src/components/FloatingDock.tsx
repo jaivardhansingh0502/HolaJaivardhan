@@ -3,12 +3,11 @@ import { playPop, scrollToSection } from "../utils/sound";
 
 interface FloatingDockProps {
   onOpenSpotlight: () => void;
-  onClap: () => void;
 }
 
 interface DockEntry {
   tip: string;
-  action: "spotlight" | "clap" | string;
+  action: "spotlight" | string;
   dark: boolean;
   icon: ReactNode;
 }
@@ -148,19 +147,19 @@ const DOCK_ITEMS: DockEntry[] = [
     )
   },
   {
-    tip: "Celebrate",
-    action: "clap",
+    tip: "Connect & Meet",
+    action: "contact",
     dark: false,
     icon: (
       <svg {...SVG_PROPS}>
-        <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z" />
-        <path d="M5 17.5h14" />
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m3 7 9 6 9-6" />
       </svg>
     )
   }
 ];
 
-export function FloatingDock({ onOpenSpotlight, onClap }: FloatingDockProps) {
+export function FloatingDock({ onOpenSpotlight }: FloatingDockProps) {
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -193,8 +192,6 @@ export function FloatingDock({ onOpenSpotlight, onClap }: FloatingDockProps) {
               if (item.action === "spotlight") {
                 playPop();
                 onOpenSpotlight();
-              } else if (item.action === "clap") {
-                onClap();
               } else {
                 playPop();
                 scrollToSection(item.action);

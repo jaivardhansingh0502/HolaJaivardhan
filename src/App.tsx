@@ -23,7 +23,6 @@ export function App() {
   const [introDone, setIntroDone] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [activeAppIdx, setActiveAppIdx] = useState(0);
-  const [claps, setClaps] = useState(24);
   const [spotOpen, setSpotOpen] = useState(false);
   const [spotMsgs, setSpotMsgs] = useState<SpotMessage[]>([
     {
@@ -112,29 +111,6 @@ export function App() {
     }, 180);
   };
 
-  const doClap = (targetEl?: HTMLButtonElement | null) => {
-    setClaps((c) => c + 1);
-    playPop(820);
-    const btn = targetEl || document.getElementById("clapBtn");
-    if (!btn) return;
-    const r = btn.getBoundingClientRect();
-    const palette = ["#4f46e5", "#f43f5e", "#10b981", "#f59e0b"];
-    for (let i = 0; i < 22; i++) {
-      const s = document.createElement("div");
-      s.style.cssText = `position:fixed;left:${r.left + r.width / 2}px;top:${r.top}px;width:9px;height:9px;border-radius:3px;z-index:9999;pointer-events:none;background:${palette[i % 4]};`;
-      document.body.appendChild(s);
-      const a = Math.random() * Math.PI * 2;
-      const d = 50 + Math.random() * 110;
-      s.animate(
-        [
-          { transform: "translate(0,0) scale(1)", opacity: 1 },
-          { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 35}px) rotate(${Math.random() * 360}deg) scale(0)`, opacity: 0 }
-        ],
-        { duration: 750, easing: "cubic-bezier(0.22,1,0.36,1)" }
-      ).onfinish = () => s.remove();
-    }
-  };
-
   const copyEmail = () => {
     navigator.clipboard?.writeText(PORTFOLIO_DATA.email);
     playPop(760);
@@ -176,13 +152,11 @@ export function App() {
       <PhotoShowcase />
       <GameBreak />
       <FinaleContact
-        claps={claps}
-        onClap={(el) => doClap(el)}
         onCopyEmail={copyEmail}
         onOpenSpotlight={() => setSpotOpen(true)}
       />
 
-      <FloatingDock onOpenSpotlight={() => setSpotOpen(true)} onClap={() => doClap()} />
+      <FloatingDock onOpenSpotlight={() => setSpotOpen(true)} />
       <AiTwinSpotlight
         open={spotOpen}
         messages={spotMsgs}
