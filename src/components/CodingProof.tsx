@@ -3,9 +3,34 @@ import { GH_BASELINE_COUNTS, LC_BASELINE_COUNTS } from "../data/heatmapBaseline"
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
 
-const LC_CACHE_KEY = "jv_lc_cache_v1";
-const GH_CACHE_KEY = "jv_gh_cache_v1";
-const CACHE_TTL_MS = 20 * 60 * 1000;
+const LC_CACHE_KEY = "jv_lc_cache_v2";
+const GH_CACHE_KEY = "jv_gh_cache_v2";
+const CACHE_TTL_MS = 2 * 60 * 1000;
+
+function computeLeetCalendarStats(calObj: Record<string, number>): {
+  countsObj: Record<string, number>;
+  activeDays: number;
+  streak: number;
+} {
+  const countsObj: Record<string, number> = {};
+  const daySet = new Set<number>();
+  for (const [ts, raw] of Object.entries(calObj)) {
+    const cnt = Number(raw) || 0;
+    if (cnt <= 0) continue;
+    const sec = Number(ts);
+    const iso = new Date(sec * 1000).toISOString().slice(0, 10);
+    countsObj[iso] = (countsObj[iso] || 0) + cnt;
+    daySet.add(Math.floor(sec / 86400));
+  }
+  const todayDay = Math.floor(Date.now() / 86400000);
+  let cursor = daySet.has(todayDay) ? todayDay : daySet.has(todayDay - 1) ? todayDay - 1 : -1;
+  let streak = 0;
+  while (cursor >= 0 && daySet.has(cursor)) {
+    streak++;
+    cursor--;
+  }
+  return { countsObj, activeDays: daySet.size, streak };
+}
 
 function recordToMap(rec: Record<string, number>): Map<string, number> {
   return new Map(Object.entries(rec).map(([k, v]) => [k, Number(v) || 0]));
@@ -266,11 +291,70 @@ export function CodingProof() {
 
     setLcSyncStatus("syncing");
     try {
+      const bust = Date.now();
+      // 1) Primary fast single-request CORS API (Faisal LeetCode API)
+      const faisal = await fetch(
+        `https://leetcode-api-faisalshohag.vercel.app/${encodeURIComponent(u)}?_=${bust}`,
+        { cache: "no-store", signal: AbortSignal.timeout(8000) }
+      )
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+
+      if (faisal && typeof faisal.totalSolved === "number") {
+        const rawCal =
+          faisal.submissionCalendar && typeof faisal.submissionCalendar === "object"
+            ? (faisal.submissionCalendar as Record<string, number>)
+            : null;
+        const calStats = rawCal ? computeLeetCalendarStats(rawCal) : null;
+        const nextCountsObj = calStats && Object.keys(calStats.countsObj).length ? calStats.countsObj : { ...LC_BASELINE_COUNTS };
+        setLcCountMap(recordToMap(nextCountsObj));
+
+        const seenSlugs = new Set<string>();
+        const acList = Array.isArray(faisal.recentSubmissions)
+          ? faisal.recentSubmissions
+              .filter((s: { statusDisplay?: string; titleSlug?: string }) => {
+                if (s.statusDisplay !== "Accepted" || !s.titleSlug || seenSlugs.has(s.titleSlug)) return false;
+                seenSlugs.add(s.titleSlug);
+                return true;
+              })
+              .slice(0, 3)
+              .map((item: { title: string; titleSlug: string; lang?: string }) => ({
+                title: item.title,
+                slug: item.titleSlug,
+                diff: "Medium" as const,
+                runtime: `AC • ${(item.lang || "cpp").toUpperCase()}`
+              }))
+          : [];
+
+        setLeetcode((prev) => {
+          const next = {
+            ...prev,
+            solvedTotal: faisal.totalSolved,
+            ranking: typeof faisal.ranking === "number" ? faisal.ranking : prev.ranking,
+            easy: { ...prev.easy, solved: typeof faisal.easySolved === "number" ? faisal.easySolved : prev.easy.solved },
+            medium: { ...prev.medium, solved: typeof faisal.mediumSolved === "number" ? faisal.mediumSolved : prev.medium.solved },
+            hard: { ...prev.hard, solved: typeof faisal.hardSolved === "number" ? faisal.hardSolved : prev.hard.solved },
+            currentStreak: calStats && calStats.streak > 0 ? calStats.streak : prev.currentStreak,
+            totalActiveDays: calStats && calStats.activeDays > 0 ? calStats.activeDays : prev.totalActiveDays,
+            recent: acList.length ? acList : prev.recent
+          };
+          try {
+            localStorage.setItem(LC_CACHE_KEY, JSON.stringify({ ts: Date.now(), leetcode: next, counts: nextCountsObj }));
+          } catch {
+            // ignore storage errors
+          }
+          return next;
+        });
+        setLcSyncStatus("live");
+        return;
+      }
+
+      // 2) Fallback: Alfa LeetCode API
       const base = `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(u)}`;
       const [profRes, calRes, subRes] = await Promise.allSettled([
-        fetch(`${base}/profile`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/calendar`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/acSubmission?limit=3`, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : null))
+        fetch(`${base}/profile`, { cache: "no-store", signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/calendar`, { cache: "no-store", signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/acSubmission?limit=3`, { cache: "no-store", signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null))
       ]);
       const prof = profRes.status === "fulfilled" ? profRes.value : null;
       const cal = calRes.status === "fulfilled" ? calRes.value : null;
@@ -280,15 +364,9 @@ export function CodingProof() {
       if (cal && typeof cal.submissionCalendar === "string") {
         try {
           const parsed = JSON.parse(cal.submissionCalendar) as Record<string, number>;
-          const lcMap = new Map<string, number>();
-          nextCountsObj = {};
-          for (const [ts, count] of Object.entries(parsed)) {
-            const iso = new Date(Number(ts) * 1000).toISOString().slice(0, 10);
-            const val = (lcMap.get(iso) ?? 0) + Number(count);
-            lcMap.set(iso, val);
-            nextCountsObj[iso] = val;
-          }
-          setLcCountMap(lcMap);
+          const calStats = computeLeetCalendarStats(parsed);
+          nextCountsObj = calStats.countsObj;
+          setLcCountMap(recordToMap(nextCountsObj));
         } catch {
           // ignore malformed calendar JSON
         }

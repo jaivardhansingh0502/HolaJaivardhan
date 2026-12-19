@@ -200,32 +200,32 @@ export const PORTFOLIO_DATA: PortfolioData = {
     profileUrl: "https://leetcode.com/u/Jaivardhan_Singh08/",
     ranking: 364700,
     rating: 364700,
-    currentStreak: 139,
-    totalActiveDays: 210,
+    currentStreak: 141,
+    totalActiveDays: 212,
     badge: "Rank #364,700",
     topPercent: "C++ • Arrays, Trees, Binary Search & DP",
-    solvedTotal: 382,
-    easy: { solved: 161, total: 850, topics: "Arrays (199), Strings (59), Sorting (49)" },
-    medium: { solved: 203, total: 1750, topics: "Binary Search (45), Trees (36), DFS/BFS, Graphs" },
+    solvedTotal: 384,
+    easy: { solved: 162, total: 850, topics: "Arrays (199), Strings (59), Sorting (49)" },
+    medium: { solved: 204, total: 1750, topics: "Binary Search (45), Trees (36), DFS/BFS, Graphs" },
     hard: { solved: 18, total: 780, topics: "Dynamic Programming (20), Monotonic Stack, Union-Find" },
     recent: [
       {
-        title: "295. Find Median from Data Stream",
-        slug: "find-median-from-data-stream",
-        diff: "Hard",
-        runtime: "Hard • C++"
+        title: "Check If String Is a Prefix of Array",
+        slug: "check-if-string-is-a-prefix-of-array",
+        diff: "Easy",
+        runtime: "AC • CPP"
       },
       {
-        title: "355. Design Twitter",
-        slug: "design-twitter",
+        title: "Longest Palindromic Substring",
+        slug: "longest-palindromic-substring",
         diff: "Medium",
-        runtime: "Medium • C++"
+        runtime: "AC • CPP"
       },
       {
-        title: "973. K Closest Points to Origin",
-        slug: "k-closest-points-to-origin",
+        title: "Count Pairs With Equal Digit Sum and Index Gap",
+        slug: "count-pairs-with-equal-digit-sum-and-index-gap",
         diff: "Medium",
-        runtime: "Medium • C++"
+        runtime: "AC • CPP"
       }
     ]
   },
