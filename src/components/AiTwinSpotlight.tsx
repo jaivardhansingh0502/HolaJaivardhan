@@ -25,7 +25,7 @@ const PROMPT_CHIPS = [
   ["J.A.R.V.I.S.", "Explain J.A.R.V.I.S. Mark VII"],
   ["CodeBIT", "Tell me about upcoming CodeBIT"],
   ["LeetCode & GitHub", "Show his LeetCode streak and GitHub stats"],
-  ["Photos & Games", "Tell me about his photography and games"],
+  ["Hobbies & Photos", "What are Jaivardhan's hobbies from his photos and games?"],
   ["Socials & Hire", "How can I reach him on LinkedIn, Instagram or email?"]
 ] as const;
 

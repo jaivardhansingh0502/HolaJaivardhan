@@ -376,34 +376,45 @@ const TOPICS: KnowledgeTopic[] = [
   {
     id: "photos",
     terms: [
-      ["hobbies", 7],
-      ["hobby", 7],
-      ["interests", 6],
-      ["interest", 5],
-      ["free time", 6],
-      ["spare time", 6],
-      ["away from keyboard", 7],
-      ["off the clock", 7],
-      ["afk", 5],
-      ["photo", 6],
-      ["photos", 6],
-      ["photography", 6],
-      ["camera", 5],
-      ["pictures", 5],
-      ["images", 4],
-      ["moon", 4],
-      ["dusk", 4],
-      ["canopy", 4]
+      ["hobbies", 8],
+      ["hobby", 8],
+      ["hobies", 8],
+      ["interests", 7],
+      ["interest", 6],
+      ["passion", 6],
+      ["passions", 6],
+      ["for fun", 7],
+      ["free time", 7],
+      ["spare time", 7],
+      ["weekend", 5],
+      ["away from keyboard", 8],
+      ["off the clock", 8],
+      ["afk", 6],
+      ["photo", 7],
+      ["photos", 7],
+      ["photography", 7],
+      ["camera", 6],
+      ["pictures", 6],
+      ["images", 5],
+      ["shoot", 5],
+      ["clicked", 5],
+      ["clicks", 5],
+      ["moon", 5],
+      ["dusk", 5],
+      ["canopy", 5],
+      ["twilight", 5]
     ],
     jumpTo: () => ({ id: "photos", label: "Open 07 / Photography" }),
-    render: (q) => {
+    render: (q, live) => {
+      const D = PORTFOLIO_DATA;
       const l = q.toLowerCase();
-      const titles = PORTFOLIO_DATA.photos.map((p) => `<strong>${p.title}</strong> (${p.exif})`).join(", ");
-      const isHobbyQuery = /hob|interest|free\s*time|spare|afk|off the clock/.test(l);
+      const gambit = D.projects.find((p) => p.id === "gambit") ?? D.projects[0];
+      const photoLines = D.photos.map((p) => `<strong>${p.title}</strong> (${p.exif})`).join(", ");
+      const isHobbyQuery = /hob|interest|passion|for fun|free\s*time|spare|weekend|afk|off the clock/.test(l);
       if (isHobbyQuery) {
-        return `<strong>Jaivardhan's Hobbies &amp; Off-the-Clock Interests:</strong><br/>• <strong>Night &amp; Twilight Photography:</strong> Shooting low-light frames in <strong>07 / Away From Keyboard</strong> — ${titles}<br/>• <strong>Chess &amp; Strategy:</strong> Built <strong>Gambit Engine</strong> in C++ from scratch + plays tactical puzzles<br/>• <strong>Indie Games &amp; Music:</strong> Crafted <strong>Cyber Stone • Paper • Scissor</strong> in 08 / Game Break &amp; hid a <em>Sunsetz</em> track inside Jarvis.`;
+        return `<strong>Jaivardhan's Hobbies (from ${D.name}'s portfolio):</strong><br/>• <strong>Photography (07 / Away From Keyboard):</strong> ${D.photos.length} twilight &amp; nocturnal shots — ${photoLines}. More behind-the-scenes shots on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">Instagram (${D.socials.instagram.handle}) ↗</a><br/>• <strong>Chess &amp; Strategy Games:</strong> Built <strong>${gambit.title}</strong> in C++ from scratch (<a href="${D.games.gambitLiveUrl}" target="_blank" rel="noopener noreferrer">Play Live ↗</a>) + <strong>Cyber Stone • Paper • Scissor</strong> in 08 / Game Break (<a href="${D.games.rpsRepoUrl}" target="_blank" rel="noopener noreferrer">Repo ↗</a>)<br/>• <strong>Daily Problem Solving &amp; Music:</strong> Maintaining a <strong>${live.lcStreak}-day LeetCode streak</strong> (${live.lcSolved} C++ solves) and curating late-night lo-fi tracks (<em>Sunsetz</em> in Jarvis).`;
       }
-      return `Off the clock, Jaivardhan shoots twilight &amp; nocturnal photography featured in <strong>07 / Away From Keyboard</strong>: ${titles}. Switch between Shutter Slices and Cursor Photo Trail!`;
+      return `<strong>07 / Away From Keyboard (${D.photos.length} shots):</strong> Jaivardhan shoots twilight &amp; low-light photography — ${photoLines}. Switch between <strong>Shutter Slices</strong> &amp; <strong>Cursor Photo Trail</strong>, or see more on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>.`;
     }
   },
   {
