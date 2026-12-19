@@ -2,217 +2,263 @@ import { useState } from "react";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop } from "../utils/sound";
 
-type SemTab = "all" | "sem1" | "sem2" | "sem3" | "sem4";
-
-interface SemMeta {
-  title: string;
-  note: string;
+interface SemCardItem {
+  id: "sem1" | "sem2" | "sem3" | "sem4";
+  label: string;
+  tag: string;
+  score: string;
+  teaser: string;
   courses: string[];
+  note: string;
+  x: number;
+  y: number;
+  live?: boolean;
 }
 
-const SEM_META: Record<SemTab, SemMeta> = {
-  all: {
-    title: "Mean CGPA (Sem 1–3) • 4th Sem Ongoing",
-    note: "Powered by whiteboard dry runs, late-night lab debugging, and genuinely enjoying how CS systems work under the hood.",
-    courses: ["Algorithms & Complexity", "Data Structures", "Discrete Math", "OS & DBMS"]
+const SEM_CARDS: SemCardItem[] = [
+  {
+    id: "sem1",
+    label: "Sem 01",
+    tag: "First Semester",
+    score: "9.41",
+    teaser: "C & Engg. Maths",
+    courses: ["C & Problem Solving", "Engineering Maths", "Physics & Mechanics"],
+    note: "Started strong while surviving 8 AM engineering labs & hostel schedules.",
+    x: 44,
+    y: 34
   },
-  sem1: {
-    title: "First Semester • BIT Mesra",
-    note: "Started strong with C programming fundamentals, calculus, and figuring out 8 AM engineering labs.",
-    courses: ["C & Problem Solving", "Engineering Mathematics", "Physics & Mechanics"]
+  {
+    id: "sem2",
+    label: "Sem 02",
+    tag: "Second Semester",
+    score: "9.40",
+    teaser: "DSA & Discrete Math",
+    courses: ["Data Structures", "Discrete Mathematics", "Digital Logic Design"],
+    note: "Where recursion, graphs & proofs started clicking like chess tactics.",
+    x: 136,
+    y: 41
   },
-  sem2: {
-    title: "Second Semester • BIT Mesra",
-    note: "Data structures, discrete math, and digital logic — where algorithms started clicking like chess tactics.",
-    courses: ["Data Structures", "Discrete Mathematics", "Digital Logic Design"]
+  {
+    id: "sem3",
+    label: "Sem 03",
+    tag: "Third Semester",
+    score: "9.38",
+    teaser: "DAA, OOP & DBMS",
+    courses: ["Design & Analysis of Algorithms", "OOP Systems", "DBMS & OS Labs"],
+    note: "Built low-level systems labs cleanly with zero black-box shortcuts.",
+    x: 228,
+    y: 52
   },
-  sem3: {
-    title: "Third Semester • BIT Mesra",
-    note: "Built OOP, DBMS, and OS labs cleanly from first principles with zero black-box shortcuts.",
-    courses: ["Design & Analysis of Algorithms", "Object-Oriented Systems", "DBMS & Operating Systems"]
-  },
-  sem4: {
-    title: "Fourth Semester • In Progress",
-    note: "Currently balancing Computer Networks, Software Engineering, and AI/ML lectures alongside building MathBridge.",
-    courses: ["Computer Networks", "Software Engineering", "AI & Theory of Computation"]
+  {
+    id: "sem4",
+    label: "Sem 04",
+    tag: "Ongoing Sprint",
+    score: "LIVE",
+    teaser: "CN, SE & AI/ML",
+    courses: ["Computer Networks", "Software Engineering", "AI & Theory of Computation"],
+    note: "Attending lectures by morning, co-building MathBridge by night.",
+    x: 320,
+    y: 36,
+    live: true
   }
-};
+];
 
 export function AcademicsSection() {
   const { academics, college } = PORTFOLIO_DATA;
-  const [activeTab, setActiveTab] = useState<SemTab>("all");
-  const [stamped, setStamped] = useState(false);
+  const [focusId, setFocusId] = useState<SemCardItem["id"] | null>(null);
+  const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+  const [verified, setVerified] = useState(false);
 
-  const selectedSem = academics.semesters.find((s) => s.id === activeTab) ?? null;
-  const isLive = activeTab === "sem4";
-  const displayScore = isLive ? "LIVE" : selectedSem ? selectedSem.cgpa.toFixed(2) : academics.cumulative;
-  const numericScore = isLive ? 9.4 : selectedSem ? selectedSem.cgpa : Number(academics.cumulative);
-  const ringPct = Math.max(0, Math.min(1, numericScore / 10));
-  const circumference = 2 * Math.PI * 38;
-  const strokeOffset = circumference * (1 - ringPct);
-  const meta = SEM_META[activeTab];
+  const focused = SEM_CARDS.find((c) => c.id === focusId) ?? null;
+  const headlineScore = focused ? focused.score : academics.cumulative;
+  const headlineCaption = focused
+    ? `${focused.tag} • ${focused.note}`
+    : "Cumulative CGPA (Sem 1–3) • Zero backlogs • Tap any card to flip for coursework & nerd notes.";
 
-  const pickTab = (tab: SemTab, pitch = 620) => {
-    playPop(pitch);
-    setActiveTab(tab);
+  const toggleFlip = (id: SemCardItem["id"], idx: number) => {
+    playPop(640 + idx * 45);
+    setFocusId(id);
+    setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const anyFlipped = SEM_CARDS.some((c) => flippedIds[c.id]);
+  const toggleFlipAll = () => {
+    const nextState = !anyFlipped;
+    playPop(nextState ? 740 : 540);
+    const next: Record<string, boolean> = {};
+    SEM_CARDS.forEach((c) => {
+      next[c.id] = nextState;
+    });
+    setFlippedIds(next);
   };
 
   return (
     <section className="section" id="academics">
-      <div className="sec-tag">07 / Academics • {college.name}</div>
-      <h2 className="sec-title">
-        Are you an <span className="serif">academic nerd</span>?
-      </h2>
-      <p className="sec-desc">
-        Check this out for your satisfaction — I actually enjoy CS fundamentals, whiteboard math, and showing up to 8 AM labs.
-      </p>
-
-      <article className="pop-surface acad-card pop-in" id="acadCard">
-        <span className="pop-float-tag" style={{ background: "var(--indigo)" }}>
-          {college.semester} Ongoing
-        </span>
-
-        <div className="acad-left">
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <span className="tag" style={{ background: "#eef2ff", color: "var(--indigo)" }}>
-              BIT Mesra • B.Tech CSE
-            </span>
-            <span className="tag">Scale / 10.00</span>
-          </div>
-
-          <div className="acad-dial-row">
-            <div className="acad-ring-wrap" aria-hidden="true">
-              <svg className="acad-ring-svg" viewBox="0 0 92 92">
-                <defs>
-                  <linearGradient id="acadRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="var(--indigo)" />
-                    <stop offset="100%" stopColor="var(--coral)" />
-                  </linearGradient>
-                </defs>
-                <circle className="acad-ring-bg" cx="46" cy="46" r="38" />
-                <circle
-                  className="acad-ring-fg"
-                  cx="46"
-                  cy="46"
-                  r="38"
-                  stroke="url(#acadRingGrad)"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeOffset}
-                />
-              </svg>
-              <span className="acad-ring-pct">{isLive ? "WIP" : `${Math.round(ringPct * 100)}%`}</span>
-            </div>
-
-            <div>
-              <div className="acad-hero-score">
-                <strong id="cgpaHeroVal">{displayScore}</strong>
-                {!isLive && <span>/ 10.00</span>}
-              </div>
-              <p className="acad-sub-label" id="cgpaHeroSub">
-                {meta.title}
-              </p>
-            </div>
-          </div>
-
-          <div className="acad-nerd-note">
-            <span className="acad-note-kicker">NERD LOG</span>
-            <p>{meta.note}</p>
-          </div>
-
-          <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }} id="semPills">
-            <button
-              type="button"
-              className={`pb-btn ${activeTab === "all" ? "active" : ""}`}
-              onClick={() => pickTab("all", 600)}
-            >
-              Overview
-            </button>
-            {academics.semesters.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`pb-btn ${activeTab === s.id ? "active" : ""}`}
-                onClick={() => pickTab(s.id as SemTab, 640 + idx * 40)}
-              >
-                {s.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              className={`pb-btn ${activeTab === "sem4" ? "active" : ""}`}
-              onClick={() => pickTab("sem4", 760)}
-            >
-              Sem 04 Live
-            </button>
-          </div>
+      <div className="acad-top-bar">
+        <div>
+          <div className="sec-tag">07 / Academics • {college.name}</div>
+          <h2 className="sec-title">
+            Are you an <span className="serif">academic nerd</span>?
+          </h2>
+          <p className="sec-desc" style={{ marginBottom: 0 }}>
+            Check this out for your satisfaction — tap any node on the curve or flip the semester index cards below.
+          </p>
         </div>
+        <button type="button" className="pb-btn" onClick={toggleFlipAll}>
+          {anyFlipped ? "↺ Reset All Cards" : "↻ Flip All 4 Cards"}
+        </button>
+      </div>
 
-        <div className="acad-right">
-          <div className="acad-bars-stage">
-            {academics.semesters.map((s, idx) => {
-              const isHighlighted = activeTab === "all" || activeTab === s.id;
-              const isPicked = activeTab === s.id;
-              const pct = Math.max(24, Math.min(96, ((s.cgpa - 8.5) / 1.5) * 100));
-              return (
-                <div
-                  key={s.id}
-                  className={`acad-bar-col ${isPicked ? "picked" : ""}`}
-                  style={{ opacity: isHighlighted ? 1 : 0.36 }}
-                  onClick={() => pickTab(isPicked ? "all" : (s.id as SemTab), 640 + idx * 45)}
-                >
-                  <span className="acad-bar-val">{s.cgpa.toFixed(2)}</span>
-                  <div className="acad-bar-track">
-                    <div className="acad-bar-fill" style={{ height: `${pct.toFixed(1)}%` }} />
-                  </div>
-                  <span className="acad-bar-lbl">{s.label}</span>
-                </div>
-              );
-            })}
-
-            <div
-              className={`acad-bar-col ongoing ${activeTab === "sem4" ? "picked" : ""}`}
-              style={{ opacity: activeTab === "all" || activeTab === "sem4" ? 1 : 0.36 }}
-              onClick={() => pickTab(activeTab === "sem4" ? "all" : "sem4", 760)}
+      <div className="acad-showcase pop-in" id="acadCard">
+        <article className="pop-surface acad-ledger">
+          <div className="acad-ledger-head">
+            <span className="acad-ledger-pill">BIT MESRA • B.TECH CSE</span>
+            <button
+              type="button"
+              className={`acad-seal-btn${verified ? " is-verified" : ""}`}
+              onClick={() => {
+                playPop(verified ? 520 : 820);
+                setVerified((v) => !v);
+              }}
             >
-              <span className="acad-bar-val" style={{ color: "var(--indigo)" }}>
-                LIVE
-              </span>
-              <div className="acad-bar-track ongoing-track">
-                <div className="acad-ongoing-pulse" />
-              </div>
-              <span className="acad-bar-lbl">Sem 04</span>
-            </div>
+              {verified ? "✓ Satisfaction Verified" : "Tap to Verify ✓"}
+            </button>
           </div>
 
-          <div className="acad-topics-box">
-            <div className="acad-topics-head">
-              <span>{activeTab === "all" ? "Core CSE Favorites" : "Semester Focus"}</span>
-              <button
-                type="button"
-                className={`acad-stamp-btn${stamped ? " stamped" : ""}`}
-                onClick={() => {
-                  playPop(stamped ? 520 : 820);
-                  setStamped((s) => !s);
+          <div className="acad-ledger-score-row">
+            <strong id="cgpaHeroVal">{headlineScore}</strong>
+            <span>{focused?.live ? "4TH SEM" : "/ 10.00"}</span>
+          </div>
+          <p className="acad-ledger-caption" id="cgpaHeroSub">
+            {headlineCaption}
+          </p>
+
+          <div className="acad-curve-box">
+            <svg viewBox="0 0 364 106" className="acad-curve-svg" aria-label="Semester CGPA trajectory">
+              <defs>
+                <linearGradient id="acadCurveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#818cf8" />
+                  <stop offset="65%" stopColor="#f43f5e" />
+                  <stop offset="100%" stopColor="#10b981" />
+                </linearGradient>
+                <linearGradient id="acadCurveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(129,140,248,0.34)" />
+                  <stop offset="100%" stopColor="rgba(129,140,248,0.0)" />
+                </linearGradient>
+              </defs>
+
+              <line x1="20" y1="24" x2="344" y2="24" className="acad-grid-line" />
+              <line x1="20" y1="54" x2="344" y2="54" className="acad-grid-line" />
+              <line x1="20" y1="84" x2="344" y2="84" className="acad-grid-line" />
+
+              <path
+                d="M 44 34 C 90 36, 90 40, 136 41 C 182 42, 182 51, 228 52 L 228 94 L 44 94 Z"
+                fill="url(#acadCurveFill)"
+              />
+              <path
+                d="M 44 34 C 90 36, 90 40, 136 41 C 182 42, 182 51, 228 52"
+                fill="none"
+                stroke="url(#acadCurveStroke)"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 228 52 C 274 52, 274 37, 320 36"
+                fill="none"
+                stroke="#10b981"
+                strokeWidth="2.4"
+                strokeDasharray="5 5"
+                strokeLinecap="round"
+              />
+
+              {SEM_CARDS.map((pt, idx) => {
+                const isActive = focusId === pt.id;
+                return (
+                  <g
+                    key={pt.id}
+                    className="acad-curve-node"
+                    onMouseEnter={() => setFocusId(pt.id)}
+                    onClick={() => toggleFlip(pt.id, idx)}
+                  >
+                    {isActive && <circle cx={pt.x} cy={pt.y} r="13" fill={pt.live ? "rgba(16,185,129,0.22)" : "rgba(129,140,248,0.25)"} />}
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={isActive ? 6.5 : 5}
+                      fill={pt.live ? "#10b981" : isActive ? "#f43f5e" : "#ffffff"}
+                      stroke={pt.live ? "#064e3b" : "#4f46e5"}
+                      strokeWidth="2.2"
+                    />
+                    <text x={pt.x} y={pt.y - 12} textAnchor="middle" className="acad-svg-val">
+                      {pt.score}
+                    </text>
+                    <text x={pt.x} y="98" textAnchor="middle" className="acad-svg-lbl">
+                      {pt.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {verified && (
+            <div className="acad-verified-stamp">
+              NERD AUDIT PASSED • {academics.cumulative} MEAN • ZERO BACKLOGS • LABS SURVIVED
+            </div>
+          )}
+        </article>
+
+        <div className="acad-flip-grid" id="semPills">
+          {SEM_CARDS.map((card, idx) => {
+            const isFlipped = Boolean(flippedIds[card.id]);
+            const isFocused = focusId === card.id;
+            return (
+              <div
+                key={card.id}
+                className={`acad-flip-slot${isFlipped ? " is-flipped" : ""}${isFocused ? " is-focused" : ""}`}
+                onMouseEnter={() => setFocusId(card.id)}
+                onClick={() => toggleFlip(card.id, idx)}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isFlipped}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggleFlip(card.id, idx);
+                  }
                 }}
               >
-                {stamped ? "✓ Nerd Check Verified" : "Run Satisfaction Check"}
-              </button>
-            </div>
-            <div className="acad-topic-chips">
-              {meta.courses.map((course) => (
-                <span key={course} className="acad-topic-pill">
-                  {course}
-                </span>
-              ))}
-            </div>
-            {stamped && (
-              <p className="acad-stamp-msg">
-                Verdict: 9.40 cumulative across Sem 1–3, zero backlogs, and genuinely curious about the math behind the code.
-              </p>
-            )}
-          </div>
+                <div className="acad-flip-inner">
+                  <div className="pop-surface acad-face acad-front">
+                    <div className="acad-face-top">
+                      <span>{card.label}</span>
+                      <span className="acad-flip-hint">Flip ↻</span>
+                    </div>
+                    <strong className={`acad-face-score${card.live ? " is-live" : ""}`}>{card.score}</strong>
+                    <div className="acad-face-foot">
+                      <span className="acad-face-tag">{card.tag}</span>
+                      <span className="acad-face-teaser">{card.teaser}</span>
+                    </div>
+                  </div>
+
+                  <div className="acad-face acad-back">
+                    <div className="acad-face-top">
+                      <span>{card.label} • Labs &amp; Core</span>
+                      <span className="acad-flip-hint">Back ↻</span>
+                    </div>
+                    <div className="acad-back-chips">
+                      {card.courses.map((c) => (
+                        <span key={c}>{c}</span>
+                      ))}
+                    </div>
+                    <p className="acad-back-note">{card.note}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </article>
+      </div>
     </section>
   );
 }
