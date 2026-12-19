@@ -8,7 +8,21 @@ const MINI_REPLIES = [
   "MathBridge: 2,812 tests passing 🧮"
 ];
 
-const DODGE_PILLS = ["C", "C++", "Python", "Java", "Spring Boot", "MySQL", "TypeScript", "Go"];
+const DODGE_PILLS = ["♟️ Gambit Chess", "🪨 Stone", "📄 Paper", "✂️ Scissor", "⚡ Mate-in-1", "🎮 Mini-Arena"];
+
+const CORE_STACK_CARDS = [
+  { code: "C", name: "C", role: "Systems & Memory", tint: "#eef2ff", ink: "#4f46e5" },
+  { code: "C++", name: "C++", role: "DSA & Gambit AI", tint: "#f0f9ff", ink: "#0284c7" },
+  { code: "PY", name: "Python", role: "AI & Automation", tint: "#fefce8", ink: "#ca8a04" },
+  { code: "JV", name: "Java", role: "OOP & Backend", tint: "#fff1f2", ink: "#e11d48" },
+  { code: "SB", name: "Spring Boot", role: "REST Services", tint: "#ecfdf5", ink: "#059669" },
+  { code: "SQL", name: "MySQL", role: "Relational Data", tint: "#f3e8ff", ink: "#7c3aed" }
+] as const;
+
+const NEXT_STACK_CARDS = [
+  { code: "TS", name: "TypeScript", role: "Type-safe full-stack web apps & tooling", accent: "#38bdf8" },
+  { code: "GO", name: "Go", role: "High-concurrency backend services & APIs", accent: "#34d399" }
+] as const;
 
 interface BentoVaultProps {
   onSelectApp: (idx: number) => void;
@@ -194,7 +208,7 @@ export function BentoVault({ onSelectApp, onOpenSpotlight, onAskSpotlight }: Ben
         </article>
 
         <article
-          className="pop-surface vault-card wide pop-in tilt-3d"
+          className="pop-surface vault-card center-span pop-in tilt-3d"
           style={{ transitionDelay: "320ms" }}
           onClick={() => scrollToSection("games")}
         >
@@ -210,35 +224,59 @@ export function BentoVault({ onSelectApp, onOpenSpotlight, onAskSpotlight }: Ben
               ))}
             </div>
           </div>
-          <div>
+          <div style={{ textAlign: "center" }}>
             <h3>Getting Bored? Play a Game Built by Me</h3>
             <p>Try my interactive mini-games below or launch Gambit directly on GitHub Pages.</p>
           </div>
         </article>
       </div>
 
-      <article className="pop-surface stack-strip pop-in" id="techStack">
-        <div className="stack-group">
-          <span className="stack-kicker">Core Tech Stack</span>
-          <div className="stack-pills">
-            {PORTFOLIO_DATA.skills.core.map((item) => (
-              <span key={item} className="stack-pill">
-                {item}
-              </span>
+      <div className="stack-showcase pop-in" id="techStack">
+        <article className="pop-surface stack-core-panel">
+          <div className="stack-panel-head">
+            <span className="stack-kicker">Core Tech Stack</span>
+            <span className="stack-count-badge">{PORTFOLIO_DATA.skills.core.length} Languages &amp; Frameworks</span>
+          </div>
+          <div className="stack-cards-grid">
+            {CORE_STACK_CARDS.map((item) => (
+              <div key={item.name} className="stack-tile">
+                <span className="stack-glyph" style={{ background: item.tint, color: item.ink }}>
+                  {item.code}
+                </span>
+                <div>
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-        <div className="stack-group stack-future">
-          <span className="stack-kicker next">Learning Next</span>
-          <div className="stack-pills">
-            {PORTFOLIO_DATA.skills.learningNext.map((item) => (
-              <span key={item} className="stack-pill future">
-                {item}
-              </span>
+        </article>
+
+        <article className="pop-surface stack-next-panel">
+          <div className="stack-panel-head">
+            <span className="stack-kicker next">
+              <i className="stack-live-dot" /> Learning Next
+            </span>
+            <span className="stack-next-tag">Roadmap</span>
+          </div>
+          <div className="stack-next-list">
+            {NEXT_STACK_CARDS.map((item) => (
+              <div key={item.name} className="stack-next-item">
+                <span className="stack-next-glyph" style={{ borderColor: item.accent, color: item.accent }}>
+                  {item.code}
+                </span>
+                <div>
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </article>
+          <p className="stack-next-foot">
+            Expanding systems performance &amp; backend concurrency alongside {PORTFOLIO_DATA.skills.learningNext.join(" & ")}.
+          </p>
+        </article>
+      </div>
     </section>
   );
 }

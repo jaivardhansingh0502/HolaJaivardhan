@@ -323,6 +323,9 @@
       transition: transform 0.35s var(--spring), box-shadow 0.35s var(--smooth);
     }
     .vault-card.wide { grid-column: span 2; }
+    .vault-card.center-span {
+      grid-column: 1 / -1; width: min(760px, 100%); margin: 0 auto;
+    }
     @media (max-width: 620px) { .vault-card.wide { grid-column: span 1; } }
 
     .pop-float-tag {
@@ -422,26 +425,86 @@
       font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700;
       padding: 4px 10px; border-radius: 999px; background: #faf9f6; border: 1px solid var(--border);
     }
-    .stack-strip {
-      margin-top: 18px; padding: 20px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(238,242,255,0.68));
+    .stack-showcase {
+      margin-top: 24px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; align-items: stretch;
     }
-    .stack-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 880px) { .stack-showcase { grid-template-columns: 1fr; } }
+    .stack-core-panel {
+      padding: 24px; display: flex; flex-direction: column; gap: 16px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.97), rgba(238,242,255,0.72));
+    }
+    .stack-panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
     .stack-kicker {
       font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 800;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--indigo);
+      display: inline-flex; align-items: center; gap: 7px;
     }
-    .stack-kicker.next { color: #047857; }
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .stack-pill {
-      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      background: #fff; border: 1px solid var(--border); color: var(--ink);
-      box-shadow: 0 4px 12px rgba(18, 18, 23, 0.05);
+    .stack-count-badge {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+      color: var(--muted); padding: 4px 10px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border);
     }
-    .stack-pill.future {
-      border-style: dashed; border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.08); color: #047857;
+    .stack-cards-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px;
+    }
+    @media (max-width: 640px) { .stack-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stack-tile {
+      display: flex; align-items: center; gap: 11px; padding: 12px;
+      border-radius: 16px; background: #fff; border: 1px solid var(--border);
+      box-shadow: 0 6px 16px -10px rgba(18, 18, 23, 0.14);
+      transition: transform 0.28s var(--spring), border-color 0.2s, box-shadow 0.25s;
+    }
+    .stack-tile:hover {
+      transform: translateY(-4px) scale(1.03); border-color: rgba(79, 70, 229, 0.38);
+      box-shadow: 0 14px 26px -12px rgba(79, 70, 229, 0.24);
+    }
+    .stack-glyph {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800;
+    }
+    .stack-tile strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .stack-tile span { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .stack-next-panel {
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: linear-gradient(155deg, #13131b, #1e1e2b); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 50px -18px rgba(18, 18, 23, 0.42);
+    }
+    .stack-kicker.next { color: #6ee7b7; }
+    .stack-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
+      display: inline-block; animation: pulse 1.8s infinite;
+    }
+    .stack-next-tag {
+      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; color: #a5b4fc;
+      background: rgba(129, 140, 248, 0.14); border: 1px solid rgba(129, 140, 248, 0.25);
+    }
+    .stack-next-list { display: flex; flex-direction: column; gap: 10px; }
+    .stack-next-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border-radius: 16px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s var(--spring), background 0.2s, border-color 0.2s;
+    }
+    .stack-next-item:hover {
+      transform: translateX(4px); background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(110, 231, 183, 0.4);
+    }
+    .stack-next-glyph {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; border: 1.5px dashed;
+      font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800;
+    }
+    .stack-next-item strong { display: block; font-size: 14px; font-weight: 800; color: #fff; }
+    .stack-next-item span { font-size: 11.5px; color: rgba(255, 255, 255, 0.7); }
+    .stack-next-foot {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(255, 255, 255, 0.56);
+      line-height: 1.45;
     }
 
     /* SECTION 3: SPACIOUS 3D ARCHITECTURE PIPELINE + LIVE TRACE BEAM */
