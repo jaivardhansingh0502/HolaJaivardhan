@@ -182,23 +182,33 @@ const TOPICS: KnowledgeTopic[] = [
       ["first sem", 6],
       ["second sem", 6],
       ["third sem", 6],
-      ["fourth sem", 5]
+      ["fourth sem", 5],
+      ["subjects", 6],
+      ["subject", 5],
+      ["courses", 6],
+      ["coursework", 6],
+      ["daa", 5],
+      ["dbms", 5],
+      ["coa", 5]
     ],
     jumpTo: () => ({ id: "academics", label: "View 07 / Academics" }),
     render: (q) => {
       const D = PORTFOLIO_DATA;
       const l = q.toLowerCase();
       if (l.includes("1") || l.includes("first")) {
-        return `In <strong>First Semester (Sem 01)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.41 / 10.00</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
+        return `In <strong>First Semester (Sem 01)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.41 / 10.00</strong> — subjects: <strong>Engg Maths, Chemistry, Basic Electronics</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
       }
       if (l.includes("2") || l.includes("second")) {
-        return `In <strong>Second Semester (Sem 02)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.40 / 10.00</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
+        return `In <strong>Second Semester (Sem 02)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.40 / 10.00</strong> — subjects: <strong>Engg Maths 2, Physics, C Programming</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
       }
       if (l.includes("3") || l.includes("third")) {
-        return `In <strong>Third Semester (Sem 03)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.38 / 10.00</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
+        return `In <strong>Third Semester (Sem 03)</strong> at ${D.college.name}, Jaivardhan scored <strong>9.38 / 10.00</strong> — core subjects: <strong>DSA, COA, Maths for CS, Discrete Math</strong> (Mean across Sem 1–3: <strong>${D.academics.cumulative}</strong>).`;
+      }
+      if (l.includes("4") || l.includes("fourth") || l.includes("daa") || l.includes("dbms")) {
+        return `In <strong>Fourth Semester (Ongoing)</strong> at ${D.college.name}, Jaivardhan is studying <strong>DAA, DBMS &amp; OS</strong> alongside building MathBridge AI.`;
       }
       const list = D.academics.semesters.map((s) => `<strong>${s.label}:</strong> ${s.cgpa.toFixed(2)}`).join(" • ");
-      return `<strong>Academics (${D.college.name} — ${D.college.degree}):</strong> Mean CGPA <strong>${D.academics.cumulative} / 10.00</strong> (${list}), with <strong>4th Semester currently ongoing</strong>.`;
+      return `<strong>Academics (${D.college.name} — ${D.college.degree}):</strong> Mean CGPA <strong>${D.academics.cumulative} / 10.00</strong> (${list}), currently in <strong>4th Semester</strong> studying <strong>DAA, DBMS &amp; OS</strong> (after Sem 3: DSA, COA, Maths for CS, Discrete Math).`;
     }
   },
   {
