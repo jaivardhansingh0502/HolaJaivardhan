@@ -24,8 +24,8 @@ const SEM_CARDS: SemCardItem[] = [
     teaser: "Engg Maths • Chem • Basic Electronics",
     courses: ["Engg Maths", "Chemistry", "Basic Electronics"],
     note: "Started strong with engineering math, chemistry, and circuits while surviving 8 AM labs.",
-    x: 44,
-    y: 34
+    x: 56,
+    y: 27.5
   },
   {
     id: "sem2",
@@ -35,8 +35,8 @@ const SEM_CARDS: SemCardItem[] = [
     teaser: "Engg Maths 2 • Physics • C",
     courses: ["Engg Maths 2", "Physics", "C Programming"],
     note: "First real dive into C programming alongside Engg Maths 2 and physics.",
-    x: 136,
-    y: 41
+    x: 144,
+    y: 27.6
   },
   {
     id: "sem3",
@@ -46,8 +46,8 @@ const SEM_CARDS: SemCardItem[] = [
     teaser: "DSA • COA • Maths for CS • Discrete",
     courses: ["DSA", "COA", "Maths for CS", "Discrete Math"],
     note: "Core CS foundations — Data Structures, Computer Architecture & Discrete Math.",
-    x: 228,
-    y: 52
+    x: 232,
+    y: 27.7
   },
   {
     id: "sem4",
@@ -58,7 +58,7 @@ const SEM_CARDS: SemCardItem[] = [
     courses: ["DAA", "DBMS", "OS"],
     note: "Deep in Algorithms, Database Internals, and Operating Systems right now.",
     x: 320,
-    y: 36,
+    y: 27.5,
     live: true
   }
 ];
@@ -147,23 +147,26 @@ export function AcademicsSection() {
                 </linearGradient>
               </defs>
 
-              <line x1="20" y1="24" x2="344" y2="24" className="acad-grid-line" />
-              <line x1="20" y1="54" x2="344" y2="54" className="acad-grid-line" />
-              <line x1="20" y1="84" x2="344" y2="84" className="acad-grid-line" />
+              <line x1="28" y1="24" x2="348" y2="24" className="acad-grid-line" />
+              <line x1="28" y1="54" x2="348" y2="54" className="acad-grid-line" />
+              <line x1="28" y1="84" x2="348" y2="84" className="acad-grid-line" />
+              <text x="10" y="27" fill="rgba(255,255,255,0.42)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">10</text>
+              <text x="15" y="57" fill="rgba(255,255,255,0.42)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">5</text>
+              <text x="15" y="87" fill="rgba(255,255,255,0.42)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">0</text>
 
               <path
-                d="M 44 34 C 90 36, 90 40, 136 41 C 182 42, 182 51, 228 52 L 228 94 L 44 94 Z"
+                d="M 56 27.5 L 144 27.6 L 232 27.7 L 232 84 L 56 84 Z"
                 fill="url(#acadCurveFill)"
               />
               <path
-                d="M 44 34 C 90 36, 90 40, 136 41 C 182 42, 182 51, 228 52"
+                d="M 56 27.5 Q 100 27.55 144 27.6 T 232 27.7"
                 fill="none"
                 stroke="url(#acadCurveStroke)"
                 strokeWidth="3.2"
                 strokeLinecap="round"
               />
               <path
-                d="M 228 52 C 274 52, 274 37, 320 36"
+                d="M 232 27.7 Q 276 27.6 320 27.5"
                 fill="none"
                 stroke="#10b981"
                 strokeWidth="2.4"
