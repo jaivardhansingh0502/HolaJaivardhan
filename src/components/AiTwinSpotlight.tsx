@@ -23,6 +23,7 @@ const PROMPT_CHIPS = [
   ["Gambit Engine", "Explain Gambit chess engine architecture"],
   ["MathBridge AI", "What is he building in MathBridge AI?"],
   ["J.A.R.V.I.S.", "Explain J.A.R.V.I.S. Mark VII"],
+  ["Hackathons", "Tell me about his SIH, SBI IdeationX and GDG hackathons"],
   ["CodeBIT", "Tell me about upcoming CodeBIT"],
   ["LeetCode & GitHub", "Show his LeetCode streak and GitHub stats"],
   ["Hobbies & Photos", "What are Jaivardhan's hobbies from his photos and games?"],

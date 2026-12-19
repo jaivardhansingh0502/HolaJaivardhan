@@ -448,7 +448,7 @@ export function CodingProof() {
 
   return (
     <section className="section" id="proof">
-      <div className="sec-tag">05 / Real-Time Coding Proof</div>
+      <div className="sec-tag">06 / Real-Time Coding Proof</div>
       <h2 className="sec-title">
         Live GitHub &amp; LeetCode <span className="serif">heatmaps.</span>
       </h2>

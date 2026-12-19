@@ -59,7 +59,7 @@ export function AcademicsSection() {
 
   return (
     <section className="section" id="academics">
-      <div className="sec-tag">06 / Academics • {college.name}</div>
+      <div className="sec-tag">07 / Academics • {college.name}</div>
       <h2 className="sec-title">
         Are you an <span className="serif">academic nerd</span>?
       </h2>

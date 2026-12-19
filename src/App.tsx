@@ -9,6 +9,7 @@ import { DotBackground } from "./components/DotBackground";
 import { FinaleContact } from "./components/FinaleContact";
 import { FloatingDock } from "./components/FloatingDock";
 import { GameBreak } from "./components/GameBreak";
+import { HackathonsSection } from "./components/HackathonsSection";
 import { IntroStackDeck } from "./components/IntroStackDeck";
 import { LiveSandboxes } from "./components/LiveSandboxes";
 import { PhotoShowcase } from "./components/PhotoShowcase";
@@ -169,6 +170,7 @@ export function App() {
       />
       <Pipeline3D />
       <LiveSandboxes activeIdx={activeAppIdx} onSelectApp={handleSelectApp} onAskSpotlight={askSpotlight} />
+      <HackathonsSection />
       <CodingProof />
       <AcademicsSection />
       <PhotoShowcase />

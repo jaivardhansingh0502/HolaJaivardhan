@@ -111,7 +111,9 @@ const TOPICS: KnowledgeTopic[] = [
     id: "bio",
     terms: [
       ["bio", 5],
-      ["about", 4],
+      ["about", 2],
+      ["about jaivardhan", 6],
+      ["about him", 5],
       ["who is", 5],
       ["who are", 3],
       ["introduce", 5],
@@ -158,7 +160,7 @@ const TOPICS: KnowledgeTopic[] = [
     jumpTo: () => ({ id: "current", label: "View Current Sprint" }),
     render: () => {
       const D = PORTFOLIO_DATA;
-      return `<strong>Current Status (${D.name}):</strong><br/>• <strong>Academic:</strong> <strong>${D.college.semester} ${D.college.degree}</strong> at ${D.college.name} (<strong>${D.academics.cumulative} CGPA</strong> across Sem 1–3)<br/>• <strong>Roles:</strong> <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems)<br/>• <strong>Active Build:</strong> Co-developing <strong>MathBridge AI</strong> with <strong>Priyansh Tiwari</strong> (SymPy + 2,812 passing tests)<br/>• <strong>Connect:</strong> Arrange a 1:1 call in <strong>09 / Let's Connect</strong> or reach out via <code>${D.email}</code>.`;
+      return `<strong>Current Status (${D.name}):</strong><br/>• <strong>Academic:</strong> <strong>${D.college.semester} ${D.college.degree}</strong> at ${D.college.name} (<strong>${D.academics.cumulative} CGPA</strong> across Sem 1–3)<br/>• <strong>Roles:</strong> <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems)<br/>• <strong>Active Build:</strong> Co-developing <strong>MathBridge AI</strong> with <strong>Priyansh Tiwari</strong> (SymPy + 2,812 passing tests)<br/>• <strong>Connect:</strong> Arrange a 1:1 call in <strong>10 / Let's Connect</strong> or reach out via <code>${D.email}</code>.`;
     }
   },
   {
@@ -182,7 +184,7 @@ const TOPICS: KnowledgeTopic[] = [
       ["third sem", 6],
       ["fourth sem", 5]
     ],
-    jumpTo: () => ({ id: "academics", label: "View 06 / Academics" }),
+    jumpTo: () => ({ id: "academics", label: "View 07 / Academics" }),
     render: (q) => {
       const D = PORTFOLIO_DATA;
       const l = q.toLowerCase();
@@ -331,6 +333,55 @@ const TOPICS: KnowledgeTopic[] = [
     }
   },
   {
+    id: "hackathons",
+    terms: [
+      ["skillsync", 12],
+      ["skill sync", 12],
+      ["hackathon", 8],
+      ["hackathons", 8],
+      ["hacakthon", 8],
+      ["experience", 7],
+      ["gdg", 7],
+      ["sih", 8],
+      ["sih26123", 8],
+      ["robomess", 12],
+      ["robo-mess", 12],
+      ["amr", 6],
+      ["cbba", 6],
+      ["orca", 6],
+      ["sbi", 7],
+      ["ideationx", 8],
+      ["jeevan360", 12],
+      ["jeevan 360", 12],
+      ["insurance", 6]
+    ],
+    jumpTo: () => ({ id: "hackathons", label: "View 05 / Hackathons" }),
+    render: (q) => {
+      const l = q.toLowerCase();
+      const H = PORTFOLIO_DATA.hackathons;
+      const isRobo = /robo|sih|amr|cbba|orca/.test(l);
+      const isJeevan = /jeevan|sbi|ideation|insurance/.test(l);
+      const isSkillSync = /skill\s*sync|gdg/.test(l);
+      const matches = [isRobo, isJeevan, isSkillSync].filter(Boolean).length;
+      const pick =
+        matches === 1
+          ? isRobo
+            ? H.find((x) => x.id === "robomess")
+            : isJeevan
+              ? H.find((x) => x.id === "jeevan360")
+              : H.find((x) => x.id === "skillsync")
+          : null;
+      if (pick) {
+        return `<strong>${pick.event} — ${pick.title}</strong> (${pick.subtitle}):<br/>${pick.summary}<br/>• <strong>Highlights:</strong> ${pick.highlights.join("; ")}<br/>• <a href="${pick.liveUrl}" target="_blank" rel="noopener noreferrer">${pick.liveLabel}</a> • <a href="${pick.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>`;
+      }
+      const list = H.map(
+        (h, i) =>
+          `${i + 1}) <strong>${h.title}</strong> (${h.event}) — ${h.subtitle} • <a href="${h.liveUrl}" target="_blank" rel="noopener noreferrer">${h.liveLabel}</a> (<a href="${h.repoUrl}" target="_blank" rel="noopener noreferrer">Repo ↗</a>)`
+      ).join("<br/>");
+      return `<strong>Hackathons &amp; Experience (05):</strong><br/>${list}`;
+    }
+  },
+  {
     id: "leetcode",
     terms: [
       ["leetcode", 7],
@@ -348,7 +399,7 @@ const TOPICS: KnowledgeTopic[] = [
       ["topics", 4],
       ["algorithm", 3]
     ],
-    jumpTo: () => ({ id: "proof", label: "View 05 / Coding Proof" }),
+    jumpTo: () => ({ id: "proof", label: "View 06 / Coding Proof" }),
     render: (_q, live) => {
       const L = PORTFOLIO_DATA.leetcode;
       return `<strong>LeetCode (<a href="${L.profileUrl}" target="_blank" rel="noopener noreferrer">@${L.username} ↗</a>):</strong> <strong>${live.lcSolved} solved</strong> (${live.lcEasy} Easy / ${live.lcMed} Medium / ${live.lcHard} Hard in C++) • <strong>${live.lcStreak}-day current streak</strong> • <strong>${live.lcActiveDays} all-time active days</strong> • Global Rank <strong>#${live.lcRank.toLocaleString()}</strong>.<br/>Latest accepted: ${live.lcRecent.join(", ")}.`;
@@ -367,7 +418,7 @@ const TOPICS: KnowledgeTopic[] = [
       ["repos", 4],
       ["holajaivardhan", 6]
     ],
-    jumpTo: () => ({ id: "proof", label: "View 05 / Coding Proof" }),
+    jumpTo: () => ({ id: "proof", label: "View 06 / Coding Proof" }),
     render: (_q, live) => {
       const G = PORTFOLIO_DATA.github;
       return `<strong>GitHub (<a href="${G.profileUrl}" target="_blank" rel="noopener noreferrer">@${G.username} ↗</a>):</strong> <strong>${live.ghTotal1Y} contributions (1Y)</strong> across <strong>${live.ghActiveDays} active days</strong> (${live.ghStreak}-day current streak) • <strong>${live.repoCount} public repos</strong> &amp; <strong>${live.starsCount} ★</strong>. Recent active repos: ${live.ghTopRepos.join(", ")}.`;
@@ -404,7 +455,7 @@ const TOPICS: KnowledgeTopic[] = [
       ["canopy", 5],
       ["twilight", 5]
     ],
-    jumpTo: () => ({ id: "photos", label: "Open 07 / Photography" }),
+    jumpTo: () => ({ id: "photos", label: "Open 08 / Photography" }),
     render: (q, live) => {
       const D = PORTFOLIO_DATA;
       const l = q.toLowerCase();
@@ -412,9 +463,9 @@ const TOPICS: KnowledgeTopic[] = [
       const photoLines = D.photos.map((p) => `<strong>${p.title}</strong> (${p.exif})`).join(", ");
       const isHobbyQuery = /hob|interest|passion|for fun|free\s*time|spare|weekend|afk|off the clock/.test(l);
       if (isHobbyQuery) {
-        return `<strong>Jaivardhan's Hobbies (from ${D.name}'s portfolio):</strong><br/>• <strong>Photography (07 / Away From Keyboard):</strong> ${D.photos.length} twilight &amp; nocturnal shots — ${photoLines}. More behind-the-scenes shots on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">Instagram (${D.socials.instagram.handle}) ↗</a><br/>• <strong>Chess &amp; Strategy Games:</strong> Built <strong>${gambit.title}</strong> in C++ from scratch (<a href="${D.games.gambitLiveUrl}" target="_blank" rel="noopener noreferrer">Play Live ↗</a>) + <strong>Cyber Stone • Paper • Scissor</strong> in 08 / Game Break (<a href="${D.games.rpsRepoUrl}" target="_blank" rel="noopener noreferrer">Repo ↗</a>)<br/>• <strong>Daily Problem Solving &amp; Music:</strong> Maintaining a <strong>${live.lcStreak}-day LeetCode streak</strong> (${live.lcSolved} C++ solves) and curating late-night lo-fi tracks (<em>Sunsetz</em> in Jarvis).`;
+        return `<strong>Jaivardhan's Hobbies (from ${D.name}'s portfolio):</strong><br/>• <strong>Photography (08 / Away From Keyboard):</strong> ${D.photos.length} twilight &amp; nocturnal shots — ${photoLines}. More behind-the-scenes shots on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">Instagram (${D.socials.instagram.handle}) ↗</a><br/>• <strong>Chess &amp; Strategy Games:</strong> Built <strong>${gambit.title}</strong> in C++ from scratch (<a href="${D.games.gambitLiveUrl}" target="_blank" rel="noopener noreferrer">Play Live ↗</a>) + <strong>Cyber Stone • Paper • Scissor</strong> in 09 / Game Break (<a href="${D.games.rpsRepoUrl}" target="_blank" rel="noopener noreferrer">Repo ↗</a>)<br/>• <strong>Daily Problem Solving &amp; Music:</strong> Maintaining a <strong>${live.lcStreak}-day LeetCode streak</strong> (${live.lcSolved} C++ solves) and curating late-night lo-fi tracks (<em>Sunsetz</em> in Jarvis).`;
       }
-      return `<strong>07 / Away From Keyboard (${D.photos.length} shots):</strong> Jaivardhan shoots twilight &amp; low-light photography — ${photoLines}. Switch between <strong>Shutter Slices</strong> &amp; <strong>Cursor Photo Trail</strong>, or see more on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>.`;
+      return `<strong>08 / Away From Keyboard (${D.photos.length} shots):</strong> Jaivardhan shoots twilight &amp; low-light photography — ${photoLines}. Switch between <strong>Shutter Slices</strong> &amp; <strong>Cursor Photo Trail</strong>, or see more on <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>.`;
     }
   },
   {
@@ -430,10 +481,10 @@ const TOPICS: KnowledgeTopic[] = [
       ["rps", 6],
       ["puzzle", 5]
     ],
-    jumpTo: () => ({ id: "games", label: "Jump to 08 / Game Break" }),
+    jumpTo: () => ({ id: "games", label: "Jump to 09 / Game Break" }),
     render: () => {
       const G = PORTFOLIO_DATA.games;
-      return `Head to <strong>08 / Game Break</strong> to play <strong>Cyber Stone • Paper • Scissor</strong> (<a href="${G.rpsRepoUrl}" target="_blank" rel="noopener noreferrer">repo ↗</a>), solve the <strong>Gambit Mate-in-1 puzzle</strong>, or play full chess on <a href="${G.gambitLiveUrl}" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>!`;
+      return `Head to <strong>09 / Game Break</strong> to play <strong>Cyber Stone • Paper • Scissor</strong> (<a href="${G.rpsRepoUrl}" target="_blank" rel="noopener noreferrer">repo ↗</a>), solve the <strong>Gambit Mate-in-1 puzzle</strong>, or play full chess on <a href="${G.gambitLiveUrl}" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>!`;
     }
   },
   {
@@ -466,7 +517,7 @@ const TOPICS: KnowledgeTopic[] = [
     jumpTo: () => ({ id: "contact", label: "Arrange Meet / Connect" }),
     render: () => {
       const D = PORTFOLIO_DATA;
-      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>1:1 Meet:</strong> Click <strong>Arrange a Meet</strong> in section 09 to pick an IST slot &amp; export Google Calendar / <code>.ics</code><br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a> • <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
+      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>1:1 Meet:</strong> Click <strong>Arrange a Meet</strong> in section 10 to pick an IST slot &amp; export Google Calendar / <code>.ics</code><br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a> • <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
     }
   }
 ];
@@ -499,6 +550,9 @@ function withinOneEdit(a: string, b: string): boolean {
 function scoreTopic(lowerQ: string, words: string[], topic: KnowledgeTopic): number {
   let score = 0;
   for (const [term, weight] of topic.terms) {
+    if (topic.id === "skills" && (term === "skill" || term === "skills") && /skill\s*sync/.test(lowerQ)) {
+      continue;
+    }
     if (term.length <= 3) {
       const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
       if (re.test(lowerQ)) score += weight;

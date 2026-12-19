@@ -95,7 +95,23 @@ export interface PortfolioData {
     cumulative: string;
     semesters: Array<{ id: string; label: string; tag: string; cgpa: number }>;
   };
+  hackathons: HackathonItem[];
   photos: PhotoItem[];
+}
+
+export interface HackathonItem {
+  id: string;
+  event: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  repoUrl: string;
+  liveUrl: string;
+  liveLabel: string;
+  accent: string;
 }
 
 export const PORTFOLIO_DATA: PortfolioData = {
@@ -259,6 +275,65 @@ export const PORTFOLIO_DATA: PortfolioData = {
       { id: "sem3", label: "Sem 03", tag: "Third Semester", cgpa: 9.38 }
     ]
   },
+  hackathons: [
+    {
+      id: "skillsync",
+      event: "GDG on Campus Hackathon",
+      title: "SkillSync",
+      subtitle: "Student Team Matchmaking & Collab HUD",
+      badge: "Live GH Pages",
+      summary:
+        "Next-gen student collaboration platform powered by smart skill, interest, and availability matching with a game-inspired interactive UI for forming balanced hackathon teams.",
+      highlights: [
+        "Matches teammates by skills, interests & availability before collaboration starts",
+        "Game-inspired interactive dashboard UI with player profiles, animations & theme switch",
+        "Firebase Google Sign-In authentication with personalized HUD & fast MVP setup"
+      ],
+      stack: ["JavaScript", "HTML5 / CSS3", "Firebase Auth", "GitHub Pages"],
+      repoUrl: "https://github.com/theharshitsharma2005-art/skillsync",
+      liveUrl: "https://theharshitsharma2005-art.github.io/skillsync/",
+      liveLabel: "GH Pages Demo ↗",
+      accent: "var(--mint)"
+    },
+    {
+      id: "robomess",
+      event: "Smart India Hackathon 2026 • SIH26123",
+      title: "ROBOMESS",
+      subtitle: "Edge-AI AMR Warehouse Fleet Coordination",
+      badge: "SIH26123 • Live GH Pages",
+      summary:
+        "Decentralized fleet coordination & digital twin platform for Autonomous Mobile Robots (AMRs) in smart fulfillment centers—eliminating cloud latency & aisle deadlocks.",
+      highlights: [
+        "Live 28×18 autonomous aisle simulation coordinating 5 AMRs, racks & charging pads",
+        "CBBA decentralized task auctioning + CBS & Space-Time A* conflict-free MAPF routing",
+        "50Hz ORCA reciprocal velocity-obstacle collision evasion & Jetson/PyTorch edge pipeline"
+      ],
+      stack: ["TypeScript", "JavaScript", "CBBA + CBS/A*", "ORCA 50Hz", "GitHub Pages"],
+      repoUrl: "https://github.com/jaivardhansingh0502/robo-mess-dashboard",
+      liveUrl: "https://jaivardhansingh0502.github.io/robo-mess-dashboard/",
+      liveLabel: "GH Pages Live ↗",
+      accent: "var(--indigo)"
+    },
+    {
+      id: "jeevan360",
+      event: "SBI Life IdeationX 3.0",
+      title: "Jeevan360",
+      subtitle: "Affordability-Aware Insurance Readiness",
+      badge: "Fintech Prototype • Live",
+      summary:
+        "Life insurance premium-readiness platform built for India's irregular-income workforce ('Income changes. Protection shouldn't.')—adapting weekly set-asides ahead of due dates.",
+      highlights: [
+        "Adaptive Pacing Engine (APE) applying a 30% safe limit & pausing at ₹0 during slow weeks",
+        "Early shortfall alerts & proportional recovery paths without altering policy contracts",
+        "Dual Customer Command Center & Insurer Intelligence Dashboard with SQL analytics"
+      ],
+      stack: ["TypeScript", "PLpgSQL", "Adaptive Pacing", "Vercel"],
+      repoUrl: "https://github.com/Priyansh2006-pt/Jeevan360",
+      liveUrl: "https://jeevan-360.vercel.app",
+      liveLabel: "Live Prototype ↗",
+      accent: "var(--coral)"
+    }
+  ],
   photos: [
     { src: "assets/photo-moon-star.jpg", title: "Crescent Moon & Star", exif: "Twilight Sky", frame: "01" },
     { src: "assets/photo-dusk-signal.jpg", title: "Red Light at Dusk (57s)", exif: "Street • Twilight", frame: "02" },
