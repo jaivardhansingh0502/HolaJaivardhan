@@ -86,6 +86,10 @@ export interface PortfolioData {
     linkedin: { label: string; handle: string; url: string };
     instagram: { label: string; handle: string; url: string };
   };
+  academics: {
+    cumulative: string;
+    semesters: Array<{ id: string; label: string; tag: string; cgpa: number }>;
+  };
   photos: PhotoItem[];
 }
 
@@ -236,6 +240,14 @@ export const PORTFOLIO_DATA: PortfolioData = {
       handle: "@jaivardhansingh05",
       url: "https://www.instagram.com/jaivardhansingh05/"
     }
+  },
+  academics: {
+    cumulative: "9.40",
+    semesters: [
+      { id: "sem1", label: "Sem 01", tag: "First Semester", cgpa: 9.41 },
+      { id: "sem2", label: "Sem 02", tag: "Second Semester", cgpa: 9.4 },
+      { id: "sem3", label: "Sem 03", tag: "Third Semester", cgpa: 9.38 }
+    ]
   },
   photos: [
     { src: "assets/photo-moon-star.jpg", title: "Crescent Moon & Star", exif: "Twilight Sky", frame: "01" },

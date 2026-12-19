@@ -51,7 +51,7 @@ export function GameBreak() {
     <section className="section" id="games">
       <div className="photo-toolbar">
         <div>
-          <div className="sec-tag">07 / Game Break</div>
+          <div className="sec-tag">08 / Game Break</div>
           <h2 className="sec-title" style={{ marginBottom: 8 }}>
             Getting bored? Play a <span className="serif">game</span> built by me.
           </h2>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AiTwinSpotlight, buildTwinReply, type SpotMessage } from "./components/AiTwinSpotlight";
+import { AcademicsSection } from "./components/AcademicsSection";
 import { BentoVault } from "./components/BentoVault";
 import { BitCampusHero } from "./components/BitCampusHero";
 import { CodingProof } from "./components/CodingProof";
@@ -23,9 +24,10 @@ const CHAPTERS: Array<[string, string]> = [
   ["explode", "03 3D Stack"],
   ["apps", "04 Sandboxes"],
   ["proof", "05 Coding Proof"],
-  ["photos", "06 Photos"],
-  ["games", "07 Games"],
-  ["contact", "08 Connect"]
+  ["academics", "06 Academics"],
+  ["photos", "07 Photos"],
+  ["games", "08 Games"],
+  ["contact", "09 Connect"]
 ];
 
 export function App() {
@@ -224,6 +226,7 @@ export function App() {
       <Pipeline3D />
       <LiveSandboxes activeIdx={activeAppIdx} onSelectApp={handleSelectApp} onAskSpotlight={askSpotlight} />
       <CodingProof />
+      <AcademicsSection />
       <PhotoShowcase />
       <GameBreak />
       <FinaleContact

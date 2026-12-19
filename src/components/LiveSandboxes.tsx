@@ -351,6 +351,8 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
         projects: "apps",
         apps: "apps",
         proof: "proof",
+        academics: "academics",
+        cgpa: "academics",
         photos: "photos",
         games: "games",
         contact: "contact"
@@ -399,6 +401,11 @@ export function LiveSandboxes({ activeIdx, onSelectApp, onAskSpotlight }: LiveSa
     if (lc.includes("gambit") || lc.includes("chess")) {
       setJState("INTEL READY");
       appendJLog("ok", "♟️ Gambit Engine is Jaivardhan's C++ chess engine live at jaivardhansingh0502.github.io/gambit-engine/.");
+      return;
+    }
+    if (lc.includes("cgpa") || lc.includes("gpa") || lc.includes("academic") || lc.includes("sem")) {
+      setJState("INTEL READY");
+      appendJLog("ok", "🎓 BIT Mesra CGPA → Sem 1: 9.41 • Sem 2: 9.40 • Sem 3: 9.38 (Mean: 9.40 / 10.00).");
       return;
     }
     if (lc.includes("jaivardhan") || lc.includes("intern") || lc.includes("codebit")) {

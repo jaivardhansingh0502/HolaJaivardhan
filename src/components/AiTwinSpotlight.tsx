@@ -27,6 +27,9 @@ export function buildTwinReply(q: string): string {
   if (l.includes("game") || l.includes("bored") || l.includes("stone") || l.includes("paper")) {
     return `Scroll to <strong>07 / Game Break</strong> to play Cyber Stone-Paper-Scissors or try the Gambit Mate-in-1 puzzle, or launch full Gambit on GitHub Pages!`;
   }
+  if (l.includes("cgpa") || l.includes("gpa") || l.includes("grade") || l.includes("academic") || l.includes("sem") || l.includes("marks")) {
+    return `Jaivardhan holds a <strong>${D.academics.cumulative} CGPA</strong> trajectory at <strong>${D.college.name}</strong> — <strong>Sem 1: 9.41</strong>, <strong>Sem 2: 9.40</strong>, and <strong>Sem 3: 9.38</strong> (currently in 4th Semester B.Tech CSE).`;
+  }
   if (l.includes("leetcode") || l.includes("commit") || l.includes("github") || l.includes("dsa") || l.includes("streak")) {
     return `<strong>${D.leetcode.solvedTotal} LeetCode problems</strong> solved (${D.leetcode.easy.solved} Easy / ${D.leetcode.medium.solved} Med / ${D.leetcode.hard.solved} Hard) with a <strong>${D.leetcode.currentStreak}-day current streak</strong> and <strong>${D.leetcode.totalActiveDays} all-time active days</strong> on <strong>${D.leetcode.username}</strong> + live GitHub profile <strong>@${D.github.username}</strong>.`;
   }
@@ -48,6 +51,7 @@ interface AiTwinSpotlightProps {
 
 const PROMPT_CHIPS = [
   ["BIT Mesra & Bio", "Tell me about BIT Mesra & his bio"],
+  ["CGPA & Academics", "What is his CGPA across semesters?"],
   ["Gambit Engine", "Tell me about Gambit chess engine"],
   ["MathBridge AI", "Tell me about MathBridge AI"],
   ["J.A.R.V.I.S.", "Tell me about Jarvis assistant"],

@@ -94,7 +94,7 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
           <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)" }}>Code + Camera ↗</span>
         </div>
         <div className="sec-tag" style={{ display: "block", width: "fit-content", margin: "0 auto 12px" }}>
-          08 / Let&apos;s Connect
+          09 / Let&apos;s Connect
         </div>
         <h2 className="sec-title" style={{ marginBottom: 12 }}>
           Open to <span className="serif">internships</span> &amp; collabs.

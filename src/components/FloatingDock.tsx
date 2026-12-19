@@ -13,6 +13,7 @@ const DOCK_ITEMS = [
   { icon: "✦", tip: "Ask AI Twin (⌘K)", action: "spotlight", dark: true },
   { icon: "⚡", tip: "Live Mini-Apps", action: "apps", dark: false },
   { icon: "🏆", tip: "LeetCode & Commits", action: "proof", dark: false },
+  { icon: "🎓", tip: "Academics (CGPA)", action: "academics", dark: false },
   { icon: "📸", tip: "My Photos", action: "photos", dark: false },
   { icon: "🎮", tip: "Play Games", action: "games", dark: false },
   { icon: "🙌", tip: "Pop Confetti", action: "clap", dark: false }
