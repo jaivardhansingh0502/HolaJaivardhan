@@ -23,12 +23,12 @@
       --wdth: 100;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: var(--font-serif);
       background: var(--bg);
       color: var(--ink);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       padding-bottom: 120px;
     }
@@ -1592,13 +1592,95 @@
       background: rgba(255,255,255,0.92);
     }
     @media (max-width: 820px) {
-      .preloader-curtain { padding: 0 20px 24px; }
-      .preloader-split { grid-template-columns: 1fr; gap: 14px; }
+      .preloader-curtain { padding: 0 18px 20px; overflow-y: auto; }
+      .preloader-split {
+        grid-template-columns: 1fr; gap: 12px; height: auto; min-height: 100svh;
+        align-content: center; padding: 52px 0 18px;
+      }
       .preloader-right-hang { order: -1; }
-      .preloader-string-svg { height: 34px; width: 120px; }
-      .preloader-hanging-frame { width: min(300px, 78vw); height: min(44vh, 360px); padding: 10px; }
-      .preloader-left-intro { align-items: center; text-align: center; justify-content: flex-start; padding-top: 6px; }
+      .preloader-string-svg { height: 28px; width: 110px; }
+      .preloader-hanging-frame { width: min(260px, 72vw); height: min(37vh, 300px); padding: 9px; border-radius: 20px; }
+      .preloader-left-intro { align-items: center; text-align: center; justify-content: flex-start; padding: 4px 0 0; }
+      .preloader-coord { margin-bottom: 10px; font-size: 10px; }
+      .preloader-split-title { font-size: clamp(30px, 9vw, 46px); margin-bottom: 10px; }
+      .preloader-split-desc { font-size: 13.5px; margin-bottom: 14px; }
       .preloader-bar-wrap { justify-content: center; }
+      .preloader-skip { top: 14px; right: 14px; bottom: auto; padding: 6px 11px; font-size: 11.5px; }
+    }
+
+    /* TOUCH & MOBILE RESPONSIVE POLISH */
+    @media (hover: none), (pointer: coarse) {
+      .pop-surface:hover,
+      .story-card:hover,
+      .stack-tile:hover,
+      .stack-next-item:hover,
+      .social-pill-card:hover,
+      .gh-stat-box:hover {
+        transform: none !important;
+      }
+      .pop-surface:hover::after { opacity: 0; }
+      .gh-cell:hover { transform: none; box-shadow: none; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding-bottom: 94px; }
+      .hero { min-height: 100svh; padding: 72px 18px 92px; }
+      .hero h1 { font-size: clamp(36px, 9.8vw, 54px); margin-bottom: 14px; }
+      .hero p { font-size: 15px; line-height: 1.55; margin-bottom: 20px; }
+      .hero-ctas { gap: 9px; }
+      .btn-primary, .btn-glass { padding: 12px 18px; font-size: 13px; }
+
+      .intro-cards-band { padding: 30px 16px 8px; }
+      .intro-stack-stage { height: 295px; }
+      .stack-intro-card { width: min(318px, 84vw); min-height: 206px; padding: 18px; }
+      .stack-intro-card[data-slot="1"] { transform: translate3d(20px, 18px, 0) rotate(3deg) scale(0.94); }
+      .stack-intro-card[data-slot="2"] { transform: translate3d(-20px, -16px, 0) rotate(-3.5deg) scale(0.9); }
+      .stack-intro-card[data-slot="3"] { transform: translate3d(-10px, 28px, 0) rotate(-1.5deg) scale(0.86); }
+
+      .section { padding: 48px 16px; }
+      .sec-title { font-size: clamp(28px, 8.2vw, 40px); margin-bottom: 10px; }
+      .sec-desc { font-size: 14.5px; line-height: 1.55; margin-bottom: 24px; }
+      .pop-float-tag { right: 14px; top: -11px; font-size: 10px; padding: 4px 10px; }
+
+      .explode-sticky { padding: 0; min-height: auto; }
+      .arch-layer { padding: 13px 15px; gap: 10px; }
+      .app-viewport { position: static; min-height: 340px; }
+      .vp-body { padding: 14px; }
+      .jarvis-cmd-row input { min-width: 0; width: 100%; }
+
+      .current-card,
+      .proof-card,
+      .hack-card,
+      .acad-ledger,
+      .socials-card,
+      .stack-core-panel,
+      .stack-next-panel,
+      .minor-projects-bar { padding: 20px 18px; }
+
+      .hm-wrap { padding: 10px; overflow-x: auto; }
+      .gh-grid { gap: 2.5px; min-width: 272px; }
+      .gh-stats-row { gap: 7px; }
+      .gh-stat-box { padding: 9px 8px; }
+      .gh-stat-box strong { font-size: 15px; }
+      .gh-stat-box span { font-size: 10px; }
+
+      .lc-row { font-size: 11.5px; padding: 8px 9px; }
+      .lc-row > span:first-child { min-width: 0; word-break: break-word; }
+
+      .shutter-stage { flex-direction: column; height: 500px; gap: 10px; }
+      .shutter-slice.active { flex: 3; }
+      .slice-pill { left: 10px; right: 10px; bottom: 10px; padding: 8px 12px; }
+      .slice-pill strong { font-size: 14px; }
+      .trail-pad { height: 290px; }
+
+      .social-pill-card { width: 100%; }
+      .contact-heading { font-size: clamp(26px, 7.5vw, 36px); margin-bottom: 14px; }
+      .contact-email-btn { font-size: clamp(16.5px, 4.5vw, 24px); }
+      .contact-left-pills .btn-glass { padding: 10px 14px; font-size: 12.5px; }
+
+      .spot-bg { padding: 4vh 12px 12px; }
+      .spot-body { max-height: 62vh; }
+      .resume-bg { padding: 12px; }
     }
 
     /* LIVE RESUME / CV MODAL + PRINT SHEET */
