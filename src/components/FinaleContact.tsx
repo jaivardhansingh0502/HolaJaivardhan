@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "../data/profile";
 import { playPop, scrollToSection } from "../utils/sound";
 
@@ -57,7 +57,6 @@ function getUpcomingIstDays(count = 5): MeetDay[] {
     const istDate = new Date(Date.now() + IST_OFFSET_MS + offset * 86_400_000);
     const dow = istDate.getUTCDay();
     offset += 1;
-    // Offer Mon-Sat slots cleanly
     if (dow === 0) continue;
     const year = istDate.getUTCFullYear();
     const month = istDate.getUTCMonth() + 1;
@@ -88,52 +87,76 @@ function getSlotUtcRange(day: MeetDay, slot: MeetTimeSlot, durationMin: number):
 }
 
 export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: FinaleContactProps) {
-  const cardRef = useRef<HTMLDivElement | null>(null);
   const clapBtnRef = useRef<HTMLButtonElement | null>(null);
 
+  // Left-panel interactive copy hint
+  const [copiedInline, setCopiedInline] = useState(false);
+
+  // Right-panel tab ("message" | "meet")
+  const [tab, setTab] = useState<"message" | "meet">("message");
+
+  // Direct message form state
+  const [senderName, setSenderName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [senderOrg, setSenderOrg] = useState("");
+  const [messageText, setMessageText] = useState("");
+  const [msgError, setMsgError] = useState<string | null>(null);
+  const [msgSent, setMsgSent] = useState(false);
+
+  // Meet scheduler state
   const upcomingDays = useMemo(() => getUpcomingIstDays(5), []);
-  const [meetOpen, setMeetOpen] = useState(false);
   const [topicId, setTopicId] = useState<string>(MEET_TOPICS[0].id);
   const [dayIso, setDayIso] = useState<string>(() => upcomingDays[0]?.iso ?? "");
   const [slotId, setSlotId] = useState<string>(MEET_TIME_SLOTS[3].id);
   const [guestName, setGuestName] = useState("");
-  const [guestEmail, setGuestEmail] = useState("");
   const [agenda, setAgenda] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [booked, setBooked] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const fin = cardRef.current;
-      if (!fin) return;
-      const fr = fin.getBoundingClientRect();
-      const fp = Math.max(0, Math.min(1, (window.innerHeight - fr.top) / (window.innerHeight * 0.65)));
-      fin.style.transform = `scale(${(0.84 + fp * 0.16).toFixed(3)}) translateY(${((1 - fp) * 40).toFixed(1)}px)`;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const { socials, email } = PORTFOLIO_DATA;
+  const { socials, email, college } = PORTFOLIO_DATA;
   const selectedTopic = MEET_TOPICS.find((t) => t.id === topicId) ?? MEET_TOPICS[0];
   const selectedDay = upcomingDays.find((d) => d.iso === dayIso) ?? upcomingDays[0];
   const selectedSlot = MEET_TIME_SLOTS.find((s) => s.id === slotId) ?? MEET_TIME_SLOTS[0];
 
-  const handleToggleMeet = () => {
-    playPop(meetOpen ? 500 : 660);
-    setMeetOpen((prev) => !prev);
-    setFormError(null);
+  const handleCopyClick = () => {
+    onCopyEmail();
+    setCopiedInline(true);
+    setTimeout(() => setCopiedInline(false), 2600);
+  };
+
+  const buildDirectMailto = () => {
+    const cleanName = senderName.trim() || "Visitor";
+    const orgPart = senderOrg.trim() ? ` (${senderOrg.trim()})` : "";
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${cleanName}${orgPart}`);
+    const body = encodeURIComponent(
+      `Hi Jaivardhan,\n\n${messageText.trim()}\n\n—\nFrom: ${cleanName}${orgPart}${senderEmail.trim() ? `\nReply-to: ${senderEmail.trim()}` : ""}`
+    );
+    return `mailto:${email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSendMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!senderName.trim()) {
+      setMsgError("Please enter your name.");
+      return;
+    }
+    if (senderEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim())) {
+      setMsgError("Please enter a valid email or leave it blank.");
+      return;
+    }
+    if (!messageText.trim()) {
+      setMsgError("Write a quick note about what you're building or hiring for.");
+      return;
+    }
+    setMsgError(null);
+    playPop(780);
+    setMsgSent(true);
   };
 
   const handleConfirmSlot = (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestName.trim()) {
       setFormError("Please enter your name so Jaivardhan knows who is booking.");
-      return;
-    }
-    if (guestEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.trim())) {
-      setFormError("Please enter a valid email address or leave it blank.");
       return;
     }
     setFormError(null);
@@ -150,7 +173,7 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
       `1:1 Meet arranged via jaivardhan.dev`,
       `Topic: ${selectedTopic.label} (${selectedTopic.durationMin} min)`,
       `Slot: ${selectedDay.weekday}, ${selectedDay.dateLabel} • ${selectedSlot.label} IST`,
-      `Guest: ${cleanName}${guestEmail.trim() ? ` (${guestEmail.trim()})` : ""}`,
+      `Guest: ${cleanName}`,
       `Agenda: ${cleanAgenda}`
     ].join("\n");
 
@@ -167,7 +190,7 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
       `Meet Request (${selectedDay.weekday}, ${selectedDay.dateLabel} • ${selectedSlot.label} IST) — ${cleanName}`
     );
     const mailBody = encodeURIComponent(
-      `Hi Jaivardhan,\n\nI'd like to arrange a ${selectedTopic.durationMin}-minute ${selectedTopic.label} call.\n\nPreferred Slot: ${selectedDay.weekday}, ${selectedDay.dateLabel} at ${selectedSlot.label} IST (UTC+5:30)\nName: ${cleanName}${guestEmail.trim() ? `\nReply Email: ${guestEmail.trim()}` : ""}\nAgenda: ${cleanAgenda}\n\nLooking forward to connecting!`
+      `Hi Jaivardhan,\n\nI'd like to arrange a ${selectedTopic.durationMin}-minute ${selectedTopic.label} call.\n\nPreferred Slot: ${selectedDay.weekday}, ${selectedDay.dateLabel} at ${selectedSlot.label} IST (UTC+5:30)\nName: ${cleanName}\nAgenda: ${cleanAgenda}\n\nLooking forward to connecting!`
     );
 
     return {
@@ -271,237 +294,309 @@ export function FinaleContact({ claps, onClap, onCopyEmail, onOpenSpotlight }: F
         </div>
       </article>
 
-      <div className="pop-surface finale-card" id="finaleCard" ref={cardRef}>
-        <div className="mini-avatar-stack" onClick={() => scrollToSection("photos")}>
-          <div className="thumbs">
-            <img src="assets/photo-moon-star.jpg" alt="Crescent Moon and Star" />
-            <img src="assets/photo-dusk-signal.jpg" alt="Red Light at Dusk" />
-            <img src="assets/photo-canopy.jpg" alt="Night Canopy Walk" />
-          </div>
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink)" }}>Code + Camera ↗</span>
-        </div>
-        <div className="sec-tag" style={{ display: "block", width: "fit-content", margin: "0 auto 12px" }}>
-          10 / Let&apos;s Connect
-        </div>
-        <h2 className="sec-title" style={{ marginBottom: 12 }}>
-          Open to <span className="serif">internships</span> &amp; collabs.
-        </h2>
-        <p style={{ color: "var(--muted)", maxWidth: 530, margin: "0 auto 24px", lineHeight: 1.6 }}>
-          4th semester B.Tech CSE at BIT Mesra. Send a confetti high-five, arrange a 1:1 meet slot, copy my email, or chat with my AI Twin!
-        </p>
-        <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            className="clap-btn"
-            id="clapBtn"
-            ref={clapBtnRef}
-            onClick={() => onClap(clapBtnRef.current)}
-          >
-            <span>🙌 High-Five</span>
-            <span id="clapCount" style={{ background: "#fff", padding: "4px 11px", borderRadius: 999, fontSize: 13 }}>
-              {claps}
-            </span>
-          </button>
-          <button type="button" className="btn-primary" onClick={onCopyEmail}>
-            Copy {PORTFOLIO_DATA.email}
-          </button>
-          <button
-            type="button"
-            id="meetSlotBtn"
-            className={`btn-glass meet-trigger-btn${meetOpen ? " is-open" : ""}`}
-            aria-expanded={meetOpen}
-            onClick={handleToggleMeet}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-            <span>{meetOpen ? "Hide Meet Scheduler" : "Arrange a Meet"}</span>
-          </button>
-          <button type="button" className="btn-glass" onClick={onOpenSpotlight}>
-            ✦ Open AI Twin (⌘K)
-          </button>
-        </div>
-
-        {meetOpen && (
-          <div className="meet-drawer" id="meetScheduler" role="region" aria-label="Arrange a 1:1 Meet Slot">
-            <div className="meet-drawer-head">
-              <div>
-                <span className="meet-pill-badge">1:1 Video Meet • IST (UTC+5:30)</span>
-                <h3>
-                  Grab a <span className="serif">Meet Slot</span>
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="meet-close-btn"
-                aria-label="Close Meet Scheduler"
-                onClick={() => setMeetOpen(false)}
-              >
-                ✕
-              </button>
+      <div className="contact-editorial-grid" id="finaleCard">
+        <div className="contact-left">
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 14 }}>
+            <div className="sec-tag" style={{ marginBottom: 0 }}>
+              10 / Let&apos;s Connect
             </div>
+            <div className="mini-avatar-stack" style={{ marginBottom: 0 }} onClick={() => scrollToSection("photos")}>
+              <div className="thumbs">
+                <img src="assets/photo-moon-star.jpg" alt="Crescent Moon and Star" />
+                <img src="assets/photo-dusk-signal.jpg" alt="Red Light at Dusk" />
+                <img src="assets/photo-canopy.jpg" alt="Night Canopy Walk" />
+              </div>
+              <span style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ink)" }}>Code + Camera ↗</span>
+            </div>
+          </div>
 
-            {!booked ? (
-              <form className="meet-form" onSubmit={handleConfirmSlot}>
-                <div className="meet-block">
-                  <span className="meet-label">01 / Topic &amp; Duration</span>
-                  <div className="meet-topic-grid">
-                    {MEET_TOPICS.map((topic) => (
-                      <button
-                        key={topic.id}
-                        type="button"
-                        className={`meet-choice${topic.id === topicId ? " active" : ""}`}
-                        onClick={() => {
-                          playPop(540);
-                          setTopicId(topic.id);
-                        }}
-                      >
-                        <strong>{topic.label}</strong>
-                        <span>{topic.durationMin} min • {topic.hint}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          <h2 className="contact-heading">
+            Open to <span className="serif">internships</span> &amp; collabs.
+          </h2>
 
-                <div className="meet-split">
-                  <div className="meet-block">
-                    <span className="meet-label">02 / Select Day (IST)</span>
-                    <div className="meet-day-grid">
-                      {upcomingDays.map((day) => (
-                        <button
-                          key={day.iso}
-                          type="button"
-                          className={`meet-day-chip${day.iso === dayIso ? " active" : ""}`}
-                          onClick={() => {
-                            playPop(580);
-                            setDayIso(day.iso);
-                          }}
-                        >
-                          <span className="meet-day-wk">{day.weekday}</span>
-                          <strong>{day.dateLabel}</strong>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+          <button type="button" className="contact-email-btn" onClick={handleCopyClick} aria-label="Copy email address">
+            <span>{email}</span>
+          </button>
+          <span className={`contact-copy-hint${copiedInline ? " is-copied" : ""}`}>
+            {copiedInline ? "✓ copied to clipboard" : "click to copy"}
+          </span>
 
-                  <div className="meet-block">
-                    <span className="meet-label">03 / Pick Time Slot</span>
-                    <div className="meet-time-grid">
-                      {MEET_TIME_SLOTS.map((slot) => (
-                        <button
-                          key={slot.id}
-                          type="button"
-                          className={`meet-time-chip${slot.id === slotId ? " active" : ""}`}
-                          onClick={() => {
-                            playPop(620);
-                            setSlotId(slot.id);
-                          }}
-                        >
-                          {slot.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+          <div className="contact-meta-list">
+            <p>{college.fullName}</p>
+            <p>Ranchi, Jharkhand, India</p>
+            <p>4th Sem B.Tech CSE • IST (UTC+5:30)</p>
+          </div>
 
-                <div className="meet-block">
-                  <span className="meet-label">04 / Your Details</span>
-                  <div className="meet-inputs">
+          <div className="contact-left-pills">
+            <button
+              type="button"
+              className="clap-btn contact-clap"
+              id="clapBtn"
+              ref={clapBtnRef}
+              onClick={() => onClap(clapBtnRef.current)}
+            >
+              <span>🙌 High-Five</span>
+              <span id="clapCount" className="contact-clap-count">
+                {claps}
+              </span>
+            </button>
+            <button type="button" className="btn-glass" onClick={onOpenSpotlight}>
+              ✦ AI Twin (⌘K)
+            </button>
+          </div>
+        </div>
+
+        <div className="contact-form-card">
+          <div className="contact-mode-bar">
+            <button
+              type="button"
+              className={`contact-mode-tab${tab === "message" ? " active" : ""}`}
+              onClick={() => {
+                playPop(560);
+                setTab("message");
+              }}
+            >
+              Send a message
+            </button>
+            <button
+              type="button"
+              id="meetSlotBtn"
+              className={`contact-mode-tab${tab === "meet" ? " active" : ""}`}
+              onClick={() => {
+                playPop(640);
+                setTab("meet");
+              }}
+            >
+              Arrange a meet
+            </button>
+          </div>
+
+          {tab === "message" ? (
+            !msgSent ? (
+              <form className="editorial-form" onSubmit={handleSendMessage}>
+                <div className="editorial-row-2">
+                  <label className="editorial-field">
+                    <span>your name</span>
                     <input
                       type="text"
-                      className="meet-input"
-                      placeholder="Your name *"
-                      value={guestName}
-                      onChange={(e) => setGuestName(e.target.value)}
-                      aria-label="Your name"
+                      placeholder="Full name"
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
                     />
+                  </label>
+                  <label className="editorial-field">
+                    <span>email</span>
                     <input
                       type="email"
-                      className="meet-input"
-                      placeholder="Your email (optional)"
-                      value={guestEmail}
-                      onChange={(e) => setGuestEmail(e.target.value)}
-                      aria-label="Your email"
+                      placeholder="you@company.com"
+                      value={senderEmail}
+                      onChange={(e) => setSenderEmail(e.target.value)}
                     />
-                  </div>
+                  </label>
+                </div>
+
+                <label className="editorial-field">
+                  <span>company / org</span>
                   <input
                     type="text"
-                    className="meet-input"
-                    placeholder="Quick note or agenda (e.g. SWE Intern chat, MathBridge collab)..."
-                    value={agenda}
-                    onChange={(e) => setAgenda(e.target.value)}
-                    aria-label="Meeting agenda"
-                    style={{ marginTop: 10 }}
+                    placeholder="Where are you from?"
+                    value={senderOrg}
+                    onChange={(e) => setSenderOrg(e.target.value)}
                   />
-                </div>
+                </label>
 
-                {formError && <p className="meet-error">{formError}</p>}
+                <label className="editorial-field">
+                  <span>message</span>
+                  <textarea
+                    rows={3}
+                    placeholder="What are you building?"
+                    value={messageText}
+                    onChange={(e) => setMessageText(e.target.value)}
+                  />
+                </label>
 
-                <div className="meet-footer">
-                  <span className="meet-summary-preview">
-                    {selectedDay?.weekday}, {selectedDay?.dateLabel} • {selectedSlot.label} IST ({selectedTopic.durationMin} min)
-                  </span>
-                  <button type="submit" className="btn-primary" id="confirmMeetBtn">
-                    Arrange Meet Slot →
-                  </button>
-                </div>
+                {msgError && <p className="meet-error">{msgError}</p>}
+
+                <button type="submit" className="editorial-submit-btn">
+                  <span>Send message</span>
+                  <span>→</span>
+                </button>
               </form>
             ) : (
-              <div className="meet-confirmed" id="meetConfirmed">
+              <div className="meet-confirmed">
                 <div className="meet-confirmed-badge">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
-                  <span>Meet Slot Prepared — Lock It In Below</span>
+                  <span>Message Draft Ready</span>
                 </div>
-                <h4>
-                  {selectedDay?.weekday}, {selectedDay?.dateLabel} at {selectedSlot.label} IST
-                </h4>
+                <h4>Thanks, {senderName.trim()}!</h4>
                 <p className="meet-confirmed-sub">
-                  {selectedTopic.label} ({selectedTopic.durationMin} min) with <strong>{guestName.trim()}</strong>. Add directly to Google Calendar (pre-adds <code>{email}</code>), download the <code>.ics</code> pass, or send the pre-filled email request.
+                  Open your mail app with this pre-filled note or switch to <strong>Arrange a meet</strong> to grab an IST slot directly.
                 </p>
-
-                {meetLinks && (
-                  <div className="meet-confirm-actions">
-                    <a
-                      href={meetLinks.gcalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                      style={{ textDecoration: "none" }}
-                    >
-                      Open Google Calendar Invite ↗
-                    </a>
-                    <a
-                      href={meetLinks.mailtoUrl}
-                      className="btn-glass"
-                      style={{ textDecoration: "none" }}
-                    >
-                      Send Meet Email ↗
-                    </a>
-                    <button type="button" className="btn-glass" onClick={handleDownloadIcs}>
-                      Download .ics
-                    </button>
+                <div className="meet-confirm-actions">
+                  <a href={buildDirectMailto()} className="btn-primary" style={{ textDecoration: "none" }}>
+                    Open Email Client ↗
+                  </a>
+                  <button
+                    type="button"
+                    className="btn-glass"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(
+                        `From: ${senderName} (${senderEmail || "no email"}) — ${senderOrg || "n/a"}\n\n${messageText}`
+                      );
+                      playPop(700);
+                    }}
+                  >
+                    Copy Note
+                  </button>
+                  <button
+                    type="button"
+                    className="meet-reset-btn"
+                    onClick={() => {
+                      playPop(520);
+                      setMsgSent(false);
+                    }}
+                  >
+                    Edit Message
+                  </button>
+                </div>
+              </div>
+            )
+          ) : !booked ? (
+            <form className="meet-form" id="meetScheduler" onSubmit={handleConfirmSlot}>
+              <div className="meet-block">
+                <span className="meet-label">01 / Topic &amp; Duration</span>
+                <div className="meet-topic-grid">
+                  {MEET_TOPICS.map((topic) => (
                     <button
+                      key={topic.id}
                       type="button"
-                      className="meet-reset-btn"
+                      className={`meet-choice${topic.id === topicId ? " active" : ""}`}
                       onClick={() => {
-                        playPop(520);
-                        setBooked(false);
+                        playPop(540);
+                        setTopicId(topic.id);
                       }}
                     >
-                      Change Slot
+                      <strong>{topic.label}</strong>
+                      <span>{topic.durationMin} min • {topic.hint}</span>
                     </button>
-                  </div>
-                )}
+                  ))}
+                </div>
               </div>
-            )}
-          </div>
-        )}
+
+              <div className="meet-block">
+                <span className="meet-label">02 / Day (IST)</span>
+                <div className="meet-day-grid">
+                  {upcomingDays.map((day) => (
+                    <button
+                      key={day.iso}
+                      type="button"
+                      className={`meet-day-chip${day.iso === dayIso ? " active" : ""}`}
+                      onClick={() => {
+                        playPop(580);
+                        setDayIso(day.iso);
+                      }}
+                    >
+                      <span className="meet-day-wk">{day.weekday}</span>
+                      <strong>{day.dateLabel}</strong>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="meet-block">
+                <span className="meet-label">03 / Slot (IST UTC+5:30)</span>
+                <div className="meet-time-grid">
+                  {MEET_TIME_SLOTS.map((slot) => (
+                    <button
+                      key={slot.id}
+                      type="button"
+                      className={`meet-time-chip${slot.id === slotId ? " active" : ""}`}
+                      onClick={() => {
+                        playPop(620);
+                        setSlotId(slot.id);
+                      }}
+                    >
+                      {slot.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="editorial-row-2">
+                <label className="editorial-field">
+                  <span>your name *</span>
+                  <input
+                    type="text"
+                    placeholder="Full name"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                  />
+                </label>
+                <label className="editorial-field">
+                  <span>agenda</span>
+                  <input
+                    type="text"
+                    placeholder="Intern role, collab..."
+                    value={agenda}
+                    onChange={(e) => setAgenda(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              {formError && <p className="meet-error">{formError}</p>}
+
+              <button type="submit" className="editorial-submit-btn" id="confirmMeetBtn">
+                <span>
+                  Arrange Meet • {selectedDay?.weekday}, {selectedDay?.dateLabel} ({selectedSlot.label})
+                </span>
+                <span>→</span>
+              </button>
+            </form>
+          ) : (
+            <div className="meet-confirmed" id="meetConfirmed">
+              <div className="meet-confirmed-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <span>Meet Slot Prepared — Lock It In Below</span>
+              </div>
+              <h4>
+                {selectedDay?.weekday}, {selectedDay?.dateLabel} at {selectedSlot.label} IST
+              </h4>
+              <p className="meet-confirmed-sub">
+                {selectedTopic.label} ({selectedTopic.durationMin} min) with <strong>{guestName.trim()}</strong>. Add to Google Calendar (pre-invites <code>{email}</code>) or download the <code>.ics</code> pass.
+              </p>
+
+              {meetLinks && (
+                <div className="meet-confirm-actions">
+                  <a href={meetLinks.gcalUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ textDecoration: "none" }}>
+                    Google Calendar Invite ↗
+                  </a>
+                  <a href={meetLinks.mailtoUrl} className="btn-glass" style={{ textDecoration: "none" }}>
+                    Send Meet Email ↗
+                  </a>
+                  <button type="button" className="btn-glass" onClick={handleDownloadIcs}>
+                    Download .ics
+                  </button>
+                  <button
+                    type="button"
+                    className="meet-reset-btn"
+                    onClick={() => {
+                      playPop(520);
+                      setBooked(false);
+                    }}
+                  >
+                    Change Slot
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
