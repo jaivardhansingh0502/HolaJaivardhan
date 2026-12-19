@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AiTwinSpotlight, buildTwinReply, type SpotMessage } from "./components/AiTwinSpotlight";
+import { AiTwinSpotlight, type SpotMessage } from "./components/AiTwinSpotlight";
 import { AcademicsSection } from "./components/AcademicsSection";
 import { BentoVault } from "./components/BentoVault";
 import { BitCampusHero } from "./components/BitCampusHero";
@@ -15,6 +15,7 @@ import { PhotoShowcase } from "./components/PhotoShowcase";
 import { Pipeline3D } from "./components/Pipeline3D";
 import { PreloaderCurtain } from "./components/PreloaderCurtain";
 import { PORTFOLIO_DATA } from "./data/profile";
+import { askAiTwin } from "./utils/aiTwinEngine";
 import { playPop } from "./utils/sound";
 
 export function App() {
@@ -105,7 +106,8 @@ export function App() {
     setSpotMsgs((prev) => [...prev, { role: "user", html: q }]);
     playPop(660);
     setTimeout(() => {
-      setSpotMsgs((prev) => [...prev, { role: "bot", html: buildTwinReply(q) }]);
+      const reply = askAiTwin(q);
+      setSpotMsgs((prev) => [...prev, { role: "bot", html: reply.html, jumpTo: reply.jumpTo }]);
     }, 180);
   };
 
@@ -184,6 +186,7 @@ export function App() {
         messages={spotMsgs}
         onClose={() => setSpotOpen(false)}
         onAsk={askSpotlight}
+        onSelectApp={handleSelectApp}
       />
     </>
   );

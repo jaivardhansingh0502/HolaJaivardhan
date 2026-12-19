@@ -1035,6 +1035,8 @@
     .spot-body { padding: 14px 18px 18px; max-height: 55vh; overflow-y: auto; }
     .spot-msgs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
     .s-msg { padding: 11px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.55; animation: heroPop 0.28s var(--spring) both; }
+    .s-msg a { color: var(--indigo); font-weight: 700; text-decoration: none; }
+    .s-msg a:hover { text-decoration: underline; }
     .s-msg.bot { background: #f4f4f6; }
     .s-msg.user { background: var(--ink); color: #fff; align-self: flex-end; max-width: 85%; }
     .spot-chips { display: flex; flex-wrap: wrap; gap: 7px; }
