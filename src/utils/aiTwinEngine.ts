@@ -409,12 +409,19 @@ const TOPICS: KnowledgeTopic[] = [
       ["availability", 5],
       ["collab", 5],
       ["connect", 5],
-      ["resume", 4]
+      ["resume", 4],
+      ["meet", 6],
+      ["meeting", 6],
+      ["schedule", 5],
+      ["slot", 5],
+      ["calendar", 5],
+      ["call", 4],
+      ["book", 4]
     ],
-    jumpTo: () => ({ id: "contact", label: "Go to 09 / Connect" }),
+    jumpTo: () => ({ id: "contact", label: "Arrange Meet / Connect" }),
     render: () => {
       const D = PORTFOLIO_DATA;
-      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a><br/>• <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
+      return `<strong>Let's Connect!</strong> Jaivardhan is <strong>${D.status}</strong> (SDE, Full-Stack &amp; AI Systems):<br/>• <strong>1:1 Meet:</strong> Click <strong>Arrange a Meet</strong> in section 09 to pick an IST slot &amp; export Google Calendar / <code>.ics</code><br/>• <strong>Email:</strong> <code>${D.email}</code><br/>• <strong>LinkedIn:</strong> <a href="${D.socials.linkedin.url}" target="_blank" rel="noopener noreferrer">Jaivardhan Singh ↗</a> • <strong>Instagram:</strong> <a href="${D.socials.instagram.url}" target="_blank" rel="noopener noreferrer">${D.socials.instagram.handle} ↗</a>`;
     }
   }
 ];
