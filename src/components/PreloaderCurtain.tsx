@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { playPop } from "../utils/sound";
 
 interface PreloaderCurtainProps {
+  onExitStart?: () => void;
   onDone: () => void;
 }
 
@@ -9,18 +10,20 @@ const PHASES = [
   "Initializing JAIVARDHAN.DEV...",
   "4th Sem B.Tech CSE • BIT Mesra",
   "Loading Projects • Hackathons • AI Twin",
-  "Hola — Welcome In."
+  "Entering BIT Mesra Campus..."
 ];
 
-const HOLD_MS = 3400;
-const EXIT_MS = 520;
+const HOLD_MS = 3200;
+const EXIT_MS = 780;
 
-export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
+export function PreloaderCurtain({ onExitStart, onDone }: PreloaderCurtainProps) {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const onDoneRef = useRef(onDone);
+  const onExitStartRef = useRef(onExitStart);
   const finishedRef = useRef(false);
   onDoneRef.current = onDone;
+  onExitStartRef.current = onExitStart;
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -41,6 +44,7 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
       } else {
         finishedRef.current = true;
         setExiting(true);
+        onExitStartRef.current?.();
         doneTimer = setTimeout(() => {
           document.body.style.overflow = prevOverflow;
           onDoneRef.current();
@@ -63,6 +67,7 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
     playPop(680);
     setProgress(100);
     setExiting(true);
+    onExitStartRef.current?.();
     setTimeout(() => {
       document.body.style.overflow = "";
       onDoneRef.current();

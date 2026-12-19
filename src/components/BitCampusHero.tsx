@@ -14,13 +14,16 @@ interface CampusDot {
 const DOT_GAP = 5;
 
 interface BitCampusHeroProps {
+  revealed: boolean;
+  revealSeq: number;
   onOpenSpotlight: () => void;
   onOpenResume: () => void;
 }
 
-export function BitCampusHero({ onOpenSpotlight, onOpenResume }: BitCampusHeroProps) {
+export function BitCampusHero({ revealed, revealSeq, onOpenSpotlight, onOpenResume }: BitCampusHeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const triggerScatterRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -164,6 +167,21 @@ export function BitCampusHero({ onOpenSpotlight, onOpenResume }: BitCampusHeroPr
     img.onload = () => buildDotGrid(true);
     if (img.complete && img.naturalWidth) buildDotGrid(true);
 
+    triggerScatterRef.current = () => {
+      if (!dots.length) {
+        buildDotGrid(true);
+        return;
+      }
+      for (const d of dots) {
+        d.x = d.bx + (Math.random() - 0.5) * 190;
+        d.y = d.by + (Math.random() - 0.5) * 170;
+        d.vx = (Math.random() - 0.5) * 2.2;
+        d.vy = (Math.random() - 0.5) * 2.2;
+      }
+      settledFrames = 0;
+      animating = true;
+    };
+
     const frame = () => {
       const hr = hero.getBoundingClientRect();
       if (hr.bottom > -40 && dots.length && animating) {
@@ -216,14 +234,21 @@ export function BitCampusHero({ onOpenSpotlight, onOpenResume }: BitCampusHeroPr
 
     return () => {
       cancelAnimationFrame(rafId);
+      triggerScatterRef.current = null;
       hero.removeEventListener("mousemove", onMove);
       hero.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
     };
   }, []);
 
+  useEffect(() => {
+    if (revealSeq > 0) {
+      triggerScatterRef.current?.();
+    }
+  }, [revealSeq]);
+
   return (
-    <section className="hero" id="hero" ref={heroRef}>
+    <section className={`hero ${revealed ? "is-revealed" : "awaiting-reveal"}`} id="hero" ref={heroRef}>
       <canvas id="bitDotHero" ref={canvasRef} />
       <div className="hero-scrim" />
 

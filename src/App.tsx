@@ -28,6 +28,8 @@ export function App() {
       return false;
     }
   });
+  const [heroRevealed, setHeroRevealed] = useState(() => introDone);
+  const [revealSeq, setRevealSeq] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
   const [activeAppIdx, setActiveAppIdx] = useState(0);
   const [spotOpen, setSpotOpen] = useState(false);
@@ -129,24 +131,31 @@ export function App() {
     setSpotOpen(true);
   };
 
+  const handleIntroExitStart = () => {
+    setHeroRevealed(true);
+    setRevealSeq((n) => n + 1);
+  };
+
   const handleIntroDone = () => {
     try {
       sessionStorage.setItem("jv_intro_seen_v1", "1");
     } catch {
       // ignore storage errors
     }
+    setHeroRevealed(true);
     setIntroDone(true);
   };
 
   const handleReplayIntro = () => {
     playPop(640);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    setHeroRevealed(false);
     setIntroDone(false);
   };
 
   return (
     <>
-      {!introDone && <PreloaderCurtain onDone={handleIntroDone} />}
+      {!introDone && <PreloaderCurtain onExitStart={handleIntroExitStart} onDone={handleIntroDone} />}
       <div className="scroll-progress" id="scrollProgress" style={{ width: `${scrollPct.toFixed(2)}%` }} />
       <div className="bg-orbs">
         <div className="orb o1" />
@@ -155,7 +164,12 @@ export function App() {
       </div>
       <DotBackground />
 
-      <BitCampusHero onOpenSpotlight={() => setSpotOpen(true)} onOpenResume={() => setResumeOpen(true)} />
+      <BitCampusHero
+        revealed={heroRevealed}
+        revealSeq={revealSeq}
+        onOpenSpotlight={() => setSpotOpen(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
       <IntroStackDeck
         onSelectApp={handleSelectApp}
         onAskSpotlight={askSpotlight}
