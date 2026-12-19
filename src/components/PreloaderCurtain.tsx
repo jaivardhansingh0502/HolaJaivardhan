@@ -5,36 +5,15 @@ interface PreloaderCurtainProps {
   onDone: () => void;
 }
 
-const FILM_FRAMES = [
-  {
-    id: "01",
-    tag: "01 • BIT MESRA",
-    caption: "23.41° N • Campus",
-    src: "assets/bit-mesra.jpg"
-  },
-  {
-    id: "02",
-    tag: "02 • TWILIGHT",
-    caption: "Moon & Star",
-    src: "assets/photo-moon-star.jpg"
-  },
-  {
-    id: "03",
-    tag: "03 • DUSK 57s",
-    caption: "Code + Camera",
-    src: "assets/photo-dusk-signal.jpg"
-  }
-];
-
 const PHASES = [
-  "Frame 01 / BIT Mesra Main Building...",
-  "Frame 02 / Twilight Sky Exposure...",
-  "Frame 03 / Code, Systems & Camera...",
-  "All Frames Locked • Welcome."
+  "Hanging Exhibit 01 • BIT Mesra",
+  "4th Sem B.Tech CSE • Systems & AI",
+  "Loading Projects, Hackathons & AI Twin...",
+  "Hola — Welcome In."
 ];
 
-const HOLD_MS = 3200;
-const EXIT_MS = 500;
+const HOLD_MS = 3400;
+const EXIT_MS = 520;
 
 export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
   const [progress, setProgress] = useState(0);
@@ -55,7 +34,7 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
       if (finishedRef.current) return;
       const elapsed = now - start;
       const t = Math.min(1, elapsed / HOLD_MS);
-      const eased = 1 - Math.pow(1 - t, 2.25);
+      const eased = 1 - Math.pow(1 - t, 2.3);
       setProgress(Math.round(eased * 100));
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
@@ -87,70 +66,58 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
     setTimeout(() => onDoneRef.current(), EXIT_MS);
   };
 
-  const allLocked = progress >= 86;
-  const activeIdx = progress < 30 ? 0 : progress < 60 ? 1 : 2;
-  const phaseIdx = progress < 30 ? 0 : progress < 60 ? 1 : progress < 86 ? 2 : 3;
+  const phaseIdx = progress < 28 ? 0 : progress < 58 ? 1 : progress < 86 ? 2 : 3;
 
   return (
     <div className={`preloader-curtain ${exiting ? "exiting" : ""}`} id="preloaderCurtain" aria-label="Intro Loading Animation">
       <div className="preloader-aura" />
 
-      <div className="preloader-center preloader-film-center">
-        <div className="preloader-coord">23.4123° N • 85.4399° E — BIT MESRA</div>
+      <div className="preloader-bg-coord">23.4123° N • 85.4399° E</div>
+      <div className="preloader-bg-brand">JAIVARDHAN.DEV</div>
 
-        <div className="preloader-film-strip" aria-label="3-frame contact sheet">
-          <div className="film-sprockets" aria-hidden="true">
-            {Array.from({ length: 14 }).map((_, idx) => (
-              <span key={idx} />
-            ))}
-          </div>
+      <div className="preloader-hang-rig">
+        <svg className="preloader-string-svg" viewBox="0 0 160 88" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="80" cy="4" r="3.5" fill="#121217" />
+          <line x1="80" y1="4" x2="26" y2="86" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="80" y1="4" x2="134" y2="86" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
 
-          <div className="film-frames-row">
-            {FILM_FRAMES.map((frame, idx) => {
-              const isLit = allLocked || idx === activeIdx;
-              return (
-                <div
-                  key={frame.id}
-                  className={`film-frame${isLit ? " is-lit" : ""}${allLocked ? " is-locked" : ""}`}
-                >
-                  <img src={frame.src} alt={frame.caption} />
-                  <div className="film-reticle" aria-hidden="true">
-                    <span className="vf-c vf-tl" />
-                    <span className="vf-c vf-tr" />
-                    <span className="vf-c vf-bl" />
-                    <span className="vf-c vf-br" />
-                  </div>
-                  <div className="film-meta">
-                    <span>{frame.tag}</span>
-                    <strong>{isLit ? (allLocked ? "LOCKED" : "[AF-C]") : frame.id}</strong>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="film-sprockets" aria-hidden="true">
-            {Array.from({ length: 14 }).map((_, idx) => (
-              <span key={idx} />
-            ))}
-          </div>
+        <div className="preloader-clasp" aria-hidden="true">
+          <span />
+          <span />
         </div>
 
-        <h2 className="preloader-title" style={{ marginTop: 22 }}>
-          Hola, I&apos;m <span className="serif">Jaivardhan</span> Singh.
-        </h2>
-
-        <p className="preloader-sub" id="preloaderStatus">
-          {PHASES[phaseIdx]}
-        </p>
-
-        <div className="preloader-bar-wrap">
-          <div className="preloader-bar">
-            <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+        <div className="preloader-hanging-frame">
+          <div className="preloader-photo-well">
+            <img src="assets/jaivardhan-portrait.jpg" alt="Jaivardhan Singh" />
+            <div className="preloader-photo-scrim" />
+            <div className="preloader-photo-pills">
+              <span className="preloader-glass-tag">Hola, I&apos;m Jaivardhan</span>
+              <span className="preloader-glass-tag dark">
+                <i className="preloader-live-dot" /> BIT Mesra • CSE
+              </span>
+            </div>
           </div>
-          <span className="preloader-pct" id="preloaderPct">
-            {String(progress).padStart(2, "0")}%
-          </span>
+
+          <div className="preloader-mat-footer">
+            <div className="preloader-mat-row">
+              <div>
+                <h2 className="preloader-mat-name">
+                  Jaivardhan <span className="serif">Singh</span>
+                </h2>
+                <p className="preloader-mat-sub" id="preloaderStatus">
+                  {PHASES[phaseIdx]}
+                </p>
+              </div>
+              <span className="preloader-pct" id="preloaderPct">
+                {String(progress).padStart(2, "0")}%
+              </span>
+            </div>
+
+            <div className="preloader-bar">
+              <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+            </div>
+          </div>
         </div>
       </div>
 
