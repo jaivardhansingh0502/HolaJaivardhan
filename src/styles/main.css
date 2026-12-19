@@ -1006,10 +1006,12 @@
     }
     .dock-item {
       width: 46px; height: 46px; border-radius: 15px; background: #fff; border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 20px; cursor: pointer; position: relative;
-      transform-origin: bottom center; transition: transform 0.12s ease-out;
+      color: var(--ink);
+      display: grid; place-items: center; cursor: pointer; position: relative;
+      transform-origin: bottom center; transition: transform 0.12s ease-out, color 0.15s, border-color 0.15s;
       box-shadow: 0 4px 12px rgba(18, 18, 23, 0.07);
     }
+    .dock-item:hover:not(.dark) { color: var(--indigo); border-color: rgba(79, 70, 229, 0.3); }
     .dock-item.dark { background: var(--ink); color: #fff; border-color: transparent; }
     .dock-tip {
       position: absolute; top: -34px; left: 50%; transform: translateX(-50%);

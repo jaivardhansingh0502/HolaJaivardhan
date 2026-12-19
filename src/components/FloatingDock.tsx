@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent } from "react";
+import { useRef, type MouseEvent, type ReactNode } from "react";
 import { playPop, scrollToSection } from "../utils/sound";
 
 interface FloatingDockProps {
@@ -6,18 +6,144 @@ interface FloatingDockProps {
   onClap: () => void;
 }
 
-const DOCK_ITEMS = [
-  { icon: "🏠", tip: "Hero & BIT Mesra", action: "hero", dark: false },
-  { icon: "✨", tip: "Pop-Out Vault", action: "vault", dark: false },
-  { icon: "🧊", tip: "3D Layers", action: "explode", dark: false },
-  { icon: "✦", tip: "Ask AI Twin (⌘K)", action: "spotlight", dark: true },
-  { icon: "⚡", tip: "Live Mini-Apps", action: "apps", dark: false },
-  { icon: "🏆", tip: "LeetCode & Commits", action: "proof", dark: false },
-  { icon: "🎓", tip: "Academics (CGPA)", action: "academics", dark: false },
-  { icon: "📸", tip: "My Photos", action: "photos", dark: false },
-  { icon: "🎮", tip: "Play Games", action: "games", dark: false },
-  { icon: "🙌", tip: "Pop Confetti", action: "clap", dark: false }
-] as const;
+interface DockEntry {
+  tip: string;
+  action: "spotlight" | "clap" | string;
+  dark: boolean;
+  icon: ReactNode;
+}
+
+const SVG_PROPS = {
+  width: 19,
+  height: 19,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.85,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true
+};
+
+const DOCK_ITEMS: DockEntry[] = [
+  {
+    tip: "Hero & BIT Mesra",
+    action: "hero",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+        <path d="M9.5 21v-6h5v6" />
+      </svg>
+    )
+  },
+  {
+    tip: "Featured Bento",
+    action: "vault",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+        <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+        <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+        <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+      </svg>
+    )
+  },
+  {
+    tip: "3D Architecture",
+    action: "explode",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="m12 3 9 4.5-9 4.5-9-4.5Z" />
+        <path d="m3 12 9 4.5 9-4.5" />
+        <path d="m3 16.5 9 4.5 9-4.5" />
+      </svg>
+    )
+  },
+  {
+    tip: "Ask AI Twin (⌘K)",
+    action: "spotlight",
+    dark: true,
+    icon: (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.5 14.3 9.7 21.5 12 14.3 14.3 12 21.5 9.7 14.3 2.5 12 9.7 9.7Z" />
+      </svg>
+    )
+  },
+  {
+    tip: "Live Sandboxes",
+    action: "apps",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="m8 10 3 2.5L8 15" />
+        <path d="M13 15h3" />
+      </svg>
+    )
+  },
+  {
+    tip: "GitHub & LeetCode",
+    action: "proof",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
+      </svg>
+    )
+  },
+  {
+    tip: "Academics (CGPA)",
+    action: "academics",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="M22 10v6" />
+        <path d="M2 10l10-5 10 5-10 5Z" />
+        <path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5" />
+      </svg>
+    )
+  },
+  {
+    tip: "Photography",
+    action: "photos",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="M14.5 4h-5L7.5 6.5H4a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5a2 2 0 0 0-2-2h-3.5Z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+    )
+  },
+  {
+    tip: "Play Games",
+    action: "games",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <rect x="2.5" y="6.5" width="19" height="11" rx="4.5" />
+        <path d="M7.5 10v4" />
+        <path d="M5.5 12h4" />
+        <circle cx="15.5" cy="10.8" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="17.5" cy="13.2" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  },
+  {
+    tip: "Celebrate",
+    action: "clap",
+    dark: false,
+    icon: (
+      <svg {...SVG_PROPS}>
+        <path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z" />
+        <path d="M5 17.5h14" />
+      </svg>
+    )
+  }
+];
 
 export function FloatingDock({ onOpenSpotlight, onClap }: FloatingDockProps) {
   const itemRefs = useRef<Array<HTMLDivElement | null>>([]);
