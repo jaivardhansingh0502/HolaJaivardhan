@@ -6,9 +6,9 @@ interface PreloaderCurtainProps {
 }
 
 const PHASES = [
-  "Hanging Exhibit 01 • BIT Mesra",
-  "4th Sem B.Tech CSE • Systems & AI",
-  "Loading Projects, Hackathons & AI Twin...",
+  "Initializing JAIVARDHAN.DEV...",
+  "4th Sem B.Tech CSE • BIT Mesra",
+  "Loading Projects • Hackathons • AI Twin",
   "Hola — Welcome In."
 ];
 
@@ -72,50 +72,66 @@ export function PreloaderCurtain({ onDone }: PreloaderCurtainProps) {
     <div className={`preloader-curtain ${exiting ? "exiting" : ""}`} id="preloaderCurtain" aria-label="Intro Loading Animation">
       <div className="preloader-aura" />
 
-      <div className="preloader-bg-coord">23.4123° N • 85.4399° E</div>
-      <div className="preloader-bg-brand">JAIVARDHAN.DEV</div>
+      <div className="preloader-split">
+        <div className="preloader-left-intro">
+          <div className="preloader-coord">23.4123° N • 85.4399° E — BIT MESRA</div>
 
-      <div className="preloader-hang-rig">
-        <svg className="preloader-string-svg" viewBox="0 0 160 88" preserveAspectRatio="none" aria-hidden="true">
-          <circle cx="80" cy="4" r="3.5" fill="#121217" />
-          <line x1="80" y1="4" x2="26" y2="86" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="80" y1="4" x2="134" y2="86" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
+          <h2 className="preloader-split-title">
+            Hola, I&apos;m <br />
+            <span className="serif">Jaivardhan</span> Singh.
+          </h2>
 
-        <div className="preloader-clasp" aria-hidden="true">
-          <span />
-          <span />
-        </div>
+          <p className="preloader-split-desc">
+            4th Semester B.Tech Computer Science &amp; Engineering — crafting interactive web apps, C++ engines, and AI systems.
+          </p>
 
-        <div className="preloader-hanging-frame">
-          <div className="preloader-photo-well">
-            <img src="assets/jaivardhan-portrait.jpg" alt="Jaivardhan Singh" />
-            <div className="preloader-photo-scrim" />
-            <div className="preloader-photo-pills">
-              <span className="preloader-glass-tag">Hola, I&apos;m Jaivardhan</span>
-              <span className="preloader-glass-tag dark">
-                <i className="preloader-live-dot" /> BIT Mesra • CSE
-              </span>
-            </div>
-          </div>
+          <p className="preloader-sub" id="preloaderStatus">
+            {PHASES[phaseIdx]}
+          </p>
 
-          <div className="preloader-mat-footer">
-            <div className="preloader-mat-row">
-              <div>
-                <h2 className="preloader-mat-name">
-                  Jaivardhan <span className="serif">Singh</span>
-                </h2>
-                <p className="preloader-mat-sub" id="preloaderStatus">
-                  {PHASES[phaseIdx]}
-                </p>
-              </div>
-              <span className="preloader-pct" id="preloaderPct">
-                {String(progress).padStart(2, "0")}%
-              </span>
-            </div>
-
+          <div className="preloader-bar-wrap">
             <div className="preloader-bar">
               <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="preloader-pct" id="preloaderPct">
+              {String(progress).padStart(2, "0")}%
+            </span>
+          </div>
+        </div>
+
+        <div className="preloader-right-hang">
+          <div className="preloader-hang-rig">
+            <svg className="preloader-string-svg" viewBox="0 0 160 96" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="80" cy="4" r="3.5" fill="#121217" />
+              <line x1="80" y1="4" x2="26" y2="94" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="80" y1="4" x2="134" y2="94" stroke="#1e1e26" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+
+            <div className="preloader-clasp" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+
+            <div className="preloader-hanging-frame">
+              <div className="preloader-photo-well">
+                <img src="assets/jaivardhan-portrait.jpg" alt="Jaivardhan Singh" />
+                <div className="preloader-photo-scrim" />
+                <div className="preloader-photo-pills">
+                  <span className="preloader-glass-tag dark">
+                    <i className="preloader-live-dot" /> Open to Internships
+                  </span>
+                  <span className="preloader-glass-tag">BIT Mesra &apos;28</span>
+                </div>
+              </div>
+
+              <div className="preloader-mat-row" style={{ padding: "2px 4px" }}>
+                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, fontWeight: 700, color: "var(--muted)" }}>
+                  JAIVARDHAN.DEV
+                </span>
+                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, fontWeight: 700, color: "var(--indigo)" }}>
+                  EXHIBIT 01
+                </span>
+              </div>
             </div>
           </div>
         </div>
